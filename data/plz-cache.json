@@ -54,10 +54,20 @@
     "lon": 8.5247,
     "place": "Wetzlar"
   },
+  "35641": {
+    "lat": 50.4889,
+    "lon": 8.4806,
+    "place": "Schöffengrund"
+  },
   "35745": {
     "lat": 50.6762,
     "lon": 8.2855,
     "place": "Herborn"
+  },
+  "35781": {
+    "lat": 50.4851,
+    "lon": 8.2777,
+    "place": "Weilburg"
   },
   "36041": {
     "lat": 50.5569,
