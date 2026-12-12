@@ -1,8 +1,13 @@
-import { CarFront, CheckCheck } from 'lucide-react';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { CarFront, CheckCheck, Loader2, Settings2 } from 'lucide-react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { FilterBar } from './components/FilterBar';
 import { Header } from './components/Header';
 import { ListingCard } from './components/ListingCard';
+import {
+  getSavedGhToken,
+  ScanModal,
+  triggerGithubScrape,
+} from './components/ScanModal';
 import { StatusBanner } from './components/StatusBanner';
 import { useLocalState } from './hooks/useLocalState';
 import type {
@@ -26,6 +31,13 @@ export default function App() {
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
 
+  const [scanModalOpen, setScanModalOpen] = useState(false);
+  const [scanBanner, setScanBanner] = useState<{
+    kind: 'polling' | 'done' | 'error';
+    text: string;
+  } | null>(null);
+  const pollTimerRef = useRef<number | null>(null);
+
   const [viewTab, setViewTab] = useState<ViewTab>('new');
   const [platformFilter, setPlatformFilter] = useState<PlatformFilter>('all');
   const [sortBy, setSortBy] = useState<SortOption>('newest');
@@ -44,6 +56,15 @@ export default function App() {
     toggleSeen,
     markAllSeen,
   } = useLocalState();
+
+  const stopPolling = useCallback(() => {
+    if (pollTimerRef.current !== null) {
+      window.clearInterval(pollTimerRef.current);
+      pollTimerRef.current = null;
+    }
+  }, []);
+
+  useEffect(() => stopPolling, [stopPolling]);
 
   const loadData = useCallback(async (manual = false) => {
     if (manual) setIsRefreshing(true);
@@ -76,6 +97,78 @@ export default function App() {
   useEffect(() => {
     void loadData(false);
   }, [loadData]);
+
+  const startPollingForNewRun = useCallback(
+    (preScanLastRunAt: string | undefined) => {
+      stopPolling();
+      setScanBanner({
+        kind: 'polling',
+        text: 'Live-Scan läuft auf GitHub… Aktualisiert sich automatisch in ~60 Sek.',
+      });
+
+      let attempts = 0;
+      const maxAttempts = 6;
+      pollTimerRef.current = window.setInterval(async () => {
+        attempts += 1;
+        try {
+          const res = await fetch(`./data/status.json?t=${Date.now()}`, {
+            cache: 'no-store',
+          });
+          if (res.ok) {
+            const nextStatus = (await res.json()) as StatusReport;
+            if (nextStatus.lastRunAt && nextStatus.lastRunAt !== preScanLastRunAt) {
+              stopPolling();
+              await loadData(false);
+              setScanBanner({
+                kind: 'done',
+                text: 'Neue Inserate geladen!',
+              });
+              window.setTimeout(() => setScanBanner(null), 5000);
+              return;
+            }
+          }
+        } catch {
+          // Ignore transient polling errors
+        }
+
+        if (attempts >= maxAttempts) {
+          stopPolling();
+          await loadData(false);
+          setScanBanner({
+            kind: 'done',
+            text: 'Scan dauert noch an — tippe später auf Aktualisieren.',
+          });
+          window.setTimeout(() => setScanBanner(null), 5000);
+        }
+      }, 15000);
+    },
+    [loadData, stopPolling]
+  );
+
+  const handleScanButtonClick = useCallback(async () => {
+    const token = getSavedGhToken();
+    if (!token) {
+      setScanModalOpen(true);
+      return;
+    }
+
+    const preScanLastRunAt = status?.lastRunAt;
+    setScanBanner({
+      kind: 'polling',
+      text: 'Live-Scan wird gestartet…',
+    });
+
+    try {
+      await triggerGithubScrape(token);
+      startPollingForNewRun(preScanLastRunAt);
+    } catch (err) {
+      setScanBanner({
+        kind: 'error',
+        text: err instanceof Error ? err.message : 'Scan konnte nicht gestartet werden.',
+      });
+      setScanModalOpen(true);
+    }
+  }, [startPollingForNewRun, status?.lastRunAt]);
 
   const profiles = useMemo(() => {
     const map = new Map<string, string>();
@@ -158,7 +251,18 @@ export default function App() {
       }
 
       if (q) {
-        const haystack = `${item.title} ${item.location} ${item.fuel ?? ''}`.toLowerCase();
+        const haystack = [
+          item.title,
+          item.location,
+          item.fuel,
+          item.transmission,
+          item.power,
+          item.sellerType,
+          item.description,
+        ]
+          .filter(Boolean)
+          .join(' ')
+          .toLowerCase();
         if (!haystack.includes(q)) continue;
       }
 
@@ -202,8 +306,40 @@ export default function App() {
         visibleCount={filteredListings.length}
         totalCount={counts.all}
         isRefreshing={isRefreshing}
+        isScanning={scanBanner?.kind === 'polling'}
         onRefresh={() => void loadData(true)}
+        onScanClick={() => void handleScanButtonClick()}
       />
+
+      {scanBanner && (
+        <div className="mx-auto max-w-2xl px-4 pt-3">
+          <div
+            className={`flex items-center justify-between gap-2 rounded-2xl border px-3.5 py-2.5 text-xs font-medium ${
+              scanBanner.kind === 'error'
+                ? 'border-rose-200 bg-rose-50 text-rose-700'
+                : scanBanner.kind === 'done'
+                  ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
+                  : 'border-blue-200 bg-blue-50 text-blue-800'
+            }`}
+          >
+            <div className="flex items-center gap-2">
+              {scanBanner.kind === 'polling' && (
+                <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin" />
+              )}
+              <span>{scanBanner.text}</span>
+            </div>
+            <button
+              type="button"
+              onClick={() => setScanModalOpen(true)}
+              aria-label="Scan-Einstellungen"
+              className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-white/80 px-2 py-1 text-[11px] font-semibold text-slate-700"
+            >
+              <Settings2 className="h-3 w-3" />
+              <span>Token</span>
+            </button>
+          </div>
+        </div>
+      )}
 
       <StatusBanner status={status} />
 
@@ -307,6 +443,12 @@ export default function App() {
           </div>
         )}
       </main>
+
+      <ScanModal
+        open={scanModalOpen}
+        onClose={() => setScanModalOpen(false)}
+        onScanStarted={() => startPollingForNewRun(status?.lastRunAt)}
+      />
     </div>
   );
 }

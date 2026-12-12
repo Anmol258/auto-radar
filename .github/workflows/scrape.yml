@@ -2,7 +2,7 @@ name: Scrape Car Listings
 
 on:
   schedule:
-    - cron: '*/30 * * * *'
+    - cron: '13,43 * * * *'
   workflow_dispatch: {}
 
 permissions:

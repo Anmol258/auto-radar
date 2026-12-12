@@ -137,6 +137,30 @@ function parseFromNextData(
       fuelFromDetails ||
       null;
 
+    const transmissionFromDetails = vehicleDetails.find(
+      (d) => d.iconName === 'gear_shifter'
+    )?.data as string | undefined;
+    const transmissionRaw =
+      (typeof vehicle.transmission === 'string' && vehicle.transmission) ||
+      transmissionFromDetails ||
+      null;
+
+    const powerFromDetails = vehicleDetails.find(
+      (d) =>
+        d.iconName === 'speedometer' ||
+        (typeof d.data === 'string' && /\d+\s*(kW|PS)/i.test(d.data))
+    )?.data as string | undefined;
+
+    const sellerObj = (item.seller as Record<string, unknown>) ?? {};
+    const sellerTypeRaw =
+      typeof sellerObj.type === 'string' ? sellerObj.type.trim().toLowerCase() : '';
+    const sellerType =
+      sellerTypeRaw === 'private'
+        ? 'Privat'
+        : sellerTypeRaw === 'dealer'
+          ? 'Händler'
+          : null;
+
     const location = cleanText(
       [locationObj.zip, locationObj.city].filter(Boolean).join(' ')
     ) || profile.plz;
@@ -167,6 +191,11 @@ function parseFromNextData(
       mileageKm,
       year,
       fuel: fuelRaw ? cleanText(fuelRaw) : null,
+      transmission: transmissionRaw ? cleanText(transmissionRaw) : null,
+      power: powerFromDetails ? cleanText(powerFromDetails) : null,
+      sellerType,
+      description: null,
+      descriptionFull: false,
       location,
       url,
       imageUrl,

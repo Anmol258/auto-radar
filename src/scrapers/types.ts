@@ -46,6 +46,11 @@ export interface Listing {
   mileageKm: number | null;
   year: number | null;
   fuel: string | null;
+  transmission?: string | null;
+  power?: string | null;
+  sellerType?: string | null;
+  description?: string | null;
+  descriptionFull?: boolean;
   location: string;
   plz?: string | null;
   lat?: number | null;

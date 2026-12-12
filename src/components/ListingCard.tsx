@@ -2,7 +2,10 @@ import {
   Calendar,
   Car,
   Check,
+  ChevronDown,
+  ChevronUp,
   Clock,
+  Cog,
   ExternalLink,
   Eye,
   EyeOff,
@@ -10,6 +13,8 @@ import {
   Gauge,
   Heart,
   MapPin,
+  User,
+  Zap,
 } from 'lucide-react';
 import { useState } from 'react';
 import type { Listing, Platform } from '../types';
@@ -55,6 +60,7 @@ export function ListingCard({
   onToggleSeen,
 }: ListingCardProps) {
   const [imgError, setImgError] = useState(false);
+  const [descExpanded, setDescExpanded] = useState(false);
 
   const isNew = !isSeen;
   const badge = PLATFORM_STYLES[listing.platform];
@@ -63,6 +69,10 @@ export function ListingCard({
     listing.priceEur != null
       ? `${listing.priceEur.toLocaleString('de-DE')} €`
       : 'VB / Preis a.A.';
+
+  const descriptionText = listing.description?.trim() ?? '';
+  const hasLongDescription =
+    descriptionText.length > 140 || descriptionText.includes('\n');
 
   return (
     <article className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm">
@@ -138,12 +148,57 @@ export function ListingCard({
               {listing.fuel}
             </span>
           )}
+          {listing.transmission && (
+            <span className="inline-flex items-center gap-1 rounded-lg bg-slate-100 px-2 py-1 font-medium">
+              <Cog className="h-3.5 w-3.5 text-slate-400" />
+              {listing.transmission}
+            </span>
+          )}
+          {listing.power && (
+            <span className="inline-flex items-center gap-1 rounded-lg bg-slate-100 px-2 py-1 font-medium">
+              <Zap className="h-3.5 w-3.5 text-slate-400" />
+              {listing.power}
+            </span>
+          )}
+          {listing.sellerType && (
+            <span className="inline-flex items-center gap-1 rounded-lg bg-slate-100 px-2 py-1 font-medium">
+              <User className="h-3.5 w-3.5 text-slate-400" />
+              {listing.sellerType}
+            </span>
+          )}
           <span className="inline-flex items-center gap-1 rounded-lg bg-slate-100 px-2 py-1 font-medium">
             <MapPin className="h-3.5 w-3.5 text-slate-400" />
             {listing.location}
             {distanceKm != null ? ` · ${distanceKm} km` : ''}
           </span>
         </div>
+
+        {/* Description Box */}
+        {descriptionText && (
+          <div className="mt-3 rounded-xl bg-slate-50 px-3 py-2.5 text-xs leading-relaxed text-slate-600">
+            <p
+              className={`whitespace-pre-line ${
+                descExpanded ? '' : 'line-clamp-3'
+              }`}
+            >
+              {descriptionText}
+            </p>
+            {hasLongDescription && (
+              <button
+                type="button"
+                onClick={() => setDescExpanded((v) => !v)}
+                className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-semibold text-blue-600"
+              >
+                <span>{descExpanded ? 'Weniger anzeigen' : 'Mehr anzeigen'}</span>
+                {descExpanded ? (
+                  <ChevronUp className="h-3.5 w-3.5" />
+                ) : (
+                  <ChevronDown className="h-3.5 w-3.5" />
+                )}
+              </button>
+            )}
+          </div>
+        )}
 
         {/* Touch Actions */}
         <div className="mt-4 flex items-center gap-2">

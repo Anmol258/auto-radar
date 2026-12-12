@@ -201,12 +201,18 @@ export async function scrapeKleinanzeigen(profile: SearchProfile): Promise<Adapt
         seenIds.add(id);
 
         let ldTitle = '';
+        let ldDescription = '';
         let ldImage: string | null = null;
         const ldRaw = $el.find('script[type="application/ld+json"]').first().html();
         if (ldRaw) {
           try {
-            const ld = JSON.parse(ldRaw) as { title?: string; contentUrl?: string };
+            const ld = JSON.parse(ldRaw) as {
+              title?: string;
+              description?: string;
+              contentUrl?: string;
+            };
             if (ld.title) ldTitle = cleanText(ld.title);
+            if (ld.description) ldDescription = ld.description.trim();
             if (ld.contentUrl && ld.contentUrl.startsWith('http')) ldImage = ld.contentUrl;
           } catch {
             // Ignore malformed ld+json
@@ -266,6 +272,11 @@ export async function scrapeKleinanzeigen(profile: SearchProfile): Promise<Adapt
           $el.find('.imagebox').first().attr('data-imgsrc') ||
           null;
 
+        const snippetDesc =
+          ldDescription ||
+          cleanText($el.find('p.text-onSurfaceSubdued').first().text()) ||
+          null;
+
         const listing: Listing = {
           id,
           platform: 'kleinanzeigen',
@@ -276,6 +287,8 @@ export async function scrapeKleinanzeigen(profile: SearchProfile): Promise<Adapt
           mileageKm,
           year,
           fuel: profile.fuel ? normalizeFuel(profile.fuel) || null : null,
+          description: snippetDesc,
+          descriptionFull: false,
           location,
           url,
           imageUrl: imgSrc && imgSrc.startsWith('http') ? imgSrc : null,

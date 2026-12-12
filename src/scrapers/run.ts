@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { scrapeAutoScout24 } from './autoscout24.js';
+import { enrichListingsWithDescriptions } from './details.js';
 import { enrichListingsWithCoords } from './geo.js';
 import { scrapeKleinanzeigen } from './kleinanzeigen.js';
 import { scrapeMobileDe } from './mobilede.js';
@@ -125,7 +126,14 @@ async function main(): Promise<void> {
                 priceEur: scraped.priceEur ?? existing.priceEur,
                 mileageKm: scraped.mileageKm ?? existing.mileageKm,
                 year: scraped.year ?? existing.year,
-                fuel: scraped.fuel ?? existing.fuel,
+                fuel: existing.fuel ?? scraped.fuel,
+                transmission: existing.transmission ?? scraped.transmission ?? null,
+                power: existing.power ?? scraped.power ?? null,
+                sellerType: existing.sellerType ?? scraped.sellerType ?? null,
+                description: existing.descriptionFull
+                  ? existing.description
+                  : scraped.description ?? existing.description ?? null,
+                descriptionFull: existing.descriptionFull ?? scraped.descriptionFull ?? false,
                 location: scraped.location || existing.location,
                 imageUrl: scraped.imageUrl ?? existing.imageUrl,
                 postedAtText: scraped.postedAtText ?? existing.postedAtText,
@@ -180,7 +188,8 @@ async function main(): Promise<void> {
     .sort((a, b) => Date.parse(b.firstSeenAt) - Date.parse(a.firstSeenAt))
     .slice(0, maxListings);
 
-  const finalListings = await enrichListingsWithCoords(sortedListings);
+  const geocodedListings = await enrichListingsWithCoords(sortedListings);
+  const finalListings = await enrichListingsWithDescriptions(geocodedListings, 25);
 
   // Send push notifications for newly discovered listings
   await notifyNewListings(brandNewListings, existingListings.length);
