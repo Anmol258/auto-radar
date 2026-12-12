@@ -159,6 +159,11 @@
     "lon": 8.3002,
     "place": "Bodenheim"
   },
+  "55452": {
+    "lat": 49.9333,
+    "lon": 7.8667,
+    "place": "Rümmelsheim/Burg Layen"
+  },
   "55469": {
     "lat": 49.9833,
     "lon": 7.5667,
@@ -277,6 +282,11 @@
   "60327": {
     "lat": 6412,
     "lon": 50.1047,
+    "place": "Frankfurt am Main"
+  },
+  "60386": {
+    "lat": 6412,
+    "lon": 50.1327,
     "place": "Frankfurt am Main"
   },
   "60437": {
@@ -408,6 +418,11 @@
     "lat": 50.16,
     "lon": 8.9943,
     "place": "Erlensee"
+  },
+  "63543": {
+    "lat": 50.2,
+    "lon": 8.9833,
+    "place": "Neuberg"
   },
   "63579": {
     "lat": 50.1323,
@@ -619,9 +634,19 @@
     "lon": 8.3617,
     "place": "Bischofsheim"
   },
+  "65527": {
+    "lat": 50.15,
+    "lon": 8.3167,
+    "place": "Niedernhausen"
+  },
   "65549": {
     "lat": 50.383,
     "lon": 8.0611,
+    "place": "Limburg an der Lahn"
+  },
+  "65551": {
+    "lat": 50.3833,
+    "lon": 8.05,
     "place": "Limburg an der Lahn"
   },
   "65597": {
@@ -653,6 +678,11 @@
     "lat": 50.1507,
     "lon": 8.5368,
     "place": "Schwalbach am Taunus"
+  },
+  "65931": {
+    "lat": 6412,
+    "lon": 50.1167,
+    "place": "Frankfurt am Main"
   },
   "65933": {
     "lat": 6412,
@@ -798,6 +828,16 @@
     "lat": 49.4126,
     "lon": 7.7106,
     "place": "Kaiserslautern"
+  },
+  "67663": {
+    "lat": 7312,
+    "lon": 49.436,
+    "place": "Kaiserslautern"
+  },
+  "67732": {
+    "lat": 49.5167,
+    "lon": 7.6833,
+    "place": "Hirschhorn"
   },
   "67819": {
     "lat": 49.7167,
@@ -1119,6 +1159,11 @@
     "lon": 8.8392,
     "place": "Mühlacker"
   },
+  "75433": {
+    "lat": 48.9961,
+    "lon": 8.798,
+    "place": "Maulbronn"
+  },
   "76131": {
     "lat": 49.0078,
     "lon": 8.4198,
@@ -1184,6 +1229,11 @@
     "lon": 8.0583,
     "place": "Oberhausen"
   },
+  "97070": {
+    "lat": 49.7971,
+    "lon": 9.9336,
+    "place": "Würzburg"
+  },
   "97076": {
     "lat": 49.8044,
     "lon": 9.977,
@@ -1208,6 +1258,11 @@
     "lat": 49.9906,
     "lon": 10.0942,
     "place": "Werneck"
+  },
+  "97688": {
+    "lat": 50.1972,
+    "lon": 10.0694,
+    "place": "Bad Kissingen"
   },
   "97705": {
     "lat": 50.2667,
