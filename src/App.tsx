@@ -10,6 +10,7 @@ import {
 } from './components/ScanModal';
 import { StatusBanner } from './components/StatusBanner';
 import { useLocalState } from './hooks/useLocalState';
+import { useTheme } from './hooks/useTheme';
 import type {
   Listing,
   PlatformFilter,
@@ -56,6 +57,7 @@ export default function App() {
     toggleSeen,
     markAllSeen,
   } = useLocalState();
+  const { isDark, toggleTheme } = useTheme();
 
   const stopPolling = useCallback(() => {
     if (pollTimerRef.current !== null) {
@@ -301,14 +303,16 @@ export default function App() {
   ]);
 
   return (
-    <div className="min-h-screen bg-slate-50 pb-12 pb-safe">
+    <div className="min-h-screen bg-slate-50 pb-12 pb-safe dark:bg-slate-950">
       <Header
         visibleCount={filteredListings.length}
         totalCount={counts.all}
         isRefreshing={isRefreshing}
         isScanning={scanBanner?.kind === 'polling'}
+        isDark={isDark}
         onRefresh={() => void loadData(true)}
         onScanClick={() => void handleScanButtonClick()}
+        onToggleTheme={toggleTheme}
       />
 
       {scanBanner && (
@@ -316,10 +320,10 @@ export default function App() {
           <div
             className={`flex items-center justify-between gap-2 rounded-2xl border px-3.5 py-2.5 text-xs font-medium ${
               scanBanner.kind === 'error'
-                ? 'border-rose-200 bg-rose-50 text-rose-700'
+                ? 'border-rose-200 bg-rose-50 text-rose-700 dark:border-rose-900/60 dark:bg-rose-950/50 dark:text-rose-300'
                 : scanBanner.kind === 'done'
-                  ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
-                  : 'border-blue-200 bg-blue-50 text-blue-800'
+                  ? 'border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-900/60 dark:bg-emerald-950/50 dark:text-emerald-300'
+                  : 'border-blue-200 bg-blue-50 text-blue-800 dark:border-blue-900/60 dark:bg-blue-950/50 dark:text-blue-200'
             }`}
           >
             <div className="flex items-center gap-2">
@@ -332,7 +336,7 @@ export default function App() {
               type="button"
               onClick={() => setScanModalOpen(true)}
               aria-label="Scan-Einstellungen"
-              className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-white/80 px-2 py-1 text-[11px] font-semibold text-slate-700"
+              className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-white/80 px-2 py-1 text-[11px] font-semibold text-slate-700 dark:bg-slate-900/80 dark:text-slate-200"
             >
               <Settings2 className="h-3 w-3" />
               <span>Token</span>
@@ -364,8 +368,8 @@ export default function App() {
 
       <main className="mx-auto max-w-2xl px-4 pt-4">
         {viewTab === 'new' && filteredListings.length > 0 && (
-          <div className="mb-3 flex items-center justify-between gap-2 rounded-2xl border border-slate-200 bg-white px-3.5 py-2.5 shadow-sm">
-            <span className="text-xs font-semibold text-slate-700">
+          <div className="mb-3 flex items-center justify-between gap-2 rounded-2xl border border-slate-200 bg-white px-3.5 py-2.5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+            <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">
               {filteredListings.length} neue{filteredListings.length === 1 ? 's' : ''} Inserat
               {filteredListings.length === 1 ? '' : 'e'}
             </span>
@@ -374,7 +378,7 @@ export default function App() {
               onClick={() =>
                 markAllSeen(filteredListings.map((item) => item.listing.id))
               }
-              className="inline-flex h-8 items-center gap-1.5 rounded-xl bg-slate-900 px-3 text-xs font-semibold text-white active:scale-95"
+              className="inline-flex h-8 items-center gap-1.5 rounded-xl bg-slate-900 px-3 text-xs font-semibold text-white active:scale-95 dark:bg-blue-600"
             >
               <CheckCheck className="h-3.5 w-3.5" />
               <span>Alle als gesehen markieren</span>
@@ -387,23 +391,23 @@ export default function App() {
             {[1, 2, 3].map((n) => (
               <div
                 key={n}
-                className="h-72 animate-pulse rounded-2xl border border-slate-200 bg-white"
+                className="h-72 animate-pulse rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900"
               />
             ))}
           </div>
         ) : loadError ? (
-          <div className="rounded-2xl border border-rose-200 bg-rose-50 p-6 text-center text-sm text-rose-700">
+          <div className="rounded-2xl border border-rose-200 bg-rose-50 p-6 text-center text-sm text-rose-700 dark:border-rose-900/60 dark:bg-rose-950/50 dark:text-rose-300">
             Fehler beim Laden der Inserate: {loadError}
           </div>
         ) : filteredListings.length === 0 ? (
-          <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-14 text-center">
-            <CarFront className="h-10 w-10 text-slate-300" />
+          <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-14 text-center dark:border-slate-700 dark:bg-slate-900">
+            <CarFront className="h-10 w-10 text-slate-300 dark:text-slate-600" />
             {viewTab === 'new' && counts.all > 0 ? (
               <>
-                <p className="mt-3 text-sm font-semibold text-slate-700">
+                <p className="mt-3 text-sm font-semibold text-slate-700 dark:text-slate-200">
                   Alles gesehen!
                 </p>
-                <p className="mt-1 text-xs text-slate-500">
+                <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
                   Neue Autos erscheinen hier automatisch nach dem nächsten Scan.
                 </p>
                 <button
@@ -416,10 +420,10 @@ export default function App() {
               </>
             ) : (
               <>
-                <p className="mt-3 text-sm font-semibold text-slate-700">
+                <p className="mt-3 text-sm font-semibold text-slate-700 dark:text-slate-200">
                   Keine passenden Inserate gefunden
                 </p>
-                <p className="mt-1 text-xs text-slate-500">
+                <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
                   Passe Standort, Umkreis, Preis oder Kilometerstand im Filter an.
                 </p>
               </>

@@ -190,7 +190,7 @@ export function FilterBar({
   return (
     <div className="mx-auto max-w-2xl space-y-2.5 px-4 pt-3">
       {/* Segmented View Tabs */}
-      <div className="grid grid-cols-4 rounded-xl bg-slate-200/70 p-1 text-xs font-semibold">
+      <div className="grid grid-cols-4 rounded-xl bg-slate-200/70 p-1 text-xs font-semibold dark:bg-slate-800/80">
         {(
           [
             { key: 'new', label: `Neu (${counts.new})` },
@@ -207,8 +207,8 @@ export function FilterBar({
               onClick={() => onViewTabChange(tab.key)}
               className={`h-9 rounded-lg transition ${
                 active
-                  ? 'bg-white text-slate-900 shadow-sm'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-white text-slate-900 shadow-sm dark:bg-slate-700 dark:text-white'
+                  : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
               }`}
             >
               {tab.label}
@@ -221,26 +221,26 @@ export function FilterBar({
       <button
         type="button"
         onClick={() => setPanelOpen((v) => !v)}
-        className="flex w-full items-center justify-between gap-2 rounded-2xl border border-blue-200/80 bg-blue-50/70 px-3.5 py-2.5 text-left transition active:scale-[0.99]"
+        className="flex w-full items-center justify-between gap-2 rounded-2xl border border-blue-200/80 bg-blue-50/70 px-3.5 py-2.5 text-left transition active:scale-[0.99] dark:border-blue-800/60 dark:bg-blue-950/40"
       >
-        <div className="flex flex-wrap items-center gap-1.5 text-xs font-semibold text-blue-950">
-          <span className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[11px] shadow-sm">
-            <MapPin className="h-3 w-3 text-blue-600" />
+        <div className="flex flex-wrap items-center gap-1.5 text-xs font-semibold text-blue-950 dark:text-blue-200">
+          <span className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[11px] shadow-sm dark:bg-slate-900 dark:text-blue-200">
+            <MapPin className="h-3 w-3 text-blue-600 dark:text-blue-400" />
             {filters.locationLabel.replace(/^\d{5}\s+/, '')} ·{' '}
             {filters.radiusKm != null ? `${filters.radiusKm} km` : 'Alle km'}
           </span>
-          <span className="rounded-full bg-white px-2.5 py-1 text-[11px] shadow-sm tabular-nums">
+          <span className="rounded-full bg-white px-2.5 py-1 text-[11px] shadow-sm tabular-nums dark:bg-slate-900 dark:text-blue-200">
             {filters.maxPrice != null
               ? `≤ ${filters.maxPrice.toLocaleString('de-DE')} €`
               : 'Preis: Alle'}
           </span>
-          <span className="rounded-full bg-white px-2.5 py-1 text-[11px] shadow-sm tabular-nums">
+          <span className="rounded-full bg-white px-2.5 py-1 text-[11px] shadow-sm tabular-nums dark:bg-slate-900 dark:text-blue-200">
             {filters.maxMileage != null
               ? `≤ ${filters.maxMileage.toLocaleString('de-DE')} km`
               : 'km-Stand: Alle'}
           </span>
           {filters.maxAgeHours != null && (
-            <span className="rounded-full bg-white px-2.5 py-1 text-[11px] shadow-sm tabular-nums">
+            <span className="rounded-full bg-white px-2.5 py-1 text-[11px] shadow-sm tabular-nums dark:bg-slate-900 dark:text-blue-200">
               {filters.maxAgeHours >= 24
                 ? `≤ ${Math.round(filters.maxAgeHours / 24)} Tage`
                 : `≤ ${filters.maxAgeHours} Std.`}
@@ -248,7 +248,7 @@ export function FilterBar({
           )}
         </div>
 
-        <span className="flex shrink-0 items-center gap-1 text-xs font-bold text-blue-700">
+        <span className="flex shrink-0 items-center gap-1 text-xs font-bold text-blue-700 dark:text-blue-400">
           <span>Filter</span>
           {panelOpen ? (
             <ChevronUp className="h-4 w-4" />
@@ -260,17 +260,17 @@ export function FilterBar({
 
       {/* Expandable Interactive Area / Price / Mileage Filter Panel */}
       {panelOpen && (
-        <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+        <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
           {/* Location Input */}
           <div>
             <div className="mb-1.5 flex items-center justify-between">
               <label
                 htmlFor="location-input"
-                className="text-xs font-bold uppercase tracking-wide text-slate-600"
+                className="text-xs font-bold uppercase tracking-wide text-slate-600 dark:text-slate-400"
               >
                 Standort (Ort oder PLZ)
               </label>
-              <span className="text-[11px] font-medium text-blue-600">
+              <span className="text-[11px] font-medium text-blue-600 dark:text-blue-400">
                 Aktiv: {filters.locationLabel}
               </span>
             </div>
@@ -281,7 +281,7 @@ export function FilterBar({
                 value={locInput}
                 onChange={(e) => setLocInput(e.target.value)}
                 placeholder="z.B. Ober-Ramstadt oder 64372"
-                className="h-11 flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 focus:border-blue-500 focus:bg-white focus:outline-none"
+                className="h-11 flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 focus:border-blue-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-400 dark:focus:bg-slate-800"
               />
               <button
                 type="submit"
@@ -292,17 +292,19 @@ export function FilterBar({
               </button>
             </form>
             {locError && (
-              <p className="mt-1.5 text-xs font-medium text-rose-600">{locError}</p>
+              <p className="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400">
+                {locError}
+              </p>
             )}
           </div>
 
           {/* Radius Slider + Presets */}
           <div>
             <div className="mb-1.5 flex items-center justify-between text-xs">
-              <span className="font-bold uppercase tracking-wide text-slate-600">
+              <span className="font-bold uppercase tracking-wide text-slate-600 dark:text-slate-400">
                 Umkreis
               </span>
-              <span className="font-bold text-slate-900 tabular-nums">
+              <span className="font-bold text-slate-900 tabular-nums dark:text-slate-100">
                 {filters.radiusKm != null ? `${filters.radiusKm} km` : 'Unbegrenzt'}
               </span>
             </div>
@@ -333,7 +335,7 @@ export function FilterBar({
                     className={`h-8 rounded-lg px-2.5 text-xs font-semibold transition ${
                       active
                         ? 'bg-blue-600 text-white'
-                        : 'bg-slate-100 text-slate-700'
+                        : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300'
                     }`}
                   >
                     {preset.label}
@@ -346,7 +348,7 @@ export function FilterBar({
           {/* Max Price Slider + Input + Presets */}
           <div>
             <div className="mb-1.5 flex items-center justify-between text-xs">
-              <span className="font-bold uppercase tracking-wide text-slate-600">
+              <span className="font-bold uppercase tracking-wide text-slate-600 dark:text-slate-400">
                 Max. Preis (€)
               </span>
               <div className="flex items-center gap-1.5">
@@ -364,9 +366,9 @@ export function FilterBar({
                       maxPrice: val ? Math.max(0, Number.parseInt(val, 10)) : null,
                     });
                   }}
-                  className="h-8 w-24 rounded-lg border border-slate-200 px-2 text-right text-xs font-bold text-slate-900 tabular-nums focus:border-blue-500 focus:outline-none"
+                  className="h-8 w-24 rounded-lg border border-slate-200 px-2 text-right text-xs font-bold text-slate-900 tabular-nums focus:border-blue-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                 />
-                <span className="font-semibold text-slate-500">€</span>
+                <span className="font-semibold text-slate-500 dark:text-slate-400">€</span>
               </div>
             </div>
             <input
@@ -396,7 +398,7 @@ export function FilterBar({
                     className={`h-8 rounded-lg px-2.5 text-xs font-semibold transition ${
                       active
                         ? 'bg-blue-600 text-white'
-                        : 'bg-slate-100 text-slate-700'
+                        : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300'
                     }`}
                   >
                     {preset.label}
@@ -409,7 +411,7 @@ export function FilterBar({
           {/* Max Mileage Slider + Input + Presets */}
           <div>
             <div className="mb-1.5 flex items-center justify-between text-xs">
-              <span className="font-bold uppercase tracking-wide text-slate-600">
+              <span className="font-bold uppercase tracking-wide text-slate-600 dark:text-slate-400">
                 Max. Kilometerstand (km)
               </span>
               <div className="flex items-center gap-1.5">
@@ -427,9 +429,9 @@ export function FilterBar({
                       maxMileage: val ? Math.max(0, Number.parseInt(val, 10)) : null,
                     });
                   }}
-                  className="h-8 w-24 rounded-lg border border-slate-200 px-2 text-right text-xs font-bold text-slate-900 tabular-nums focus:border-blue-500 focus:outline-none"
+                  className="h-8 w-24 rounded-lg border border-slate-200 px-2 text-right text-xs font-bold text-slate-900 tabular-nums focus:border-blue-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                 />
-                <span className="font-semibold text-slate-500">km</span>
+                <span className="font-semibold text-slate-500 dark:text-slate-400">km</span>
               </div>
             </div>
             <input
@@ -459,7 +461,7 @@ export function FilterBar({
                     className={`h-8 rounded-lg px-2.5 text-xs font-semibold transition ${
                       active
                         ? 'bg-blue-600 text-white'
-                        : 'bg-slate-100 text-slate-700'
+                        : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300'
                     }`}
                   >
                     {preset.label}
@@ -472,10 +474,10 @@ export function FilterBar({
           {/* Max Age (Only New Listings) */}
           <div>
             <div className="mb-1.5 flex items-center justify-between text-xs">
-              <span className="font-bold uppercase tracking-wide text-slate-600">
+              <span className="font-bold uppercase tracking-wide text-slate-600 dark:text-slate-400">
                 Zeitraum (Nur neue Inserate)
               </span>
-              <span className="font-bold text-slate-900 tabular-nums">
+              <span className="font-bold text-slate-900 tabular-nums dark:text-slate-100">
                 {filters.maxAgeHours == null
                   ? 'Alle'
                   : filters.maxAgeHours >= 24
@@ -496,7 +498,7 @@ export function FilterBar({
                     className={`h-8 rounded-lg px-2.5 text-xs font-semibold transition ${
                       active
                         ? 'bg-blue-600 text-white'
-                        : 'bg-slate-100 text-slate-700'
+                        : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300'
                     }`}
                   >
                     {preset.label}
@@ -507,10 +509,10 @@ export function FilterBar({
           </div>
 
           {/* Background Scraper Info & Helper */}
-          <div className="rounded-xl bg-slate-50 p-3 text-[11px] text-slate-600">
+          <div className="rounded-xl bg-slate-50 p-3 text-[11px] text-slate-600 dark:bg-slate-800/60 dark:text-slate-300">
             {scraperProfile ? (
               <div>
-                <span className="font-semibold text-slate-700">
+                <span className="font-semibold text-slate-700 dark:text-slate-200">
                   Hintergrund-Scan:
                 </span>{' '}
                 PLZ {scraperProfile.plz}
@@ -526,7 +528,7 @@ export function FilterBar({
             )}
 
             {exceedsScraperWindow && (
-              <p className="mt-1 font-medium text-amber-700">
+              <p className="mt-1 font-medium text-amber-700 dark:text-amber-400">
                 Hinweis: Deine Auswahl liegt über dem aktuellen Hintergrund-Scan. Um auch
                 Push-Nachrichten für diesen Bereich zu bekommen, übernimm die Werte in{' '}
                 <code>config.json</code>.
@@ -537,7 +539,7 @@ export function FilterBar({
               <button
                 type="button"
                 onClick={onResetFilters}
-                className="inline-flex h-9 items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 font-semibold text-slate-700 active:scale-95"
+                className="inline-flex h-9 items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 font-semibold text-slate-700 active:scale-95 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 <span>Zurücksetzen</span>
@@ -546,12 +548,12 @@ export function FilterBar({
               <button
                 type="button"
                 onClick={() => void handleCopyConfig()}
-                className="inline-flex h-9 items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 font-semibold text-slate-700 active:scale-95"
+                className="inline-flex h-9 items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 font-semibold text-slate-700 active:scale-95 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
               >
                 {copiedConfig ? (
                   <>
-                    <Check className="h-3.5 w-3.5 text-emerald-600" />
-                    <span className="text-emerald-700">Kopiert!</span>
+                    <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                    <span className="text-emerald-700 dark:text-emerald-400">Kopiert!</span>
                   </>
                 ) : (
                   <>
@@ -574,7 +576,7 @@ export function FilterBar({
             value={searchQuery}
             onChange={(e) => onSearchQueryChange(e.target.value)}
             placeholder="Modell, Ort oder Stichwort…"
-            className="h-10 w-full rounded-xl border border-slate-200 bg-white pl-9 pr-8 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none"
+            className="h-10 w-full rounded-xl border border-slate-200 bg-white pl-9 pr-8 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-500"
           />
           {searchQuery && (
             <button
@@ -589,12 +591,12 @@ export function FilterBar({
         </div>
 
         <div className="relative shrink-0">
-          <SlidersHorizontal className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-500" />
+          <SlidersHorizontal className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-500 dark:text-slate-400" />
           <select
             value={sortBy}
             onChange={(e) => onSortChange(e.target.value as SortOption)}
             aria-label="Sortierung"
-            className="h-10 appearance-none rounded-xl border border-slate-200 bg-white pl-8 pr-7 text-xs font-semibold text-slate-700 focus:border-blue-500 focus:outline-none"
+            className="h-10 appearance-none rounded-xl border border-slate-200 bg-white pl-8 pr-7 text-xs font-semibold text-slate-700 focus:border-blue-500 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
           >
             <option value="newest">Neueste zuerst</option>
             <option value="distance_asc">Entfernung (nächste)</option>
@@ -615,8 +617,8 @@ export function FilterBar({
               onClick={() => onPlatformFilterChange(chip.value)}
               className={`h-8 shrink-0 rounded-full px-3 text-xs font-semibold transition ${
                 active
-                  ? 'bg-slate-900 text-white'
-                  : 'border border-slate-200 bg-white text-slate-600'
+                  ? 'bg-slate-900 text-white dark:bg-blue-600 dark:text-white'
+                  : 'border border-slate-200 bg-white text-slate-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300'
               }`}
             >
               {chip.label}
@@ -629,7 +631,7 @@ export function FilterBar({
             value={selectedProfileId}
             onChange={(e) => onProfileChange(e.target.value)}
             aria-label="Suchprofil"
-            className="ml-auto h-8 shrink-0 rounded-full border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 focus:outline-none"
+            className="ml-auto h-8 shrink-0 rounded-full border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
           >
             <option value="all">Alle Profile</option>
             {profiles.map((p) => (
