@@ -104,6 +104,11 @@
     "lon": 9.5829,
     "place": "Schlüchtern"
   },
+  "36452": {
+    "lat": 50.65,
+    "lon": 10.2,
+    "place": "Kaltenlengsfeld"
+  },
   "55116": {
     "lat": 7315,
     "lon": 50.001,
@@ -239,6 +244,11 @@
     "lon": 7.4167,
     "place": "Saffig"
   },
+  "57639": {
+    "lat": 50.6333,
+    "lon": 7.6667,
+    "place": "Oberdreis"
+  },
   "60314": {
     "lat": 6412,
     "lon": 50.1172,
@@ -293,6 +303,11 @@
     "lat": 50.2352,
     "lon": 8.7579,
     "place": "Karben"
+  },
+  "61194": {
+    "lat": 50.2833,
+    "lon": 8.8333,
+    "place": "Niddatal"
   },
   "61352": {
     "lat": 50.2167,
@@ -349,6 +364,16 @@
     "lon": 8.9169,
     "place": "Hanau"
   },
+  "63456": {
+    "lat": 50.1139,
+    "lon": 8.9107,
+    "place": "Hanau"
+  },
+  "63457": {
+    "lat": 50.1063,
+    "lon": 8.9495,
+    "place": "Hanau"
+  },
   "63486": {
     "lat": 50.1708,
     "lon": 8.922,
@@ -358,6 +383,11 @@
     "lat": 50.0514,
     "lon": 8.96,
     "place": "Seligenstadt"
+  },
+  "63526": {
+    "lat": 50.16,
+    "lon": 8.9943,
+    "place": "Erlensee"
   },
   "63579": {
     "lat": 50.1323,
@@ -384,6 +414,11 @@
     "lon": 9.2,
     "place": "Kefenrod"
   },
+  "63741": {
+    "lat": 49.9751,
+    "lon": 9.1314,
+    "place": "Aschaffenburg"
+  },
   "63743": {
     "lat": 49.9648,
     "lon": 9.1647,
@@ -399,6 +434,11 @@
     "lon": 9.1414,
     "place": "Obernburg am Main"
   },
+  "63791": {
+    "lat": 50.0333,
+    "lon": 9.05,
+    "place": "Karlstein am Main"
+  },
   "63814": {
     "lat": 49.9817,
     "lon": 9.09,
@@ -408,6 +448,11 @@
     "lat": 50.0667,
     "lon": 9.2667,
     "place": "Sommerkahl"
+  },
+  "63849": {
+    "lat": 49.9014,
+    "lon": 9.2217,
+    "place": "Leidersbach"
   },
   "63868": {
     "lat": 49.8833,
@@ -489,6 +534,11 @@
     "lon": 8.9225,
     "place": "Otzberg"
   },
+  "64859": {
+    "lat": 49.9506,
+    "lon": 8.8539,
+    "place": "Eppertshausen"
+  },
   "65187": {
     "lat": 6414,
     "lon": 50.0691,
@@ -528,6 +578,11 @@
     "lat": 49.982,
     "lon": 8.3617,
     "place": "Bischofsheim"
+  },
+  "65549": {
+    "lat": 50.383,
+    "lon": 8.0611,
+    "place": "Limburg an der Lahn"
   },
   "65597": {
     "lat": 50.3286,
@@ -674,6 +729,11 @@
     "lon": 49.6356,
     "place": "Worms"
   },
+  "67551": {
+    "lat": 7319,
+    "lon": 49.6163,
+    "place": "Worms"
+  },
   "67574": {
     "lat": 49.7015,
     "lon": 8.3007,
@@ -724,6 +784,11 @@
     "lon": 8.4965,
     "place": "Mannheim"
   },
+  "68307": {
+    "lat": 49.5462,
+    "lon": 8.4488,
+    "place": "Mannheim"
+  },
   "68309": {
     "lat": 49.5121,
     "lon": 8.5316,
@@ -738,6 +803,11 @@
     "lat": 49.475,
     "lon": 8.6069,
     "place": "Ladenburg"
+  },
+  "68623": {
+    "lat": 49.5942,
+    "lon": 8.4718,
+    "place": "Lampertheim"
   },
   "68723": {
     "lat": 49.3653,
@@ -864,6 +934,11 @@
     "lon": 9.2145,
     "place": "Bad Friedrichshall"
   },
+  "74196": {
+    "lat": 49.2377,
+    "lon": 9.3424,
+    "place": "Neuenstadt am Kocher"
+  },
   "74206": {
     "lat": 49.2293,
     "lon": 9.1613,
@@ -888,6 +963,16 @@
     "lat": 49.0555,
     "lon": 9.2543,
     "place": "Ilsfeld"
+  },
+  "74363": {
+    "lat": 49.0697,
+    "lon": 8.9944,
+    "place": "Güglingen"
+  },
+  "74366": {
+    "lat": 49.045,
+    "lon": 9.1422,
+    "place": "Kirchheim am Neckar"
   },
   "74389": {
     "lat": 49.045,
@@ -989,10 +1074,20 @@
     "lon": 8.3979,
     "place": "Karlsruhe"
   },
+  "76185": {
+    "lat": 49.0111,
+    "lon": 8.3601,
+    "place": "Karlsruhe"
+  },
   "76229": {
     "lat": 49.0047,
     "lon": 8.3858,
     "place": "Karlsruhe"
+  },
+  "76275": {
+    "lat": 48.9445,
+    "lon": 8.4027,
+    "place": "Ettlingen"
   },
   "76287": {
     "lat": 48.9722,
