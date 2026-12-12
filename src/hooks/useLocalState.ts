@@ -3,7 +3,8 @@ import type { UserFilters } from '../types';
 
 const FAVORITES_KEY = 'auto-radar:favorites:v1';
 const HIDDEN_KEY = 'auto-radar:hidden:v1';
-const FILTERS_KEY = 'auto-radar:filters:v1';
+const SEEN_KEY = 'auto-radar:seen:v1';
+const FILTERS_KEY = 'auto-radar:filters:v2';
 
 export const DEFAULT_FILTERS: UserFilters = {
   locationQuery: 'Ober-Ramstadt',
@@ -12,9 +13,10 @@ export const DEFAULT_FILTERS: UserFilters = {
   centerLat: 49.8315,
   centerLon: 8.7428,
   radiusKm: 50,
-  maxPrice: 10000,
+  maxPrice: 1500,
   minPrice: null,
-  maxMileage: 120000,
+  maxMileage: null,
+  maxAgeHours: null,
 };
 
 function readIdSet(key: string): Set<string> {
@@ -63,6 +65,7 @@ export function useLocalState() {
   const [hiddenIds, setHiddenIds] = useState<Set<string>>(() =>
     readIdSet(HIDDEN_KEY)
   );
+  const [seenIds, setSeenIds] = useState<Set<string>>(() => readIdSet(SEEN_KEY));
   const [filters, setFilters] = useState<UserFilters>(() => readFilters());
 
   useEffect(() => {
@@ -72,6 +75,10 @@ export function useLocalState() {
   useEffect(() => {
     writeIdSet(HIDDEN_KEY, hiddenIds);
   }, [hiddenIds]);
+
+  useEffect(() => {
+    writeIdSet(SEEN_KEY, seenIds);
+  }, [seenIds]);
 
   useEffect(() => {
     try {
@@ -99,6 +106,42 @@ export function useLocalState() {
     });
   }, []);
 
+  const markSeen = useCallback((id: string) => {
+    setSeenIds((prev) => {
+      if (prev.has(id)) return prev;
+      const next = new Set(prev);
+      next.add(id);
+      return next;
+    });
+  }, []);
+
+  const unmarkSeen = useCallback((id: string) => {
+    setSeenIds((prev) => {
+      if (!prev.has(id)) return prev;
+      const next = new Set(prev);
+      next.delete(id);
+      return next;
+    });
+  }, []);
+
+  const toggleSeen = useCallback((id: string) => {
+    setSeenIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  }, []);
+
+  const markAllSeen = useCallback((ids: string[]) => {
+    if (ids.length === 0) return;
+    setSeenIds((prev) => {
+      const next = new Set(prev);
+      for (const id of ids) next.add(id);
+      return next;
+    });
+  }, []);
+
   const resetFilters = useCallback(() => {
     setFilters(DEFAULT_FILTERS);
   }, []);
@@ -106,10 +149,15 @@ export function useLocalState() {
   return {
     favoriteIds,
     hiddenIds,
+    seenIds,
     filters,
     setFilters,
     resetFilters,
     toggleFavorite,
     toggleHidden,
+    markSeen,
+    unmarkSeen,
+    toggleSeen,
+    markAllSeen,
   };
 }

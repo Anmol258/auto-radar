@@ -1,30 +1,30 @@
 {
-  "lastRunAt": "2026-12-12T12:06:00.978Z",
-  "totalListings": 46,
-  "newListingsLastRun": 46,
-  "durationMs": 7369,
+  "lastRunAt": "2026-12-12T12:36:57.497Z",
+  "totalListings": 137,
+  "newListingsLastRun": 137,
+  "durationMs": 11917,
   "platforms": {
     "kleinanzeigen": {
       "platform": "kleinanzeigen",
       "label": "Kleinanzeigen",
       "status": "ok",
-      "listingsFound": 27,
-      "newListings": 27,
-      "durationMs": 2031,
+      "listingsFound": 78,
+      "newListings": 78,
+      "durationMs": 4182,
       "httpStatus": 200,
-      "lastCheckedAt": "2026-12-12T12:06:00.978Z",
-      "lastSuccessAt": "2026-12-12T12:06:00.978Z"
+      "lastCheckedAt": "2026-12-12T12:36:57.497Z",
+      "lastSuccessAt": "2026-12-12T12:36:57.497Z"
     },
     "autoscout24": {
       "platform": "autoscout24",
       "label": "AutoScout24",
       "status": "ok",
-      "listingsFound": 20,
-      "newListings": 19,
-      "durationMs": 1431,
+      "listingsFound": 59,
+      "newListings": 59,
+      "durationMs": 4169,
       "httpStatus": 200,
-      "lastCheckedAt": "2026-12-12T12:06:00.978Z",
-      "lastSuccessAt": "2026-12-12T12:06:00.978Z"
+      "lastCheckedAt": "2026-12-12T12:36:57.497Z",
+      "lastSuccessAt": "2026-12-12T12:36:57.497Z"
     },
     "mobilede": {
       "platform": "mobilede",
@@ -32,22 +32,22 @@
       "status": "blocked",
       "listingsFound": 0,
       "newListings": 0,
-      "durationMs": 1450,
+      "durationMs": 1384,
       "httpStatus": 403,
       "error": "ober-ramstadt: HTTP 403 anti-bot / rate limit response",
-      "lastCheckedAt": "2026-12-12T12:06:00.978Z"
+      "lastCheckedAt": "2026-12-12T12:36:57.497Z"
     }
   },
   "activeProfiles": [
     {
       "id": "ober-ramstadt",
-      "name": "Ober-Ramstadt & Umgebung",
+      "name": "Ober-Ramstadt Budget (bis 2.500 €)",
       "plz": "64372",
       "locationName": "Ober-Ramstadt",
       "radiusKm": 100,
-      "maxPrice": 20000,
-      "minPrice": 1000,
-      "maxMileage": 200000
+      "maxPrice": 2500,
+      "minPrice": 100,
+      "maxMileage": null
     }
   ]
 }

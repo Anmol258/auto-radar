@@ -41,11 +41,20 @@ interface FilterBarProps {
   onResetFilters: () => void;
   scraperProfile?: ActiveProfileSummary | null;
   counts: {
+    new: number;
     all: number;
     favorites: number;
     hidden: number;
   };
 }
+
+const AGE_PRESETS: Array<{ value: number | null; label: string }> = [
+  { value: 2, label: '2 Std.' },
+  { value: 6, label: '6 Std.' },
+  { value: 24, label: '24 Std.' },
+  { value: 72, label: '3 Tage' },
+  { value: null, label: 'Alle' },
+];
 
 const PLATFORM_CHIPS: Array<{ value: PlatformFilter; label: string }> = [
   { value: 'all', label: 'Alle' },
@@ -63,18 +72,19 @@ const RADIUS_PRESETS: Array<{ value: number | null; label: string }> = [
 ];
 
 const PRICE_PRESETS: Array<{ value: number | null; label: string }> = [
-  { value: 5000, label: '5.000 €' },
-  { value: 10000, label: '10.000 €' },
-  { value: 15000, label: '15.000 €' },
-  { value: 20000, label: '20.000 €' },
+  { value: 500, label: '500 €' },
+  { value: 1000, label: '1.000 €' },
+  { value: 1500, label: '1.500 €' },
+  { value: 2000, label: '2.000 €' },
+  { value: 2500, label: '2.500 €' },
   { value: null, label: 'Alle' },
 ];
 
 const MILEAGE_PRESETS: Array<{ value: number | null; label: string }> = [
-  { value: 50000, label: '50.000' },
-  { value: 100000, label: '100.000' },
-  { value: 120000, label: '120.000' },
   { value: 150000, label: '150.000' },
+  { value: 200000, label: '200.000' },
+  { value: 250000, label: '250.000' },
+  { value: 300000, label: '300.000' },
   { value: null, label: 'Alle' },
 ];
 
@@ -154,10 +164,12 @@ export function FilterBar({
           plz: filters.locationPlz || scraperProfile?.plz || '64372',
           locationName: filters.locationLabel.replace(/^\d{5}\s+/, ''),
           radiusKm: filters.radiusKm ?? 150,
-          maxPrice: filters.maxPrice ?? 30000,
-          minPrice: filters.minPrice ?? 1000,
-          maxMileage: filters.maxMileage ?? 200000,
+          maxPrice: filters.maxPrice ?? 2500,
+          minPrice: filters.minPrice ?? 100,
+          maxMileage: filters.maxMileage,
           minMileage: null,
+          includeDamaged: true,
+          maxPages: 3,
           make: '',
           model: '',
           minYear: null,
@@ -178,12 +190,13 @@ export function FilterBar({
   return (
     <div className="mx-auto max-w-2xl space-y-2.5 px-4 pt-3">
       {/* Segmented View Tabs */}
-      <div className="grid grid-cols-3 rounded-xl bg-slate-200/70 p-1 text-xs font-semibold">
+      <div className="grid grid-cols-4 rounded-xl bg-slate-200/70 p-1 text-xs font-semibold">
         {(
           [
+            { key: 'new', label: `Neu (${counts.new})` },
             { key: 'all', label: `Alle (${counts.all})` },
             { key: 'favorites', label: `Favoriten (${counts.favorites})` },
-            { key: 'hidden', label: `Ausgeblendet (${counts.hidden})` },
+            { key: 'hidden', label: `Verborgen (${counts.hidden})` },
           ] as Array<{ key: ViewTab; label: string }>
         ).map((tab) => {
           const active = viewTab === tab.key;
@@ -226,6 +239,13 @@ export function FilterBar({
               ? `≤ ${filters.maxMileage.toLocaleString('de-DE')} km`
               : 'km-Stand: Alle'}
           </span>
+          {filters.maxAgeHours != null && (
+            <span className="rounded-full bg-white px-2.5 py-1 text-[11px] shadow-sm tabular-nums">
+              {filters.maxAgeHours >= 24
+                ? `≤ ${Math.round(filters.maxAgeHours / 24)} Tage`
+                : `≤ ${filters.maxAgeHours} Std.`}
+            </span>
+          )}
         </div>
 
         <span className="flex shrink-0 items-center gap-1 text-xs font-bold text-blue-700">
@@ -332,9 +352,9 @@ export function FilterBar({
               <div className="flex items-center gap-1.5">
                 <input
                   type="number"
-                  min={500}
+                  min={0}
                   max={100000}
-                  step={500}
+                  step={100}
                   value={filters.maxPrice ?? ''}
                   placeholder="Alle"
                   onChange={(e) => {
@@ -351,10 +371,10 @@ export function FilterBar({
             </div>
             <input
               type="range"
-              min={1000}
-              max={30000}
-              step={500}
-              value={Math.min(30000, filters.maxPrice ?? 30000)}
+              min={200}
+              max={5000}
+              step={100}
+              value={Math.min(5000, filters.maxPrice ?? 5000)}
               onChange={(e) =>
                 onFiltersChange({
                   ...filters,
@@ -414,10 +434,10 @@ export function FilterBar({
             </div>
             <input
               type="range"
-              min={10000}
-              max={250000}
-              step={5000}
-              value={Math.min(250000, filters.maxMileage ?? 250000)}
+              min={50000}
+              max={400000}
+              step={10000}
+              value={Math.min(400000, filters.maxMileage ?? 400000)}
               onChange={(e) =>
                 onFiltersChange({
                   ...filters,
@@ -435,6 +455,43 @@ export function FilterBar({
                     type="button"
                     onClick={() =>
                       onFiltersChange({ ...filters, maxMileage: preset.value })
+                    }
+                    className={`h-8 rounded-lg px-2.5 text-xs font-semibold transition ${
+                      active
+                        ? 'bg-blue-600 text-white'
+                        : 'bg-slate-100 text-slate-700'
+                    }`}
+                  >
+                    {preset.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Max Age (Only New Listings) */}
+          <div>
+            <div className="mb-1.5 flex items-center justify-between text-xs">
+              <span className="font-bold uppercase tracking-wide text-slate-600">
+                Zeitraum (Nur neue Inserate)
+              </span>
+              <span className="font-bold text-slate-900 tabular-nums">
+                {filters.maxAgeHours == null
+                  ? 'Alle'
+                  : filters.maxAgeHours >= 24
+                    ? `Letzte ${Math.round(filters.maxAgeHours / 24)} Tage`
+                    : `Letzte ${filters.maxAgeHours} Std.`}
+              </span>
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {AGE_PRESETS.map((preset) => {
+                const active = filters.maxAgeHours === preset.value;
+                return (
+                  <button
+                    key={preset.label}
+                    type="button"
+                    onClick={() =>
+                      onFiltersChange({ ...filters, maxAgeHours: preset.value })
                     }
                     className={`h-8 rounded-lg px-2.5 text-xs font-semibold transition ${
                       active

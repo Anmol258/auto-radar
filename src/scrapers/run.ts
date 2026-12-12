@@ -22,6 +22,8 @@ const CONFIG_PATH = path.join(ROOT_DIR, 'config.json');
 const PUBLIC_LISTINGS_PATH = path.join(ROOT_DIR, 'public/data/listings.json');
 const PUBLIC_STATUS_PATH = path.join(ROOT_DIR, 'public/data/status.json');
 const DATA_STATUS_PATH = path.join(ROOT_DIR, 'data/status.json');
+const SEEN_IDS_PATH = path.join(ROOT_DIR, 'data/seen-ids.json');
+const MAX_SEEN_IDS = 5000;
 
 interface AdapterEntry {
   platform: Platform;
@@ -67,10 +69,16 @@ async function main(): Promise<void> {
   const enabledProfiles = (config.profiles || []).filter((p) => p.enabled !== false);
   const existingListings = readJsonSafe<Listing[]>(PUBLIC_LISTINGS_PATH, []);
   const prevStatus = readJsonSafe<StatusReport | null>(DATA_STATUS_PATH, null);
+  const storedSeenIds = readJsonSafe<string[]>(SEEN_IDS_PATH, []);
 
   const listingMap = new Map<string, Listing>();
   for (const item of existingListings) {
     listingMap.set(item.id, item);
+  }
+
+  const seenIdSet = new Set<string>(storedSeenIds);
+  for (const item of existingListings) {
+    seenIdSet.add(item.id);
   }
 
   const brandNewListings: Listing[] = [];
@@ -123,13 +131,14 @@ async function main(): Promise<void> {
                 postedAtText: scraped.postedAtText ?? existing.postedAtText,
                 lastSeenAt: nowIso,
               });
-            } else {
+            } else if (!seenIdSet.has(scraped.id)) {
               const newItem: Listing = {
                 ...scraped,
                 firstSeenAt: nowIso,
                 lastSeenAt: nowIso,
               };
               listingMap.set(newItem.id, newItem);
+              seenIdSet.add(newItem.id);
               brandNewListings.push(newItem);
               newForPlatform += 1;
             }
@@ -196,9 +205,12 @@ async function main(): Promise<void> {
     activeProfiles,
   };
 
+  const seenIdsArray = Array.from(seenIdSet).slice(-MAX_SEEN_IDS);
+
   writeJson(PUBLIC_LISTINGS_PATH, finalListings);
   writeJson(DATA_STATUS_PATH, statusReport);
   writeJson(PUBLIC_STATUS_PATH, statusReport);
+  writeJson(SEEN_IDS_PATH, seenIdsArray);
 
   console.log('\n=== Auto Radar Scrape Summary ===');
   console.log(`Profiles active: ${enabledProfiles.length}`);

@@ -1,6 +1,7 @@
 import {
   Calendar,
   Car,
+  Check,
   Clock,
   ExternalLink,
   Eye,
@@ -19,8 +20,10 @@ interface ListingCardProps {
   distanceKm?: number | null;
   isFavorite: boolean;
   isHidden: boolean;
+  isSeen?: boolean;
   onToggleFavorite: (id: string) => void;
   onToggleHidden: (id: string) => void;
+  onToggleSeen?: (id: string) => void;
 }
 
 const PLATFORM_STYLES: Record<
@@ -46,12 +49,14 @@ export function ListingCard({
   distanceKm,
   isFavorite,
   isHidden,
+  isSeen = false,
   onToggleFavorite,
   onToggleHidden,
+  onToggleSeen,
 }: ListingCardProps) {
   const [imgError, setImgError] = useState(false);
 
-  const isNew = Date.now() - Date.parse(listing.firstSeenAt) < 2 * 60 * 60 * 1000;
+  const isNew = !isSeen;
   const badge = PLATFORM_STYLES[listing.platform];
 
   const priceDisplay =
@@ -102,7 +107,10 @@ export function ListingCard({
           </div>
           <div className="flex items-center gap-1 text-[11px] text-slate-400">
             <Clock className="h-3 w-3" />
-            <span>{formatRelativeTime(listing.firstSeenAt)}</span>
+            <span>
+              {formatRelativeTime(listing.firstSeenAt)}
+              {listing.postedAtText ? ` · ${listing.postedAtText}` : ''}
+            </span>
           </div>
         </div>
 
@@ -151,6 +159,22 @@ export function ListingCard({
           >
             <Heart className={`h-4 w-4 ${isFavorite ? 'fill-current' : ''}`} />
           </button>
+
+          {onToggleSeen && (
+            <button
+              type="button"
+              onClick={() => onToggleSeen(listing.id)}
+              aria-label={isSeen ? 'Als neu markieren' : 'Als gesehen markieren'}
+              title={isSeen ? 'Als neu markieren' : 'Als gesehen markieren'}
+              className={`flex h-11 min-w-[44px] items-center justify-center rounded-xl border px-3 transition active:scale-95 ${
+                isSeen
+                  ? 'border-emerald-200 bg-emerald-50 text-emerald-600'
+                  : 'border-slate-200 bg-white text-slate-500'
+              }`}
+            >
+              <Check className="h-4 w-4" />
+            </button>
+          )}
 
           <button
             type="button"

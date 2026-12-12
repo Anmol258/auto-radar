@@ -63,7 +63,12 @@ async function resolveLocationId(plz: string): Promise<string | null> {
   }
 }
 
-export async function buildKleinanzeigenUrl(profile: SearchProfile): Promise<string> {
+const WANTED_TITLE_RE = /^(suche\b|kaufe\b|ankauf\b|wir kaufen\b)/i;
+
+export async function buildKleinanzeigenUrl(
+  profile: SearchProfile,
+  page = 1
+): Promise<string> {
   const locationId = await resolveLocationId(profile.plz);
 
   if (!locationId) {
@@ -75,12 +80,17 @@ export async function buildKleinanzeigenUrl(profile: SearchProfile): Promise<str
     });
     if (profile.minPrice != null) params.set('minPrice', String(profile.minPrice));
     if (profile.maxPrice != null) params.set('maxPrice', String(profile.maxPrice));
+    if (page > 1) params.set('pageNum', String(page));
     const kw = [profile.make, profile.model].filter(Boolean).join(' ').trim();
     if (kw) params.set('keywords', kw);
     return `https://www.kleinanzeigen.de/s-suchanfrage.html?${params.toString()}`;
   }
 
   const segments = ['https://www.kleinanzeigen.de/s-autos', 'sortierung:neuste'];
+
+  if (page > 1) {
+    segments.push(`seite:${page}`);
+  }
 
   if (profile.minPrice != null || profile.maxPrice != null) {
     const minP = profile.minPrice != null ? String(profile.minPrice) : '';
@@ -119,149 +129,183 @@ export async function buildKleinanzeigenUrl(profile: SearchProfile): Promise<str
 }
 
 export async function scrapeKleinanzeigen(profile: SearchProfile): Promise<AdapterResult> {
-  const requestUrl = await buildKleinanzeigenUrl(profile);
-  await politeDelay(500, 1200);
+  const maxPages = Math.min(Math.max(profile.maxPages ?? 3, 1), 5);
+  const firstPageUrl = await buildKleinanzeigenUrl(profile, 1);
+  const allListings: Listing[] = [];
+  const seenIds = new Set<string>();
+  let lastHttpStatus: number | undefined;
 
-  try {
-    const res = await fetchWithTimeout(requestUrl, {
-      headers: getBrowserHeaders('https://www.kleinanzeigen.de/'),
-    });
-    const html = await res.text();
-    const blockCheck = detectBlockOrCaptcha(res.status, html);
+  for (let page = 1; page <= maxPages; page++) {
+    const requestUrl =
+      page === 1 ? firstPageUrl : await buildKleinanzeigenUrl(profile, page);
+    await politeDelay(page === 1 ? 500 : 400, page === 1 ? 1000 : 900);
 
-    if (blockCheck.blocked) {
-      return {
-        listings: [],
-        status: 'blocked',
-        httpStatus: res.status,
-        error: blockCheck.reason,
-        requestUrl,
-      };
-    }
+    try {
+      const res = await fetchWithTimeout(requestUrl, {
+        headers: getBrowserHeaders('https://www.kleinanzeigen.de/'),
+      });
+      lastHttpStatus = res.status;
+      const html = await res.text();
+      const blockCheck = detectBlockOrCaptcha(res.status, html);
 
-    if (!res.ok) {
-      return {
-        listings: [],
-        status: 'error',
-        httpStatus: res.status,
-        error: `HTTP ${res.status}`,
-        requestUrl,
-      };
-    }
-
-    const $ = cheerio.load(html);
-    const nowIso = new Date().toISOString();
-    const parsed: Listing[] = [];
-    const seenIds = new Set<string>();
-
-    $('article[data-adid]').each((_, el) => {
-      const $el = $(el);
-      if ($el.hasClass('is-topad') || $el.closest('#srchrslt-adtable-topads').length > 0) {
-        return;
+      if (blockCheck.blocked) {
+        if (allListings.length > 0) break;
+        return {
+          listings: [],
+          status: 'blocked',
+          httpStatus: res.status,
+          error: blockCheck.reason,
+          requestUrl,
+        };
       }
 
-      const rawId = $el.attr('data-adid')?.trim();
-      if (!rawId) return;
-      const id = `kleinanzeigen-${rawId}`;
-      if (seenIds.has(id)) return;
-      seenIds.add(id);
+      if (!res.ok) {
+        if (allListings.length > 0) break;
+        return {
+          listings: [],
+          status: 'error',
+          httpStatus: res.status,
+          error: `HTTP ${res.status}`,
+          requestUrl,
+        };
+      }
 
-      let ldTitle = '';
-      let ldImage: string | null = null;
-      const ldRaw = $el.find('script[type="application/ld+json"]').first().html();
-      if (ldRaw) {
-        try {
-          const ld = JSON.parse(ldRaw) as { title?: string; contentUrl?: string };
-          if (ld.title) ldTitle = cleanText(ld.title);
-          if (ld.contentUrl && ld.contentUrl.startsWith('http')) ldImage = ld.contentUrl;
-        } catch {
-          // Ignore malformed ld+json
+      const $ = cheerio.load(html);
+      const nowIso = new Date().toISOString();
+      let newOnPage = 0;
+
+      $('article[data-adid]').each((_, el) => {
+        const $el = $(el);
+        if (
+          $el.hasClass('is-topad') ||
+          $el.closest('.is-topad, #srchrslt-adtable-topads, [data-testid*="topad"]').length > 0
+        ) {
+          return;
         }
-      }
 
-      const href =
-        $el.attr('data-href')?.trim() ||
-        $el.find('h3 a[href], h2 a[href]').first().attr('href')?.trim() ||
-        '';
-      if (!href) return;
-      const url = href.startsWith('http') ? href : `https://www.kleinanzeigen.de${href}`;
+        const hasPromoBadge = $el
+          .find('span, div')
+          .toArray()
+          .some((node) => {
+            const t = cleanText($(node).text());
+            return /^top(-anzeige)?$/i.test(t) || /^highlight$/i.test(t);
+          });
+        if (hasPromoBadge) {
+          return;
+        }
 
-      const title =
-        cleanText(
-          $el.find('h3 a, h2 a').first().text() || $el.find('.ellipsis').first().text()
-        ) || ldTitle;
-      if (!title) return;
+        const rawId = $el.attr('data-adid')?.trim();
+        if (!rawId) return;
+        const id = `kleinanzeigen-${rawId}`;
+        if (seenIds.has(id)) return;
+        seenIds.add(id);
 
-      const priceText = cleanText(
-        $el.find('p.text-title3').first().text() ||
-          $el.find('.aditem-main--middle--price-shipping--price').first().text()
-      );
-      const priceEur =
-        priceText.toLowerCase().includes('vb') && !/\d/.test(priceText)
-          ? null
-          : parseGermanInt(priceText);
+        let ldTitle = '';
+        let ldImage: string | null = null;
+        const ldRaw = $el.find('script[type="application/ld+json"]').first().html();
+        if (ldRaw) {
+          try {
+            const ld = JSON.parse(ldRaw) as { title?: string; contentUrl?: string };
+            if (ld.title) ldTitle = cleanText(ld.title);
+            if (ld.contentUrl && ld.contentUrl.startsWith('http')) ldImage = ld.contentUrl;
+          } catch {
+            // Ignore malformed ld+json
+          }
+        }
 
-      let mileageKm: number | null = null;
-      let year: number | null = null;
-      $el.find('span[data-dhl-promotion], .simpletag').each((__, tagEl) => {
-        const tag = cleanText($(tagEl).text());
-        if (/km/i.test(tag)) {
-          mileageKm = parseGermanInt(tag);
-        } else if (/ez|19\d\d|20\d\d/i.test(tag)) {
-          const parsedYear = parseYear(tag);
-          if (parsedYear) year = parsedYear;
+        const href =
+          $el.attr('data-href')?.trim() ||
+          $el.find('h3 a[href], h2 a[href]').first().attr('href')?.trim() ||
+          '';
+        if (!href) return;
+        const url = href.startsWith('http') ? href : `https://www.kleinanzeigen.de${href}`;
+
+        const title =
+          cleanText(
+            $el.find('h3 a, h2 a').first().text() || $el.find('.ellipsis').first().text()
+          ) || ldTitle;
+        if (!title || WANTED_TITLE_RE.test(title)) return;
+
+        const priceText = cleanText(
+          $el.find('p.text-title3').first().text() ||
+            $el.find('.aditem-main--middle--price-shipping--price').first().text()
+        );
+        const priceEur =
+          priceText.toLowerCase().includes('vb') && !/\d/.test(priceText)
+            ? null
+            : parseGermanInt(priceText);
+
+        let mileageKm: number | null = null;
+        let year: number | null = null;
+        $el.find('span[data-dhl-promotion], .simpletag').each((__, tagEl) => {
+          const tag = cleanText($(tagEl).text());
+          if (/km/i.test(tag)) {
+            mileageKm = parseGermanInt(tag);
+          } else if (/ez|19\d\d|20\d\d/i.test(tag)) {
+            const parsedYear = parseYear(tag);
+            if (parsedYear) year = parsedYear;
+          }
+        });
+
+        const location =
+          cleanText($el.find('svg[data-title="locationOutline"]').next('span').text()) ||
+          cleanText($el.find('.aditem-main--top--left').first().text()) ||
+          profile.plz;
+        const articleText = cleanText($el.text());
+        const dateTextMatch = articleText.match(
+          /(Heute,\s*\d{2}:\d{2}|Gestern,\s*\d{2}:\d{2}|\b\d{2}\.\d{2}\.\d{4}\b)/i
+        );
+        const postedAtText =
+          cleanText($el.find('.aditem-main--top--right').first().text()) ||
+          (dateTextMatch ? dateTextMatch[1] : undefined);
+
+        const imgSrc =
+          ldImage ||
+          $el.find('img').first().attr('src') ||
+          $el.find('img').first().attr('data-src') ||
+          $el.find('.imagebox').first().attr('data-imgsrc') ||
+          null;
+
+        const listing: Listing = {
+          id,
+          platform: 'kleinanzeigen',
+          profileId: profile.id,
+          profileName: profile.name,
+          title,
+          priceEur,
+          mileageKm,
+          year,
+          fuel: profile.fuel ? normalizeFuel(profile.fuel) || null : null,
+          location,
+          url,
+          imageUrl: imgSrc && imgSrc.startsWith('http') ? imgSrc : null,
+          firstSeenAt: nowIso,
+          lastSeenAt: nowIso,
+          postedAtText,
+        };
+
+        if (matchesProfile(listing, profile)) {
+          allListings.push(listing);
+          newOnPage += 1;
         }
       });
 
-      const location =
-        cleanText($el.find('svg[data-title="locationOutline"]').next('span').text()) ||
-        cleanText($el.find('.aditem-main--top--left').first().text()) ||
-        profile.plz;
-      const postedAtText =
-        cleanText($el.find('.aditem-main--top--right').first().text()) || undefined;
-
-      const imgSrc =
-        ldImage ||
-        $el.find('img').first().attr('src') ||
-        $el.find('img').first().attr('data-src') ||
-        $el.find('.imagebox').first().attr('data-imgsrc') ||
-        null;
-
-      const listing: Listing = {
-        id,
-        platform: 'kleinanzeigen',
-        profileId: profile.id,
-        profileName: profile.name,
-        title,
-        priceEur,
-        mileageKm,
-        year,
-        fuel: profile.fuel ? normalizeFuel(profile.fuel) || null : null,
-        location,
-        url,
-        imageUrl: imgSrc && imgSrc.startsWith('http') ? imgSrc : null,
-        firstSeenAt: nowIso,
-        lastSeenAt: nowIso,
-        postedAtText,
+      if (newOnPage === 0) break;
+    } catch (err) {
+      if (allListings.length > 0) break;
+      return {
+        listings: [],
+        status: 'error',
+        error: err instanceof Error ? err.message : String(err),
+        requestUrl,
       };
-
-      if (matchesProfile(listing, profile)) {
-        parsed.push(listing);
-      }
-    });
-
-    return {
-      listings: parsed,
-      status: 'ok',
-      httpStatus: res.status,
-      requestUrl,
-    };
-  } catch (err) {
-    return {
-      listings: [],
-      status: 'error',
-      error: err instanceof Error ? err.message : String(err),
-      requestUrl,
-    };
+    }
   }
+
+  return {
+    listings: allListings,
+    status: 'ok',
+    httpStatus: lastHttpStatus,
+    requestUrl: firstPageUrl,
+  };
 }

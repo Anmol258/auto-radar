@@ -11,7 +11,7 @@ export type {
 } from './scrapers/types';
 
 export type SortOption = 'newest' | 'distance_asc' | 'price_asc' | 'mileage_asc';
-export type ViewTab = 'all' | 'favorites' | 'hidden';
+export type ViewTab = 'new' | 'all' | 'favorites' | 'hidden';
 export type PlatformFilter = 'all' | 'kleinanzeigen' | 'autoscout24' | 'mobilede';
 
 export interface UserFilters {
@@ -24,4 +24,5 @@ export interface UserFilters {
   maxPrice: number | null;
   minPrice: number | null;
   maxMileage: number | null;
+  maxAgeHours: number | null;
 }

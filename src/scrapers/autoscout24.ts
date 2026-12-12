@@ -22,7 +22,7 @@ const FUEL_CODES: Record<string, string> = {
   cng: 'C',
 };
 
-export function buildAutoScout24Url(profile: SearchProfile): string {
+export function buildAutoScout24Url(profile: SearchProfile, page = 1): string {
   const pathParts = ['https://www.autoscout24.de/lst'];
   const makeSlug = slugifySegment(profile.make);
   const modelSlug = slugifySegment(profile.model);
@@ -42,6 +42,13 @@ export function buildAutoScout24Url(profile: SearchProfile): string {
     zip: profile.plz,
     zipr: String(profile.radiusKm),
   });
+
+  if (profile.includeDamaged !== false) {
+    params.set('damaged_listing', 'include');
+  }
+  if (page > 1) {
+    params.set('page', String(page));
+  }
 
   if (profile.minPrice != null) params.set('pricefrom', String(profile.minPrice));
   if (profile.maxPrice != null) params.set('priceto', String(profile.maxPrice));
@@ -78,9 +85,11 @@ function parseFromNextData(
     const rawId = String(item.id ?? '').trim();
     const relUrl = String(item.url ?? '').trim();
     if (!rawId || !relUrl) continue;
+    if (relUrl.includes('/smyle/')) continue;
 
     const vehicle = (item.vehicle as Record<string, unknown>) ?? {};
     const tracking = (item.tracking as Record<string, unknown>) ?? {};
+    if (item.isTopListing === true || tracking.isTopListing === true) continue;
     const priceObj = (item.price as Record<string, unknown>) ?? {};
     const locationObj = (item.location as Record<string, unknown>) ?? {};
     const vehicleDetails = Array.isArray(item.vehicleDetails)
@@ -141,6 +150,13 @@ function parseFromNextData(
         ? images[0]
         : null;
 
+    const postedAge =
+      typeof tracking.age === 'string' && tracking.age.trim()
+        ? tracking.age.trim()
+        : typeof item.createdAt === 'string' && item.createdAt.trim()
+          ? item.createdAt.trim()
+          : undefined;
+
     const listing: Listing = {
       id: `autoscout24-${rawId}`,
       platform: 'autoscout24',
@@ -156,6 +172,7 @@ function parseFromNextData(
       imageUrl,
       firstSeenAt: nowIso,
       lastSeenAt: nowIso,
+      ...(postedAge ? { postedAtText: postedAge } : {}),
     };
 
     if (matchesProfile(listing, profile)) {
@@ -219,65 +236,88 @@ function parseFromDom(
 }
 
 export async function scrapeAutoScout24(profile: SearchProfile): Promise<AdapterResult> {
-  const requestUrl = buildAutoScout24Url(profile);
-  await politeDelay(600, 1400);
+  const maxPages = Math.min(Math.max(profile.maxPages ?? 3, 1), 5);
+  const firstPageUrl = buildAutoScout24Url(profile, 1);
+  const allListings: Listing[] = [];
+  const seenIds = new Set<string>();
+  let lastHttpStatus: number | undefined;
 
-  try {
-    const res = await fetchWithTimeout(requestUrl, {
-      headers: getBrowserHeaders('https://www.autoscout24.de/'),
-    });
-    const html = await res.text();
-    const blockCheck = detectBlockOrCaptcha(res.status, html);
+  for (let page = 1; page <= maxPages; page++) {
+    const requestUrl = buildAutoScout24Url(profile, page);
+    await politeDelay(page === 1 ? 600 : 450, page === 1 ? 1200 : 950);
 
-    if (blockCheck.blocked) {
-      return {
-        listings: [],
-        status: 'blocked',
-        httpStatus: res.status,
-        error: blockCheck.reason,
-        requestUrl,
-      };
-    }
+    try {
+      const res = await fetchWithTimeout(requestUrl, {
+        headers: getBrowserHeaders('https://www.autoscout24.de/'),
+      });
+      lastHttpStatus = res.status;
+      const html = await res.text();
+      const blockCheck = detectBlockOrCaptcha(res.status, html);
 
-    if (!res.ok) {
+      if (blockCheck.blocked) {
+        if (allListings.length > 0) break;
+        return {
+          listings: [],
+          status: 'blocked',
+          httpStatus: res.status,
+          error: blockCheck.reason,
+          requestUrl,
+        };
+      }
+
+      if (!res.ok) {
+        if (allListings.length > 0) break;
+        return {
+          listings: [],
+          status: 'error',
+          httpStatus: res.status,
+          error: `HTTP ${res.status}`,
+          requestUrl,
+        };
+      }
+
+      const $ = cheerio.load(html);
+      const nowIso = new Date().toISOString();
+      const nextDataText = $('#__NEXT_DATA__').html();
+
+      let pageListings: Listing[] = [];
+      if (nextDataText) {
+        try {
+          pageListings = parseFromNextData(nextDataText, profile, nowIso);
+        } catch {
+          pageListings = [];
+        }
+      }
+
+      if (pageListings.length === 0) {
+        pageListings = parseFromDom($, profile, nowIso);
+      }
+
+      let newOnPage = 0;
+      for (const item of pageListings) {
+        if (!seenIds.has(item.id)) {
+          seenIds.add(item.id);
+          allListings.push(item);
+          newOnPage += 1;
+        }
+      }
+
+      if (newOnPage === 0) break;
+    } catch (err) {
+      if (allListings.length > 0) break;
       return {
         listings: [],
         status: 'error',
-        httpStatus: res.status,
-        error: `HTTP ${res.status}`,
+        error: err instanceof Error ? err.message : String(err),
         requestUrl,
       };
     }
-
-    const $ = cheerio.load(html);
-    const nowIso = new Date().toISOString();
-    const nextDataText = $('#__NEXT_DATA__').html();
-
-    let listings: Listing[] = [];
-    if (nextDataText) {
-      try {
-        listings = parseFromNextData(nextDataText, profile, nowIso);
-      } catch {
-        listings = [];
-      }
-    }
-
-    if (listings.length === 0) {
-      listings = parseFromDom($, profile, nowIso);
-    }
-
-    return {
-      listings,
-      status: 'ok',
-      httpStatus: res.status,
-      requestUrl,
-    };
-  } catch (err) {
-    return {
-      listings: [],
-      status: 'error',
-      error: err instanceof Error ? err.message : String(err),
-      requestUrl,
-    };
   }
+
+  return {
+    listings: allListings,
+    status: 'ok',
+    httpStatus: lastHttpStatus,
+    requestUrl: firstPageUrl,
+  };
 }

@@ -1,4 +1,4 @@
-import { CarFront } from 'lucide-react';
+import { CarFront, CheckCheck } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { FilterBar } from './components/FilterBar';
 import { Header } from './components/Header';
@@ -26,7 +26,7 @@ export default function App() {
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
 
-  const [viewTab, setViewTab] = useState<ViewTab>('all');
+  const [viewTab, setViewTab] = useState<ViewTab>('new');
   const [platformFilter, setPlatformFilter] = useState<PlatformFilter>('all');
   const [sortBy, setSortBy] = useState<SortOption>('newest');
   const [searchQuery, setSearchQuery] = useState('');
@@ -35,11 +35,14 @@ export default function App() {
   const {
     favoriteIds,
     hiddenIds,
+    seenIds,
     filters,
     setFilters,
     resetFilters,
     toggleFavorite,
     toggleHidden,
+    toggleSeen,
+    markAllSeen,
   } = useLocalState();
 
   const loadData = useCallback(async (manual = false) => {
@@ -85,6 +88,7 @@ export default function App() {
   }, [listings]);
 
   const counts = useMemo(() => {
+    let newCount = 0;
     let all = 0;
     let favorites = 0;
     let hidden = 0;
@@ -93,20 +97,24 @@ export default function App() {
         hidden += 1;
       } else {
         all += 1;
+        if (!seenIds.has(item.id)) newCount += 1;
         if (favoriteIds.has(item.id)) favorites += 1;
       }
     }
-    return { all, favorites, hidden };
-  }, [listings, favoriteIds, hiddenIds]);
+    return { new: newCount, all, favorites, hidden };
+  }, [listings, favoriteIds, hiddenIds, seenIds]);
 
   const filteredListings = useMemo<ListingWithDistance[]>(() => {
     const q = searchQuery.trim().toLowerCase();
+    const nowMs = Date.now();
 
     const matched: ListingWithDistance[] = [];
     for (const item of listings) {
       const isFav = favoriteIds.has(item.id);
       const isHid = hiddenIds.has(item.id);
+      const isSeen = seenIds.has(item.id);
 
+      if (viewTab === 'new' && (isHid || isSeen)) continue;
       if (viewTab === 'all' && isHid) continue;
       if (viewTab === 'favorites' && (!isFav || isHid)) continue;
       if (viewTab === 'hidden' && !isHid) continue;
@@ -114,6 +122,16 @@ export default function App() {
       if (platformFilter !== 'all' && item.platform !== platformFilter) continue;
       if (selectedProfileId !== 'all' && item.profileId !== selectedProfileId) {
         continue;
+      }
+
+      if (filters.maxAgeHours != null) {
+        const seenAtMs = Date.parse(item.firstSeenAt);
+        if (
+          !Number.isNaN(seenAtMs) &&
+          nowMs - seenAtMs > filters.maxAgeHours * 3600 * 1000
+        ) {
+          continue;
+        }
       }
 
       if (filters.maxPrice != null && item.priceEur != null && item.priceEur > filters.maxPrice) {
@@ -169,6 +187,7 @@ export default function App() {
     listings,
     favoriteIds,
     hiddenIds,
+    seenIds,
     viewTab,
     platformFilter,
     selectedProfileId,
@@ -208,6 +227,25 @@ export default function App() {
       />
 
       <main className="mx-auto max-w-2xl px-4 pt-4">
+        {viewTab === 'new' && filteredListings.length > 0 && (
+          <div className="mb-3 flex items-center justify-between gap-2 rounded-2xl border border-slate-200 bg-white px-3.5 py-2.5 shadow-sm">
+            <span className="text-xs font-semibold text-slate-700">
+              {filteredListings.length} neue{filteredListings.length === 1 ? 's' : ''} Inserat
+              {filteredListings.length === 1 ? '' : 'e'}
+            </span>
+            <button
+              type="button"
+              onClick={() =>
+                markAllSeen(filteredListings.map((item) => item.listing.id))
+              }
+              className="inline-flex h-8 items-center gap-1.5 rounded-xl bg-slate-900 px-3 text-xs font-semibold text-white active:scale-95"
+            >
+              <CheckCheck className="h-3.5 w-3.5" />
+              <span>Alle als gesehen markieren</span>
+            </button>
+          </div>
+        )}
+
         {isLoading ? (
           <div className="space-y-4">
             {[1, 2, 3].map((n) => (
@@ -224,12 +262,32 @@ export default function App() {
         ) : filteredListings.length === 0 ? (
           <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-14 text-center">
             <CarFront className="h-10 w-10 text-slate-300" />
-            <p className="mt-3 text-sm font-semibold text-slate-700">
-              Keine passenden Inserate gefunden
-            </p>
-            <p className="mt-1 text-xs text-slate-500">
-              Passe Standort, Umkreis, Preis oder Kilometerstand im Filter an.
-            </p>
+            {viewTab === 'new' && counts.all > 0 ? (
+              <>
+                <p className="mt-3 text-sm font-semibold text-slate-700">
+                  Alles gesehen!
+                </p>
+                <p className="mt-1 text-xs text-slate-500">
+                  Neue Autos erscheinen hier automatisch nach dem nächsten Scan.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setViewTab('all')}
+                  className="mt-4 inline-flex h-10 items-center rounded-xl bg-blue-600 px-4 text-xs font-semibold text-white active:scale-95"
+                >
+                  Alle Inserate anzeigen ({counts.all})
+                </button>
+              </>
+            ) : (
+              <>
+                <p className="mt-3 text-sm font-semibold text-slate-700">
+                  Keine passenden Inserate gefunden
+                </p>
+                <p className="mt-1 text-xs text-slate-500">
+                  Passe Standort, Umkreis, Preis oder Kilometerstand im Filter an.
+                </p>
+              </>
+            )}
           </div>
         ) : (
           <div className="space-y-4">
@@ -240,8 +298,10 @@ export default function App() {
                 distanceKm={distanceKm}
                 isFavorite={favoriteIds.has(listing.id)}
                 isHidden={hiddenIds.has(listing.id)}
+                isSeen={seenIds.has(listing.id)}
                 onToggleFavorite={toggleFavorite}
                 onToggleHidden={toggleHidden}
+                onToggleSeen={toggleSeen}
               />
             ))}
           </div>

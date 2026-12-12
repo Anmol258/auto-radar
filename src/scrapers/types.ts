@@ -26,6 +26,8 @@ export interface SearchProfile {
   model?: string | null;
   minYear?: number | null;
   fuel?: string | null;
+  includeDamaged?: boolean;
+  maxPages?: number;
 }
 
 export interface AppConfig {
