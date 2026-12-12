@@ -1,0 +1,207 @@
+{
+  "27498": {
+    "lat": 54.1667,
+    "lon": 7.8833,
+    "place": "Helgoland"
+  },
+  "35466": {
+    "lat": 50.6833,
+    "lon": 8.8667,
+    "place": "Rabenau"
+  },
+  "35576": {
+    "lat": 50.5665,
+    "lon": 8.5247,
+    "place": "Wetzlar"
+  },
+  "36041": {
+    "lat": 50.5569,
+    "lon": 9.643,
+    "place": "Fulda"
+  },
+  "36100": {
+    "lat": 50.5709,
+    "lon": 9.7296,
+    "place": "Petersberg"
+  },
+  "55481": {
+    "lat": 49.95,
+    "lon": 7.45,
+    "place": "Rödern"
+  },
+  "55546": {
+    "lat": 49.85,
+    "lon": 7.95,
+    "place": "Pfaffen-Schwabenheim"
+  },
+  "60439": {
+    "lat": 6412,
+    "lon": 50.1574,
+    "place": "Frankfurt am Main"
+  },
+  "60596": {
+    "lat": 6412,
+    "lon": 50.0977,
+    "place": "Frankfurt am Main"
+  },
+  "60598": {
+    "lat": 6412,
+    "lon": 50.0811,
+    "place": "Frankfurt am Main"
+  },
+  "61130": {
+    "lat": 50.25,
+    "lon": 8.9,
+    "place": "Nidderau"
+  },
+  "63179": {
+    "lat": 50.0697,
+    "lon": 8.844,
+    "place": "Obertshausen"
+  },
+  "63452": {
+    "lat": 50.1442,
+    "lon": 8.9169,
+    "place": "Hanau"
+  },
+  "63579": {
+    "lat": 50.1323,
+    "lon": 9.1346,
+    "place": "Freigericht"
+  },
+  "63825": {
+    "lat": 50.0667,
+    "lon": 9.2667,
+    "place": "Sommerkahl"
+  },
+  "64291": {
+    "lat": 6411,
+    "lon": 49.9111,
+    "place": "Darmstadt"
+  },
+  "64293": {
+    "lat": 6411,
+    "lon": 49.8875,
+    "place": "Darmstadt"
+  },
+  "64372": {
+    "lat": 49.8315,
+    "lon": 8.7428,
+    "place": "Ober-Ramstadt"
+  },
+  "64546": {
+    "lat": 49.9947,
+    "lon": 8.5836,
+    "place": "Mörfelden-Walldorf"
+  },
+  "64823": {
+    "lat": 49.8678,
+    "lon": 8.9339,
+    "place": "Groß-Umstadt"
+  },
+  "65187": {
+    "lat": 6414,
+    "lon": 50.0691,
+    "place": "Wiesbaden"
+  },
+  "65201": {
+    "lat": 6414,
+    "lon": 50.0441,
+    "place": "Wiesbaden"
+  },
+  "65203": {
+    "lat": 6414,
+    "lon": 50.045,
+    "place": "Wiesbaden"
+  },
+  "65428": {
+    "lat": 49.9807,
+    "lon": 8.432,
+    "place": "Rüsselsheim"
+  },
+  "65597": {
+    "lat": 50.3286,
+    "lon": 8.1476,
+    "place": "Hünfelden"
+  },
+  "65936": {
+    "lat": 6412,
+    "lon": 50.1239,
+    "place": "Frankfurt am Main"
+  },
+  "67061": {
+    "lat": 7314,
+    "lon": 49.4705,
+    "place": "Ludwigshafen am Rhein"
+  },
+  "67136": {
+    "lat": 49.4611,
+    "lon": 8.2922,
+    "place": "Fußgönheim"
+  },
+  "67165": {
+    "lat": 49.3953,
+    "lon": 8.4403,
+    "place": "Waldsee"
+  },
+  "67376": {
+    "lat": 49.2942,
+    "lon": 8.345,
+    "place": "Harthausen"
+  },
+  "68519": {
+    "lat": 49.5388,
+    "lon": 8.5758,
+    "place": "Viernheim"
+  },
+  "69198": {
+    "lat": 49.4706,
+    "lon": 8.6604,
+    "place": "Schriesheim"
+  },
+  "71665": {
+    "lat": 48.9354,
+    "lon": 8.9606,
+    "place": "Vaihingen an der Enz"
+  },
+  "74080": {
+    "lat": 49.1386,
+    "lon": 9.1954,
+    "place": "Heilbronn"
+  },
+  "74232": {
+    "lat": 49.0711,
+    "lon": 9.2928,
+    "place": "Abstatt"
+  },
+  "74589": {
+    "lat": 49.1815,
+    "lon": 10.0688,
+    "place": "Satteldorf"
+  },
+  "74831": {
+    "lat": 49.283,
+    "lon": 9.1763,
+    "place": "Gundelsheim"
+  },
+  "74838": {
+    "lat": 49.4619,
+    "lon": 9.2111,
+    "place": "Limbach"
+  },
+  "97440": {
+    "lat": 49.9906,
+    "lon": 10.0942,
+    "place": "Werneck"
+  },
+  "97877": {
+    "lat": 49.7539,
+    "lon": 9.5154,
+    "place": "Wertheim"
+  },
+  "97944": {
+    "lat": 49.4882,
+    "lon": 9.6647,
+    "place": "Boxberg"
+  }
+}

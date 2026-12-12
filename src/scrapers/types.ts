@@ -16,6 +16,7 @@ export interface SearchProfile {
   name: string;
   enabled: boolean;
   plz: string;
+  locationName?: string | null;
   radiusKm: number;
   maxPrice?: number | null;
   minPrice?: number | null;
@@ -44,6 +45,9 @@ export interface Listing {
   year: number | null;
   fuel: string | null;
   location: string;
+  plz?: string | null;
+  lat?: number | null;
+  lon?: number | null;
   url: string;
   imageUrl: string | null;
   firstSeenAt: string;
@@ -64,12 +68,24 @@ export interface PlatformStatus {
   lastSuccessAt?: string;
 }
 
+export interface ActiveProfileSummary {
+  id: string;
+  name: string;
+  plz: string;
+  locationName?: string | null;
+  radiusKm: number;
+  maxPrice?: number | null;
+  minPrice?: number | null;
+  maxMileage?: number | null;
+}
+
 export interface StatusReport {
   lastRunAt: string;
   totalListings: number;
   newListingsLastRun: number;
   durationMs: number;
   platforms: Record<Platform, PlatformStatus>;
+  activeProfiles?: ActiveProfileSummary[];
 }
 
 export interface AdapterResult {

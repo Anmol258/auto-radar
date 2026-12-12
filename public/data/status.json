@@ -1,8 +1,8 @@
 {
-  "lastRunAt": "2026-12-12T09:59:34.782Z",
-  "totalListings": 47,
-  "newListingsLastRun": 47,
-  "durationMs": 5304,
+  "lastRunAt": "2026-12-12T12:06:00.978Z",
+  "totalListings": 46,
+  "newListingsLastRun": 46,
+  "durationMs": 7369,
   "platforms": {
     "kleinanzeigen": {
       "platform": "kleinanzeigen",
@@ -10,21 +10,21 @@
       "status": "ok",
       "listingsFound": 27,
       "newListings": 27,
-      "durationMs": 1720,
+      "durationMs": 2031,
       "httpStatus": 200,
-      "lastCheckedAt": "2026-12-12T09:59:34.782Z",
-      "lastSuccessAt": "2026-12-12T09:59:34.782Z"
+      "lastCheckedAt": "2026-12-12T12:06:00.978Z",
+      "lastSuccessAt": "2026-12-12T12:06:00.978Z"
     },
     "autoscout24": {
       "platform": "autoscout24",
       "label": "AutoScout24",
       "status": "ok",
       "listingsFound": 20,
-      "newListings": 20,
-      "durationMs": 2112,
+      "newListings": 19,
+      "durationMs": 1431,
       "httpStatus": 200,
-      "lastCheckedAt": "2026-12-12T09:59:34.782Z",
-      "lastSuccessAt": "2026-12-12T09:59:34.782Z"
+      "lastCheckedAt": "2026-12-12T12:06:00.978Z",
+      "lastSuccessAt": "2026-12-12T12:06:00.978Z"
     },
     "mobilede": {
       "platform": "mobilede",
@@ -32,10 +32,22 @@
       "status": "blocked",
       "listingsFound": 0,
       "newListings": 0,
-      "durationMs": 1469,
+      "durationMs": 1450,
       "httpStatus": 403,
-      "error": "frankfurt-budget: HTTP 403 anti-bot / rate limit response",
-      "lastCheckedAt": "2026-12-12T09:59:34.782Z"
+      "error": "ober-ramstadt: HTTP 403 anti-bot / rate limit response",
+      "lastCheckedAt": "2026-12-12T12:06:00.978Z"
     }
-  }
+  },
+  "activeProfiles": [
+    {
+      "id": "ober-ramstadt",
+      "name": "Ober-Ramstadt & Umgebung",
+      "plz": "64372",
+      "locationName": "Ober-Ramstadt",
+      "radiusKm": 100,
+      "maxPrice": 20000,
+      "minPrice": 1000,
+      "maxMileage": 200000
+    }
+  ]
 }

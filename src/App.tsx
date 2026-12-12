@@ -12,6 +12,12 @@ import type {
   StatusReport,
   ViewTab,
 } from './types';
+import { haversineKm } from './utils/geo';
+
+interface ListingWithDistance {
+  listing: Listing;
+  distanceKm: number | null;
+}
 
 export default function App() {
   const [listings, setListings] = useState<Listing[]>([]);
@@ -26,7 +32,15 @@ export default function App() {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedProfileId, setSelectedProfileId] = useState('all');
 
-  const { favoriteIds, hiddenIds, toggleFavorite, toggleHidden } = useLocalState();
+  const {
+    favoriteIds,
+    hiddenIds,
+    filters,
+    setFilters,
+    resetFilters,
+    toggleFavorite,
+    toggleHidden,
+  } = useLocalState();
 
   const loadData = useCallback(async (manual = false) => {
     if (manual) setIsRefreshing(true);
@@ -85,42 +99,71 @@ export default function App() {
     return { all, favorites, hidden };
   }, [listings, favoriteIds, hiddenIds]);
 
-  const filteredListings = useMemo(() => {
+  const filteredListings = useMemo<ListingWithDistance[]>(() => {
     const q = searchQuery.trim().toLowerCase();
 
-    const filtered = listings.filter((item) => {
+    const matched: ListingWithDistance[] = [];
+    for (const item of listings) {
       const isFav = favoriteIds.has(item.id);
       const isHid = hiddenIds.has(item.id);
 
-      if (viewTab === 'all' && isHid) return false;
-      if (viewTab === 'favorites' && (!isFav || isHid)) return false;
-      if (viewTab === 'hidden' && !isHid) return false;
+      if (viewTab === 'all' && isHid) continue;
+      if (viewTab === 'favorites' && (!isFav || isHid)) continue;
+      if (viewTab === 'hidden' && !isHid) continue;
 
-      if (platformFilter !== 'all' && item.platform !== platformFilter) return false;
+      if (platformFilter !== 'all' && item.platform !== platformFilter) continue;
       if (selectedProfileId !== 'all' && item.profileId !== selectedProfileId) {
-        return false;
+        continue;
+      }
+
+      if (filters.maxPrice != null && item.priceEur != null && item.priceEur > filters.maxPrice) {
+        continue;
+      }
+      if (filters.minPrice != null && item.priceEur != null && item.priceEur < filters.minPrice) {
+        continue;
+      }
+      if (
+        filters.maxMileage != null &&
+        item.mileageKm != null &&
+        item.mileageKm > filters.maxMileage
+      ) {
+        continue;
+      }
+
+      const distanceKm =
+        item.lat != null && item.lon != null
+          ? haversineKm(filters.centerLat, filters.centerLon, item.lat, item.lon)
+          : null;
+
+      if (filters.radiusKm != null && distanceKm != null && distanceKm > filters.radiusKm) {
+        continue;
       }
 
       if (q) {
         const haystack = `${item.title} ${item.location} ${item.fuel ?? ''}`.toLowerCase();
-        if (!haystack.includes(q)) return false;
+        if (!haystack.includes(q)) continue;
       }
 
-      return true;
-    });
+      matched.push({ listing: item, distanceKm });
+    }
 
-    return filtered.sort((a, b) => {
+    return matched.sort((a, b) => {
+      if (sortBy === 'distance_asc') {
+        const da = a.distanceKm ?? Number.MAX_SAFE_INTEGER;
+        const db = b.distanceKm ?? Number.MAX_SAFE_INTEGER;
+        return da - db;
+      }
       if (sortBy === 'price_asc') {
-        const pa = a.priceEur ?? Number.MAX_SAFE_INTEGER;
-        const pb = b.priceEur ?? Number.MAX_SAFE_INTEGER;
+        const pa = a.listing.priceEur ?? Number.MAX_SAFE_INTEGER;
+        const pb = b.listing.priceEur ?? Number.MAX_SAFE_INTEGER;
         return pa - pb;
       }
       if (sortBy === 'mileage_asc') {
-        const ma = a.mileageKm ?? Number.MAX_SAFE_INTEGER;
-        const mb = b.mileageKm ?? Number.MAX_SAFE_INTEGER;
+        const ma = a.listing.mileageKm ?? Number.MAX_SAFE_INTEGER;
+        const mb = b.listing.mileageKm ?? Number.MAX_SAFE_INTEGER;
         return ma - mb;
       }
-      return Date.parse(b.firstSeenAt) - Date.parse(a.firstSeenAt);
+      return Date.parse(b.listing.firstSeenAt) - Date.parse(a.listing.firstSeenAt);
     });
   }, [
     listings,
@@ -129,6 +172,7 @@ export default function App() {
     viewTab,
     platformFilter,
     selectedProfileId,
+    filters,
     searchQuery,
     sortBy,
   ]);
@@ -156,6 +200,10 @@ export default function App() {
         profiles={profiles}
         selectedProfileId={selectedProfileId}
         onProfileChange={setSelectedProfileId}
+        filters={filters}
+        onFiltersChange={setFilters}
+        onResetFilters={resetFilters}
+        scraperProfile={status?.activeProfiles?.[0] ?? null}
         counts={counts}
       />
 
@@ -180,15 +228,16 @@ export default function App() {
               Keine passenden Inserate gefunden
             </p>
             <p className="mt-1 text-xs text-slate-500">
-              Passe deine Filter an oder warte auf den nächsten automatischen Scan.
+              Passe Standort, Umkreis, Preis oder Kilometerstand im Filter an.
             </p>
           </div>
         ) : (
           <div className="space-y-4">
-            {filteredListings.map((listing) => (
+            {filteredListings.map(({ listing, distanceKm }) => (
               <ListingCard
                 key={listing.id}
                 listing={listing}
+                distanceKm={distanceKm}
                 isFavorite={favoriteIds.has(listing.id)}
                 isHidden={hiddenIds.has(listing.id)}
                 onToggleFavorite={toggleFavorite}

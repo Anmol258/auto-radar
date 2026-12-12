@@ -1,10 +1,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { scrapeAutoScout24 } from './autoscout24.js';
+import { enrichListingsWithCoords } from './geo.js';
 import { scrapeKleinanzeigen } from './kleinanzeigen.js';
 import { scrapeMobileDe } from './mobilede.js';
 import { notifyNewListings } from './notify.js';
 import type {
+  ActiveProfileSummary,
   AdapterResult,
   AppConfig,
   Listing,
@@ -161,7 +163,7 @@ async function main(): Promise<void> {
   const cutoffMs = Date.now() - maxAgeDays * 24 * 60 * 60 * 1000;
   const maxListings = config.maxListings && config.maxListings > 0 ? config.maxListings : 500;
 
-  const finalListings = Array.from(listingMap.values())
+  const sortedListings = Array.from(listingMap.values())
     .filter((item) => {
       const seenMs = Date.parse(item.firstSeenAt);
       return Number.isNaN(seenMs) || seenMs >= cutoffMs;
@@ -169,8 +171,21 @@ async function main(): Promise<void> {
     .sort((a, b) => Date.parse(b.firstSeenAt) - Date.parse(a.firstSeenAt))
     .slice(0, maxListings);
 
+  const finalListings = await enrichListingsWithCoords(sortedListings);
+
   // Send push notifications for newly discovered listings
   await notifyNewListings(brandNewListings, existingListings.length);
+
+  const activeProfiles: ActiveProfileSummary[] = enabledProfiles.map((p) => ({
+    id: p.id,
+    name: p.name,
+    plz: p.plz,
+    locationName: p.locationName ?? null,
+    radiusKm: p.radiusKm,
+    maxPrice: p.maxPrice ?? null,
+    minPrice: p.minPrice ?? null,
+    maxMileage: p.maxMileage ?? null,
+  }));
 
   const statusReport: StatusReport = {
     lastRunAt: nowIso,
@@ -178,6 +193,7 @@ async function main(): Promise<void> {
     newListingsLastRun: brandNewListings.length,
     durationMs: Date.now() - runStart,
     platforms: platformStatuses,
+    activeProfiles,
   };
 
   writeJson(PUBLIC_LISTINGS_PATH, finalListings);

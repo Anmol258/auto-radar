@@ -16,6 +16,7 @@ import { formatRelativeTime } from './StatusBanner';
 
 interface ListingCardProps {
   listing: Listing;
+  distanceKm?: number | null;
   isFavorite: boolean;
   isHidden: boolean;
   onToggleFavorite: (id: string) => void;
@@ -42,6 +43,7 @@ const PLATFORM_STYLES: Record<
 
 export function ListingCard({
   listing,
+  distanceKm,
   isFavorite,
   isHidden,
   onToggleFavorite,
@@ -131,6 +133,7 @@ export function ListingCard({
           <span className="inline-flex items-center gap-1 rounded-lg bg-slate-100 px-2 py-1 font-medium">
             <MapPin className="h-3.5 w-3.5 text-slate-400" />
             {listing.location}
+            {distanceKm != null ? ` · ${distanceKm} km` : ''}
           </span>
         </div>
 

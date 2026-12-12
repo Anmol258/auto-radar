@@ -1,5 +1,23 @@
-import { Search, SlidersHorizontal, X } from 'lucide-react';
-import type { PlatformFilter, SortOption, ViewTab } from '../types';
+import {
+  Check,
+  ChevronDown,
+  ChevronUp,
+  Copy,
+  MapPin,
+  RotateCcw,
+  Search,
+  SlidersHorizontal,
+  X,
+} from 'lucide-react';
+import { useEffect, useState, type FormEvent } from 'react';
+import type {
+  ActiveProfileSummary,
+  PlatformFilter,
+  SortOption,
+  UserFilters,
+  ViewTab,
+} from '../types';
+import { resolveGermanLocation } from '../utils/geo';
 
 interface ProfileOption {
   id: string;
@@ -18,6 +36,10 @@ interface FilterBarProps {
   profiles: ProfileOption[];
   selectedProfileId: string;
   onProfileChange: (id: string) => void;
+  filters: UserFilters;
+  onFiltersChange: (next: UserFilters) => void;
+  onResetFilters: () => void;
+  scraperProfile?: ActiveProfileSummary | null;
   counts: {
     all: number;
     favorites: number;
@@ -32,6 +54,30 @@ const PLATFORM_CHIPS: Array<{ value: PlatformFilter; label: string }> = [
   { value: 'mobilede', label: 'mobile.de' },
 ];
 
+const RADIUS_PRESETS: Array<{ value: number | null; label: string }> = [
+  { value: 25, label: '25 km' },
+  { value: 50, label: '50 km' },
+  { value: 100, label: '100 km' },
+  { value: 150, label: '150 km' },
+  { value: null, label: 'Alle' },
+];
+
+const PRICE_PRESETS: Array<{ value: number | null; label: string }> = [
+  { value: 5000, label: '5.000 €' },
+  { value: 10000, label: '10.000 €' },
+  { value: 15000, label: '15.000 €' },
+  { value: 20000, label: '20.000 €' },
+  { value: null, label: 'Alle' },
+];
+
+const MILEAGE_PRESETS: Array<{ value: number | null; label: string }> = [
+  { value: 50000, label: '50.000' },
+  { value: 100000, label: '100.000' },
+  { value: 120000, label: '120.000' },
+  { value: 150000, label: '150.000' },
+  { value: null, label: 'Alle' },
+];
+
 export function FilterBar({
   viewTab,
   onViewTabChange,
@@ -44,8 +90,91 @@ export function FilterBar({
   profiles,
   selectedProfileId,
   onProfileChange,
+  filters,
+  onFiltersChange,
+  onResetFilters,
+  scraperProfile,
   counts,
 }: FilterBarProps) {
+  const [panelOpen, setPanelOpen] = useState(false);
+  const [locInput, setLocInput] = useState(filters.locationQuery);
+  const [locBusy, setLocBusy] = useState(false);
+  const [locError, setLocError] = useState<string | null>(null);
+  const [copiedConfig, setCopiedConfig] = useState(false);
+
+  useEffect(() => {
+    setLocInput(filters.locationQuery);
+  }, [filters.locationQuery]);
+
+  async function handleLocationSubmit(e: FormEvent) {
+    e.preventDefault();
+    const trimmed = locInput.trim();
+    if (!trimmed) return;
+    setLocBusy(true);
+    setLocError(null);
+    const resolved = await resolveGermanLocation(trimmed);
+    setLocBusy(false);
+
+    if (!resolved) {
+      setLocError('Ort oder PLZ nicht gefunden (z.B. „Ober-Ramstadt“ oder „64372“).');
+      return;
+    }
+
+    onFiltersChange({
+      ...filters,
+      locationQuery: trimmed,
+      locationLabel: resolved.label,
+      locationPlz: resolved.plz,
+      centerLat: resolved.lat,
+      centerLon: resolved.lon,
+    });
+  }
+
+  const exceedsScraperWindow = Boolean(
+    scraperProfile &&
+      ((filters.radiusKm != null && filters.radiusKm > scraperProfile.radiusKm) ||
+        (filters.maxPrice != null &&
+          scraperProfile.maxPrice != null &&
+          filters.maxPrice > scraperProfile.maxPrice) ||
+        (filters.maxMileage != null &&
+          scraperProfile.maxMileage != null &&
+          filters.maxMileage > scraperProfile.maxMileage) ||
+        (filters.locationPlz && filters.locationPlz !== scraperProfile.plz))
+  );
+
+  async function handleCopyConfig() {
+    const configObj = {
+      maxAgeDays: 14,
+      maxListings: 500,
+      profiles: [
+        {
+          id: 'ober-ramstadt',
+          name: `${filters.locationLabel} Filter`,
+          enabled: true,
+          plz: filters.locationPlz || scraperProfile?.plz || '64372',
+          locationName: filters.locationLabel.replace(/^\d{5}\s+/, ''),
+          radiusKm: filters.radiusKm ?? 150,
+          maxPrice: filters.maxPrice ?? 30000,
+          minPrice: filters.minPrice ?? 1000,
+          maxMileage: filters.maxMileage ?? 200000,
+          minMileage: null,
+          make: '',
+          model: '',
+          minYear: null,
+          fuel: '',
+        },
+      ],
+    };
+
+    try {
+      await navigator.clipboard.writeText(JSON.stringify(configObj, null, 2));
+      setCopiedConfig(true);
+      setTimeout(() => setCopiedConfig(false), 2000);
+    } catch {
+      // Clipboard may be unavailable in insecure contexts
+    }
+  }
+
   return (
     <div className="mx-auto max-w-2xl space-y-2.5 px-4 pt-3">
       {/* Segmented View Tabs */}
@@ -74,6 +203,310 @@ export function FilterBar({
           );
         })}
       </div>
+
+      {/* Active Filter Summary Pill + Toggle */}
+      <button
+        type="button"
+        onClick={() => setPanelOpen((v) => !v)}
+        className="flex w-full items-center justify-between gap-2 rounded-2xl border border-blue-200/80 bg-blue-50/70 px-3.5 py-2.5 text-left transition active:scale-[0.99]"
+      >
+        <div className="flex flex-wrap items-center gap-1.5 text-xs font-semibold text-blue-950">
+          <span className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[11px] shadow-sm">
+            <MapPin className="h-3 w-3 text-blue-600" />
+            {filters.locationLabel.replace(/^\d{5}\s+/, '')} ·{' '}
+            {filters.radiusKm != null ? `${filters.radiusKm} km` : 'Alle km'}
+          </span>
+          <span className="rounded-full bg-white px-2.5 py-1 text-[11px] shadow-sm tabular-nums">
+            {filters.maxPrice != null
+              ? `≤ ${filters.maxPrice.toLocaleString('de-DE')} €`
+              : 'Preis: Alle'}
+          </span>
+          <span className="rounded-full bg-white px-2.5 py-1 text-[11px] shadow-sm tabular-nums">
+            {filters.maxMileage != null
+              ? `≤ ${filters.maxMileage.toLocaleString('de-DE')} km`
+              : 'km-Stand: Alle'}
+          </span>
+        </div>
+
+        <span className="flex shrink-0 items-center gap-1 text-xs font-bold text-blue-700">
+          <span>Filter</span>
+          {panelOpen ? (
+            <ChevronUp className="h-4 w-4" />
+          ) : (
+            <ChevronDown className="h-4 w-4" />
+          )}
+        </span>
+      </button>
+
+      {/* Expandable Interactive Area / Price / Mileage Filter Panel */}
+      {panelOpen && (
+        <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+          {/* Location Input */}
+          <div>
+            <div className="mb-1.5 flex items-center justify-between">
+              <label
+                htmlFor="location-input"
+                className="text-xs font-bold uppercase tracking-wide text-slate-600"
+              >
+                Standort (Ort oder PLZ)
+              </label>
+              <span className="text-[11px] font-medium text-blue-600">
+                Aktiv: {filters.locationLabel}
+              </span>
+            </div>
+            <form onSubmit={(e) => void handleLocationSubmit(e)} className="flex gap-2">
+              <input
+                id="location-input"
+                type="text"
+                value={locInput}
+                onChange={(e) => setLocInput(e.target.value)}
+                placeholder="z.B. Ober-Ramstadt oder 64372"
+                className="h-11 flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 focus:border-blue-500 focus:bg-white focus:outline-none"
+              />
+              <button
+                type="submit"
+                disabled={locBusy}
+                className="h-11 shrink-0 rounded-xl bg-blue-600 px-4 text-xs font-semibold text-white active:scale-95 disabled:opacity-60"
+              >
+                {locBusy ? 'Suche…' : 'Anwenden'}
+              </button>
+            </form>
+            {locError && (
+              <p className="mt-1.5 text-xs font-medium text-rose-600">{locError}</p>
+            )}
+          </div>
+
+          {/* Radius Slider + Presets */}
+          <div>
+            <div className="mb-1.5 flex items-center justify-between text-xs">
+              <span className="font-bold uppercase tracking-wide text-slate-600">
+                Umkreis
+              </span>
+              <span className="font-bold text-slate-900 tabular-nums">
+                {filters.radiusKm != null ? `${filters.radiusKm} km` : 'Unbegrenzt'}
+              </span>
+            </div>
+            <input
+              type="range"
+              min={10}
+              max={250}
+              step={5}
+              value={filters.radiusKm ?? 250}
+              onChange={(e) =>
+                onFiltersChange({
+                  ...filters,
+                  radiusKm: Number.parseInt(e.target.value, 10),
+                })
+              }
+              className="h-2 w-full cursor-pointer accent-blue-600"
+            />
+            <div className="mt-2 flex flex-wrap gap-1.5">
+              {RADIUS_PRESETS.map((preset) => {
+                const active = filters.radiusKm === preset.value;
+                return (
+                  <button
+                    key={preset.label}
+                    type="button"
+                    onClick={() =>
+                      onFiltersChange({ ...filters, radiusKm: preset.value })
+                    }
+                    className={`h-8 rounded-lg px-2.5 text-xs font-semibold transition ${
+                      active
+                        ? 'bg-blue-600 text-white'
+                        : 'bg-slate-100 text-slate-700'
+                    }`}
+                  >
+                    {preset.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Max Price Slider + Input + Presets */}
+          <div>
+            <div className="mb-1.5 flex items-center justify-between text-xs">
+              <span className="font-bold uppercase tracking-wide text-slate-600">
+                Max. Preis (€)
+              </span>
+              <div className="flex items-center gap-1.5">
+                <input
+                  type="number"
+                  min={500}
+                  max={100000}
+                  step={500}
+                  value={filters.maxPrice ?? ''}
+                  placeholder="Alle"
+                  onChange={(e) => {
+                    const val = e.target.value.trim();
+                    onFiltersChange({
+                      ...filters,
+                      maxPrice: val ? Math.max(0, Number.parseInt(val, 10)) : null,
+                    });
+                  }}
+                  className="h-8 w-24 rounded-lg border border-slate-200 px-2 text-right text-xs font-bold text-slate-900 tabular-nums focus:border-blue-500 focus:outline-none"
+                />
+                <span className="font-semibold text-slate-500">€</span>
+              </div>
+            </div>
+            <input
+              type="range"
+              min={1000}
+              max={30000}
+              step={500}
+              value={Math.min(30000, filters.maxPrice ?? 30000)}
+              onChange={(e) =>
+                onFiltersChange({
+                  ...filters,
+                  maxPrice: Number.parseInt(e.target.value, 10),
+                })
+              }
+              className="h-2 w-full cursor-pointer accent-blue-600"
+            />
+            <div className="mt-2 flex flex-wrap gap-1.5">
+              {PRICE_PRESETS.map((preset) => {
+                const active = filters.maxPrice === preset.value;
+                return (
+                  <button
+                    key={preset.label}
+                    type="button"
+                    onClick={() =>
+                      onFiltersChange({ ...filters, maxPrice: preset.value })
+                    }
+                    className={`h-8 rounded-lg px-2.5 text-xs font-semibold transition ${
+                      active
+                        ? 'bg-blue-600 text-white'
+                        : 'bg-slate-100 text-slate-700'
+                    }`}
+                  >
+                    {preset.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Max Mileage Slider + Input + Presets */}
+          <div>
+            <div className="mb-1.5 flex items-center justify-between text-xs">
+              <span className="font-bold uppercase tracking-wide text-slate-600">
+                Max. Kilometerstand (km)
+              </span>
+              <div className="flex items-center gap-1.5">
+                <input
+                  type="number"
+                  min={5000}
+                  max={500000}
+                  step={5000}
+                  value={filters.maxMileage ?? ''}
+                  placeholder="Alle"
+                  onChange={(e) => {
+                    const val = e.target.value.trim();
+                    onFiltersChange({
+                      ...filters,
+                      maxMileage: val ? Math.max(0, Number.parseInt(val, 10)) : null,
+                    });
+                  }}
+                  className="h-8 w-24 rounded-lg border border-slate-200 px-2 text-right text-xs font-bold text-slate-900 tabular-nums focus:border-blue-500 focus:outline-none"
+                />
+                <span className="font-semibold text-slate-500">km</span>
+              </div>
+            </div>
+            <input
+              type="range"
+              min={10000}
+              max={250000}
+              step={5000}
+              value={Math.min(250000, filters.maxMileage ?? 250000)}
+              onChange={(e) =>
+                onFiltersChange({
+                  ...filters,
+                  maxMileage: Number.parseInt(e.target.value, 10),
+                })
+              }
+              className="h-2 w-full cursor-pointer accent-blue-600"
+            />
+            <div className="mt-2 flex flex-wrap gap-1.5">
+              {MILEAGE_PRESETS.map((preset) => {
+                const active = filters.maxMileage === preset.value;
+                return (
+                  <button
+                    key={preset.label}
+                    type="button"
+                    onClick={() =>
+                      onFiltersChange({ ...filters, maxMileage: preset.value })
+                    }
+                    className={`h-8 rounded-lg px-2.5 text-xs font-semibold transition ${
+                      active
+                        ? 'bg-blue-600 text-white'
+                        : 'bg-slate-100 text-slate-700'
+                    }`}
+                  >
+                    {preset.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Background Scraper Info & Helper */}
+          <div className="rounded-xl bg-slate-50 p-3 text-[11px] text-slate-600">
+            {scraperProfile ? (
+              <div>
+                <span className="font-semibold text-slate-700">
+                  Hintergrund-Scan:
+                </span>{' '}
+                PLZ {scraperProfile.plz}
+                {scraperProfile.locationName ? ` (${scraperProfile.locationName})` : ''} ·{' '}
+                {scraperProfile.radiusKm} km · bis{' '}
+                {scraperProfile.maxPrice?.toLocaleString('de-DE') ?? '∞'} € · bis{' '}
+                {scraperProfile.maxMileage?.toLocaleString('de-DE') ?? '∞'} km
+              </div>
+            ) : (
+              <div>
+                Filter wirken sofort auf die geladenen Inserate.
+              </div>
+            )}
+
+            {exceedsScraperWindow && (
+              <p className="mt-1 font-medium text-amber-700">
+                Hinweis: Deine Auswahl liegt über dem aktuellen Hintergrund-Scan. Um auch
+                Push-Nachrichten für diesen Bereich zu bekommen, übernimm die Werte in{' '}
+                <code>config.json</code>.
+              </p>
+            )}
+
+            <div className="mt-2.5 flex items-center justify-between gap-2">
+              <button
+                type="button"
+                onClick={onResetFilters}
+                className="inline-flex h-9 items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 font-semibold text-slate-700 active:scale-95"
+              >
+                <RotateCcw className="h-3.5 w-3.5" />
+                <span>Zurücksetzen</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => void handleCopyConfig()}
+                className="inline-flex h-9 items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 font-semibold text-slate-700 active:scale-95"
+              >
+                {copiedConfig ? (
+                  <>
+                    <Check className="h-3.5 w-3.5 text-emerald-600" />
+                    <span className="text-emerald-700">Kopiert!</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="h-3.5 w-3.5" />
+                    <span>config.json kopieren</span>
+                  </>
+                )}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Search & Sort Row */}
       <div className="flex items-center gap-2">
@@ -107,6 +540,7 @@ export function FilterBar({
             className="h-10 appearance-none rounded-xl border border-slate-200 bg-white pl-8 pr-7 text-xs font-semibold text-slate-700 focus:border-blue-500 focus:outline-none"
           >
             <option value="newest">Neueste zuerst</option>
+            <option value="distance_asc">Entfernung (nächste)</option>
             <option value="price_asc">Preis aufsteigend</option>
             <option value="mileage_asc">Kilometerstand</option>
           </select>
