@@ -154,6 +154,11 @@
     "lon": 9.7296,
     "place": "Petersberg"
   },
+  "36103": {
+    "lat": 50.4171,
+    "lon": 9.5649,
+    "place": "Flieden"
+  },
   "36119": {
     "lat": 50.4449,
     "lon": 9.6076,
@@ -253,6 +258,11 @@
     "lat": 6414,
     "lon": 50.0102,
     "place": "Mainz-Kastel"
+  },
+  "55262": {
+    "lat": 50,
+    "lon": 8.1261,
+    "place": "Heidesheim am Rhein"
   },
   "55270": {
     "lat": 49.9328,
