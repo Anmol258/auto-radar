@@ -1,19 +1,19 @@
 {
-  "lastRunAt": "2026-12-13T12:43:11.786Z",
+  "lastRunAt": "2026-12-13T13:17:00.421Z",
   "totalListings": 500,
-  "newListingsLastRun": 65,
-  "durationMs": 21302,
+  "newListingsLastRun": 57,
+  "durationMs": 23169,
   "platforms": {
     "kleinanzeigen": {
       "platform": "kleinanzeigen",
       "label": "Kleinanzeigen",
       "status": "ok",
       "listingsFound": 80,
-      "newListings": 64,
-      "durationMs": 4342,
+      "newListings": 56,
+      "durationMs": 5638,
       "httpStatus": 200,
-      "lastCheckedAt": "2026-12-13T12:43:11.786Z",
-      "lastSuccessAt": "2026-12-13T12:43:11.786Z"
+      "lastCheckedAt": "2026-12-13T13:17:00.421Z",
+      "lastSuccessAt": "2026-12-13T13:17:00.421Z"
     },
     "autoscout24": {
       "platform": "autoscout24",
@@ -21,10 +21,10 @@
       "status": "ok",
       "listingsFound": 60,
       "newListings": 1,
-      "durationMs": 4692,
+      "durationMs": 4194,
       "httpStatus": 200,
-      "lastCheckedAt": "2026-12-13T12:43:11.786Z",
-      "lastSuccessAt": "2026-12-13T12:43:11.786Z"
+      "lastCheckedAt": "2026-12-13T13:17:00.421Z",
+      "lastSuccessAt": "2026-12-13T13:17:00.421Z"
     },
     "mobilede": {
       "platform": "mobilede",
@@ -32,10 +32,10 @@
       "status": "blocked",
       "listingsFound": 0,
       "newListings": 0,
-      "durationMs": 1568,
+      "durationMs": 1010,
       "httpStatus": 403,
       "error": "ober-ramstadt: HTTP 403 anti-bot / rate limit response",
-      "lastCheckedAt": "2026-12-13T12:43:11.786Z"
+      "lastCheckedAt": "2026-12-13T13:17:00.421Z"
     }
   },
   "activeProfiles": [
