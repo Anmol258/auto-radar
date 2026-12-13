@@ -109,6 +109,11 @@
     "lon": 8.4763,
     "place": "Aßlar"
   },
+  "35619": {
+    "lat": 50.4725,
+    "lon": 8.4072,
+    "place": "Braunfels Altenkirchen"
+  },
   "35625": {
     "lat": 50.521,
     "lon": 8.5758,
@@ -173,6 +178,11 @@
     "lat": 50.4171,
     "lon": 9.5649,
     "place": "Flieden"
+  },
+  "36115": {
+    "lat": 50.5327,
+    "lon": 9.9929,
+    "place": "Hilders"
   },
   "36119": {
     "lat": 50.4449,
@@ -484,6 +494,16 @@
     "lon": 7.3833,
     "place": "Ochtendung"
   },
+  "56330": {
+    "lat": 50.3,
+    "lon": 7.45,
+    "place": "Kobern-Gondorf"
+  },
+  "56337": {
+    "lat": 50.3667,
+    "lon": 7.75,
+    "place": "Arzbach"
+  },
   "56346": {
     "lat": 50.1833,
     "lon": 7.6833,
@@ -619,6 +639,11 @@
     "lon": 50.1574,
     "place": "Frankfurt am Main"
   },
+  "60486": {
+    "lat": 6412,
+    "lon": 50.1184,
+    "place": "Frankfurt am Main"
+  },
   "60488": {
     "lat": 6412,
     "lon": 50.137,
@@ -693,6 +718,11 @@
     "lat": 50.3763,
     "lon": 8.7276,
     "place": "Bad Nauheim"
+  },
+  "61267": {
+    "lat": 50.29,
+    "lon": 8.515,
+    "place": "Neu-Anspach"
   },
   "61273": {
     "lat": 50.2945,
@@ -1293,6 +1323,11 @@
     "lat": 50.4039,
     "lon": 8.0401,
     "place": "Elz"
+  },
+  "65606": {
+    "lat": 50.3833,
+    "lon": 8.2,
+    "place": "Villmar"
   },
   "65620": {
     "lat": 50.5167,
@@ -1963,6 +1998,11 @@
     "lat": 49.045,
     "lon": 9.0369,
     "place": "Cleebronn"
+  },
+  "74397": {
+    "lat": 49.0636,
+    "lon": 8.975,
+    "place": "Pfaffenhofen"
   },
   "74405": {
     "lat": 49.003,
