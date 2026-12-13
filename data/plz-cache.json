@@ -59,6 +59,11 @@
     "lon": 8.5247,
     "place": "Wetzlar"
   },
+  "35586": {
+    "lat": 50.55,
+    "lon": 8.5,
+    "place": "Wetzlar"
+  },
   "35625": {
     "lat": 50.521,
     "lon": 8.5758,
@@ -494,6 +499,11 @@
     "lon": 50.0894,
     "place": "Offenbach"
   },
+  "63071": {
+    "lat": 6413,
+    "lon": 50.0993,
+    "place": "Offenbach"
+  },
   "63075": {
     "lat": 6413,
     "lon": 50.123,
@@ -754,6 +764,11 @@
     "lon": 8.5216,
     "place": "Büttelborn"
   },
+  "64584": {
+    "lat": 49.7836,
+    "lon": 8.4744,
+    "place": "Biebesheim am Rhein"
+  },
   "64747": {
     "lat": 49.8,
     "lon": 9.0667,
@@ -823,6 +838,11 @@
     "lat": 50.145,
     "lon": 8.0772,
     "place": "Bad Schwalbach"
+  },
+  "65329": {
+    "lat": 50.2,
+    "lon": 8.0667,
+    "place": "Hohenstein"
   },
   "65366": {
     "lat": 50.0056,
@@ -1059,6 +1079,11 @@
     "lon": 8.3007,
     "place": "Osthofen"
   },
+  "67595": {
+    "lat": 49.7278,
+    "lon": 8.2922,
+    "place": "Bechtheim"
+  },
   "67655": {
     "lat": 7312,
     "lon": 49.4425,
@@ -1218,6 +1243,11 @@
     "lat": 49.5956,
     "lon": 8.7311,
     "place": "Mörlenbach"
+  },
+  "69517": {
+    "lat": 49.5325,
+    "lon": 8.7295,
+    "place": "Gorxheimertal"
   },
   "71522": {
     "lat": 48.9432,
@@ -1479,6 +1509,11 @@
     "lon": 8.9097,
     "place": "Eppingen"
   },
+  "75045": {
+    "lat": 49.0257,
+    "lon": 8.5861,
+    "place": "Walzbachtal"
+  },
   "75050": {
     "lat": 49.1564,
     "lon": 8.9819,
@@ -1718,6 +1753,11 @@
     "lat": 49.6192,
     "lon": 9.8422,
     "place": "Wittighausen"
+  },
+  "97980": {
+    "lat": 49.4763,
+    "lon": 9.7727,
+    "place": "Bad Mergentheim"
   },
   "98634": {
     "lat": 50.6,
