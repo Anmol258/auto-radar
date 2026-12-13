@@ -4,6 +4,11 @@
     "lon": 7.8833,
     "place": "Helgoland"
   },
+  "35305": {
+    "lat": 50.6193,
+    "lon": 8.9295,
+    "place": "Grünberg"
+  },
   "35325": {
     "lat": 50.6284,
     "lon": 9.0547,
@@ -38,6 +43,11 @@
     "lat": 50.5374,
     "lon": 8.6497,
     "place": "Linden"
+  },
+  "35447": {
+    "lat": 50.5914,
+    "lon": 8.8396,
+    "place": "Reiskirchen"
   },
   "35452": {
     "lat": 50.5867,
@@ -88,6 +98,11 @@
     "lat": 50.4889,
     "lon": 8.4806,
     "place": "Schöffengrund"
+  },
+  "35644": {
+    "lat": 50.6689,
+    "lon": 8.4896,
+    "place": "Hohenahr"
   },
   "35745": {
     "lat": 50.6762,
@@ -229,6 +244,11 @@
     "lon": 8.0942,
     "place": "Schwabenheim an der Selz"
   },
+  "55276": {
+    "lat": 49.8372,
+    "lon": 8.3497,
+    "place": "Dienheim"
+  },
   "55278": {
     "lat": 49.8364,
     "lon": 8.2569,
@@ -253,6 +273,11 @@
     "lat": 49.9596,
     "lon": 7.9194,
     "place": "Bingen am Rhein"
+  },
+  "55413": {
+    "lat": 50.0167,
+    "lon": 7.85,
+    "place": "Trechtingshausen"
   },
   "55435": {
     "lat": 49.9656,
@@ -394,6 +419,11 @@
     "lon": 7.796,
     "place": "Wirges"
   },
+  "56427": {
+    "lat": 50.4833,
+    "lon": 7.8,
+    "place": "Siershahn"
+  },
   "56564": {
     "lat": 50.4326,
     "lon": 7.463,
@@ -504,6 +534,11 @@
     "lon": 50.0994,
     "place": "Frankfurt am Main"
   },
+  "61118": {
+    "lat": 50.1764,
+    "lon": 8.7358,
+    "place": "Bad Vilbel"
+  },
   "61130": {
     "lat": 50.25,
     "lon": 8.9,
@@ -513,6 +548,11 @@
     "lat": 50.2056,
     "lon": 8.8333,
     "place": "Schöneck"
+  },
+  "61169": {
+    "lat": 50.3303,
+    "lon": 8.7621,
+    "place": "Friedberg"
   },
   "61184": {
     "lat": 50.2352,
@@ -689,6 +729,11 @@
     "lon": 9.2861,
     "place": "Biebergemünd"
   },
+  "63607": {
+    "lat": 50.2537,
+    "lon": 9.2938,
+    "place": "Wächtersbach"
+  },
   "63628": {
     "lat": 50.2833,
     "lon": 9.3667,
@@ -713,6 +758,11 @@
     "lat": 50.2591,
     "lon": 8.9776,
     "place": "Limeshain"
+  },
+  "63697": {
+    "lat": 50.4,
+    "lon": 9.1333,
+    "place": "Hirzenhain"
   },
   "63699": {
     "lat": 50.35,
@@ -974,6 +1024,11 @@
     "lon": 8.1338,
     "place": "Taunusstein"
   },
+  "65239": {
+    "lat": 50.0151,
+    "lon": 8.3446,
+    "place": "Hochheim am Main"
+  },
   "65307": {
     "lat": 50.145,
     "lon": 8.0772,
@@ -1043,6 +1098,11 @@
     "lat": 50.3833,
     "lon": 8.05,
     "place": "Limburg an der Lahn"
+  },
+  "65558": {
+    "lat": 50.4167,
+    "lon": 7.9333,
+    "place": "Eppenrod"
   },
   "65597": {
     "lat": 50.3286,
@@ -1203,6 +1263,16 @@
     "lat": 49.5875,
     "lon": 8.3578,
     "place": "Bobenheim-Roxheim"
+  },
+  "67259": {
+    "lat": 49.5869,
+    "lon": 8.3222,
+    "place": "Kleinniedesheim"
+  },
+  "67308": {
+    "lat": 49.6158,
+    "lon": 8.0883,
+    "place": "Rüssingen"
   },
   "67346": {
     "lat": 7318,
@@ -1714,6 +1784,11 @@
     "lon": 9.2111,
     "place": "Limbach"
   },
+  "74842": {
+    "lat": 49.3486,
+    "lon": 9.2539,
+    "place": "Billigheim"
+  },
   "74847": {
     "lat": 49.3519,
     "lon": 9.0908,
@@ -1804,6 +1879,11 @@
     "lon": 8.3979,
     "place": "Karlsruhe"
   },
+  "76135": {
+    "lat": 48.9907,
+    "lon": 8.3719,
+    "place": "Karlsruhe"
+  },
   "76149": {
     "lat": 49.0402,
     "lon": 8.3936,
@@ -1879,6 +1959,11 @@
     "lon": 8.6214,
     "place": "Kronau"
   },
+  "76726": {
+    "lat": 49.2093,
+    "lon": 8.359,
+    "place": "Germersheim"
+  },
   "76771": {
     "lat": 49.1658,
     "lon": 8.3264,
@@ -1934,6 +2019,11 @@
     "lon": 10.0498,
     "place": "Ochsenfurt"
   },
+  "97209": {
+    "lat": 49.8244,
+    "lon": 9.8792,
+    "place": "Veitshöchheim"
+  },
   "97228": {
     "lat": 49.7904,
     "lon": 10.0247,
@@ -1968,6 +2058,11 @@
     "lat": 49.9906,
     "lon": 10.0942,
     "place": "Werneck"
+  },
+  "97493": {
+    "lat": 50.0082,
+    "lon": 10.1818,
+    "place": "Bergrheinfeld"
   },
   "97523": {
     "lat": 49.9167,
