@@ -309,6 +309,11 @@
     "lon": 49.995,
     "place": "Mainz"
   },
+  "55126": {
+    "lat": 7315,
+    "lon": 49.9836,
+    "place": "Mainz"
+  },
   "55127": {
     "lat": 7315,
     "lon": 50,
@@ -944,6 +949,11 @@
     "lon": 8.472,
     "place": "Königstein im Taunus Mammolshain"
   },
+  "61476": {
+    "lat": 50.1789,
+    "lon": 8.5134,
+    "place": "Kronberg im Taunus"
+  },
   "63065": {
     "lat": 6413,
     "lon": 50.1054,
@@ -1008,6 +1018,11 @@
     "lat": 49.9832,
     "lon": 8.8234,
     "place": "Rödermark"
+  },
+  "63329": {
+    "lat": 49.966,
+    "lon": 8.6736,
+    "place": "Egelsbach"
   },
   "63450": {
     "lat": 50.1316,
@@ -1394,6 +1409,11 @@
     "lon": 8.5216,
     "place": "Büttelborn"
   },
+  "64579": {
+    "lat": 49.7584,
+    "lon": 8.4861,
+    "place": "Gernsheim"
+  },
   "64584": {
     "lat": 49.7836,
     "lon": 8.4744,
@@ -1638,6 +1658,11 @@
     "lat": 50.3701,
     "lon": 8.0223,
     "place": "Diez"
+  },
+  "65589": {
+    "lat": 50.45,
+    "lon": 8.05,
+    "place": "Hadamar"
   },
   "65597": {
     "lat": 50.3286,
@@ -1899,6 +1924,11 @@
     "lon": 8.3578,
     "place": "Bobenheim-Roxheim"
   },
+  "67245": {
+    "lat": 49.5167,
+    "lon": 8.2874,
+    "place": "Lambsheim"
+  },
   "67259": {
     "lat": 49.5869,
     "lon": 8.3222,
@@ -2089,6 +2119,11 @@
     "lon": 8.4653,
     "place": "Mannheim"
   },
+  "68163": {
+    "lat": 49.4883,
+    "lon": 8.4647,
+    "place": "Mannheim"
+  },
   "68165": {
     "lat": 49.4772,
     "lon": 8.4818,
@@ -2229,6 +2264,11 @@
     "lon": 8.6824,
     "place": "Heidelberg"
   },
+  "69124": {
+    "lat": 49.3829,
+    "lon": 8.6656,
+    "place": "Heidelberg"
+  },
   "69126": {
     "lat": 49.3757,
     "lon": 8.6911,
@@ -2288,6 +2328,11 @@
     "lat": 49.57,
     "lon": 8.8317,
     "place": "Wald-Michelbach"
+  },
+  "69493": {
+    "lat": 49.5062,
+    "lon": 8.6657,
+    "place": "Hirschberg an der Bergstraße"
   },
   "69502": {
     "lat": 49.5917,
@@ -2604,6 +2649,11 @@
     "lon": 9.324,
     "place": "Buchen (Odenwald)"
   },
+  "74736": {
+    "lat": 49.609,
+    "lon": 9.4766,
+    "place": "Hardheim"
+  },
   "74821": {
     "lat": 49.3537,
     "lon": 9.1343,
@@ -2638,6 +2688,11 @@
     "lat": 49.3003,
     "lon": 9.1418,
     "place": "Haßmersheim"
+  },
+  "74858": {
+    "lat": 49.3569,
+    "lon": 8.9869,
+    "place": "Aglasterhausen"
   },
   "74861": {
     "lat": 49.2898,
@@ -3068,6 +3123,11 @@
     "lat": 49.8694,
     "lon": 9.6022,
     "place": "Hafenlohr"
+  },
+  "97855": {
+    "lat": 49.8006,
+    "lon": 9.6067,
+    "place": "Triefenstein"
   },
   "97877": {
     "lat": 49.7539,
