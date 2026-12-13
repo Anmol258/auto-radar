@@ -324,6 +324,11 @@
     "lon": 8.1261,
     "place": "Heidesheim am Rhein"
   },
+  "55268": {
+    "lat": 49.9142,
+    "lon": 8.2133,
+    "place": "Nieder-Olm"
+  },
   "55270": {
     "lat": 49.9328,
     "lon": 8.0942,
@@ -429,6 +434,11 @@
     "lon": 7.9667,
     "place": "Stein-Bockenheim"
   },
+  "55758": {
+    "lat": 49.7833,
+    "lon": 7.3167,
+    "place": "Oberwörresbach"
+  },
   "56068": {
     "lat": 7111,
     "lon": 50.3567,
@@ -494,6 +504,11 @@
     "lon": 7.7167,
     "place": "Marienrachdorf"
   },
+  "56244": {
+    "lat": 50.5833,
+    "lon": 7.8,
+    "place": "Steinen"
+  },
   "56281": {
     "lat": 50.15,
     "lon": 7.5833,
@@ -523,6 +538,11 @@
     "lat": 50.3667,
     "lon": 7.75,
     "place": "Arzbach"
+  },
+  "56338": {
+    "lat": 50.2833,
+    "lon": 7.6667,
+    "place": "Braubach"
   },
   "56346": {
     "lat": 50.1833,
@@ -839,6 +859,11 @@
     "lon": 8.7,
     "place": "Neu-Isenburg"
   },
+  "63303": {
+    "lat": 50.0176,
+    "lon": 8.7049,
+    "place": "Dreieich"
+  },
   "63322": {
     "lat": 49.9832,
     "lon": 8.8234,
@@ -944,6 +969,11 @@
     "lon": 9.0969,
     "place": "Büdingen"
   },
+  "63667": {
+    "lat": 50.4167,
+    "lon": 9,
+    "place": "Nidda"
+  },
   "63674": {
     "lat": 50.2833,
     "lon": 8.95,
@@ -1003,6 +1033,11 @@
     "lat": 50.0079,
     "lon": 9.2218,
     "place": "Hösbach"
+  },
+  "63776": {
+    "lat": 50.0818,
+    "lon": 9.157,
+    "place": "Mömbris"
   },
   "63785": {
     "lat": 49.84,
@@ -1264,6 +1299,11 @@
     "lon": 50.0817,
     "place": "Wiesbaden"
   },
+  "65185": {
+    "lat": 6414,
+    "lon": 50.0773,
+    "place": "Wiesbaden"
+  },
   "65187": {
     "lat": 6414,
     "lon": 50.0691,
@@ -1318,6 +1358,11 @@
     "lat": 50.2,
     "lon": 8.0667,
     "place": "Hohenstein"
+  },
+  "65347": {
+    "lat": 50.0132,
+    "lon": 8.0615,
+    "place": "Eltville am Rhein"
   },
   "65366": {
     "lat": 50.0056,
@@ -1419,6 +1464,11 @@
     "lon": 8.5651,
     "place": "Eschborn"
   },
+  "65795": {
+    "lat": 50.064,
+    "lon": 8.49,
+    "place": "Hattersheim"
+  },
   "65812": {
     "lat": 50.146,
     "lon": 8.492,
@@ -1473,6 +1523,11 @@
     "lat": 49.4238,
     "lon": 7.4948,
     "place": "Hütschenhausen"
+  },
+  "66887": {
+    "lat": 49.55,
+    "lon": 7.45,
+    "place": "Rammelsbach"
   },
   "66892": {
     "lat": 49.3833,
@@ -1539,6 +1594,11 @@
     "lon": 8.0814,
     "place": "Bad Dürkheim"
   },
+  "67126": {
+    "lat": 49.4194,
+    "lon": 8.2817,
+    "place": "Hochdorf-Assenheim"
+  },
   "67136": {
     "lat": 49.4611,
     "lon": 8.2922,
@@ -1598,6 +1658,11 @@
     "lat": 49.2508,
     "lon": 8.2694,
     "place": "Lustadt"
+  },
+  "67366": {
+    "lat": 49.2597,
+    "lon": 8.2867,
+    "place": "Weingarten"
   },
   "67373": {
     "lat": 49.3158,
@@ -1688,6 +1753,11 @@
     "lat": 7312,
     "lon": 49.436,
     "place": "Kaiserslautern"
+  },
+  "67677": {
+    "lat": 49.4833,
+    "lon": 7.9,
+    "place": "Enkenbach-Alsenborn"
   },
   "67700": {
     "lat": 49.5833,
@@ -1804,6 +1874,11 @@
     "lon": 8.5349,
     "place": "Waghäusel"
   },
+  "68766": {
+    "lat": 49.3299,
+    "lon": 8.5571,
+    "place": "Hockenheim"
+  },
   "68789": {
     "lat": 49.2664,
     "lon": 8.6167,
@@ -1858,6 +1933,11 @@
     "lat": 49.3262,
     "lon": 8.6872,
     "place": "Nußloch"
+  },
+  "69250": {
+    "lat": 49.4356,
+    "lon": 8.8092,
+    "place": "Schönau"
   },
   "69253": {
     "lat": 49.4833,
@@ -2119,6 +2199,11 @@
     "lon": 9.8806,
     "place": "Vellberg"
   },
+  "74542": {
+    "lat": 49.1992,
+    "lon": 9.7906,
+    "place": "Braunsbach"
+  },
   "74564": {
     "lat": 49.136,
     "lon": 10.0613,
@@ -2153,6 +2238,11 @@
     "lat": 49.2808,
     "lon": 9.6838,
     "place": "Künzelsau"
+  },
+  "74677": {
+    "lat": 49.3866,
+    "lon": 9.7052,
+    "place": "Dörzbach"
   },
   "74679": {
     "lat": 49.2961,
@@ -2373,6 +2463,11 @@
     "lat": 49.0953,
     "lon": 8.3906,
     "place": "Eggenstein-Leopoldshafen"
+  },
+  "76351": {
+    "lat": 49.1357,
+    "lon": 8.4057,
+    "place": "Linkenheim-Hochstetten"
   },
   "76448": {
     "lat": 48.9386,
@@ -2638,6 +2733,11 @@
     "lat": 49.4763,
     "lon": 9.7727,
     "place": "Bad Mergentheim"
+  },
+  "97990": {
+    "lat": 49.4851,
+    "lon": 9.8997,
+    "place": "Weikersheim"
   },
   "98634": {
     "lat": 50.6,
