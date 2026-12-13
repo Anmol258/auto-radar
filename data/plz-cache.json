@@ -59,6 +59,11 @@
     "lon": 8.5247,
     "place": "Wetzlar"
   },
+  "35625": {
+    "lat": 50.521,
+    "lon": 8.5758,
+    "place": "Hüttenberg"
+  },
   "35641": {
     "lat": 50.4889,
     "lon": 8.4806,
@@ -84,6 +89,11 @@
     "lon": 9.643,
     "place": "Fulda"
   },
+  "36043": {
+    "lat": 50.5345,
+    "lon": 9.6922,
+    "place": "Fulda"
+  },
   "36088": {
     "lat": 50.6695,
     "lon": 9.7564,
@@ -104,10 +114,20 @@
     "lon": 9.6076,
     "place": "Neuhof"
   },
+  "36142": {
+    "lat": 50.65,
+    "lon": 10.0167,
+    "place": "Tann"
+  },
   "36160": {
     "lat": 50.5382,
     "lon": 9.8101,
     "place": "Dipperz"
+  },
+  "36167": {
+    "lat": 50.6333,
+    "lon": 9.85,
+    "place": "Nüsttal"
   },
   "36318": {
     "lat": 50.6833,
@@ -139,6 +159,11 @@
     "lon": 50.0196,
     "place": "Mainz"
   },
+  "55122": {
+    "lat": 7315,
+    "lon": 49.995,
+    "place": "Mainz"
+  },
   "55127": {
     "lat": 7315,
     "lon": 50,
@@ -164,6 +189,11 @@
     "lon": 8.0942,
     "place": "Schwabenheim an der Selz"
   },
+  "55278": {
+    "lat": 49.8364,
+    "lon": 8.2569,
+    "place": "Friesenheim"
+  },
   "55291": {
     "lat": 49.8774,
     "lon": 8.1363,
@@ -173,6 +203,11 @@
     "lat": 49.9349,
     "lon": 8.3002,
     "place": "Bodenheim"
+  },
+  "55435": {
+    "lat": 49.9656,
+    "lon": 8.0294,
+    "place": "Gau-Algesheim"
   },
   "55452": {
     "lat": 49.9333,
@@ -204,6 +239,11 @@
     "lon": 7.95,
     "place": "Pfaffen-Schwabenheim"
   },
+  "55566": {
+    "lat": 49.85,
+    "lon": 7.6333,
+    "place": "Daubach"
+  },
   "55599": {
     "lat": 49.7667,
     "lon": 7.9667,
@@ -234,10 +274,20 @@
     "lon": 7.5667,
     "place": "Bendorf"
   },
+  "56179": {
+    "lat": 50.4041,
+    "lon": 7.6039,
+    "place": "Vallendar"
+  },
   "56182": {
     "lat": 50.3833,
     "lon": 7.6333,
     "place": "Urbar"
+  },
+  "56203": {
+    "lat": 50.4333,
+    "lon": 7.6667,
+    "place": "Höhr-Grenzhausen"
   },
   "56235": {
     "lat": 50.4667,
@@ -248,6 +298,11 @@
     "lat": 50.4667,
     "lon": 7.65,
     "place": "Sessenbach"
+  },
+  "56242": {
+    "lat": 50.55,
+    "lon": 7.7167,
+    "place": "Marienrachdorf"
   },
   "56281": {
     "lat": 50.15,
@@ -269,10 +324,20 @@
     "lon": 7.796,
     "place": "Wirges"
   },
+  "56564": {
+    "lat": 50.4326,
+    "lon": 7.463,
+    "place": "Neuwied"
+  },
   "56566": {
     "lat": 50.4369,
     "lon": 7.5452,
     "place": "Neuwied"
+  },
+  "56593": {
+    "lat": 50.5833,
+    "lon": 7.4833,
+    "place": "Obersteinebach"
   },
   "56626": {
     "lat": 50.436,
@@ -299,6 +364,11 @@
     "lon": 50.1172,
     "place": "Frankfurt am Main"
   },
+  "60325": {
+    "lat": 6412,
+    "lon": 50.1136,
+    "place": "Frankfurt am Main"
+  },
   "60327": {
     "lat": 6412,
     "lon": 50.1047,
@@ -307,6 +377,16 @@
   "60386": {
     "lat": 6412,
     "lon": 50.1327,
+    "place": "Frankfurt am Main"
+  },
+  "60388": {
+    "lat": 6412,
+    "lon": 50.1528,
+    "place": "Frankfurt am Main"
+  },
+  "60433": {
+    "lat": 6412,
+    "lon": 50.1167,
     "place": "Frankfurt am Main"
   },
   "60437": {
@@ -339,6 +419,11 @@
     "lon": 50.0811,
     "place": "Frankfurt am Main"
   },
+  "60599": {
+    "lat": 6412,
+    "lon": 50.0994,
+    "place": "Frankfurt am Main"
+  },
   "61130": {
     "lat": 50.25,
     "lon": 8.9,
@@ -353,6 +438,11 @@
     "lat": 50.2352,
     "lon": 8.7579,
     "place": "Karben"
+  },
+  "61191": {
+    "lat": 50.305,
+    "lon": 8.69,
+    "place": "Rosbach vor der Höhe Ober-Rosbach"
   },
   "61194": {
     "lat": 50.2833,
@@ -369,6 +459,16 @@
     "lon": 8.8167,
     "place": "Wölfersheim"
   },
+  "61273": {
+    "lat": 50.2945,
+    "lon": 8.5683,
+    "place": "Wehrheim"
+  },
+  "61350": {
+    "lat": 50.2376,
+    "lon": 8.6024,
+    "place": "Bad Homburg vor der Höhe"
+  },
   "61352": {
     "lat": 50.2167,
     "lon": 8.6167,
@@ -378,6 +478,11 @@
     "lat": 50.2868,
     "lon": 8.4608,
     "place": "Schmitten"
+  },
+  "61440": {
+    "lat": 50.1973,
+    "lon": 8.5893,
+    "place": "Oberursel"
   },
   "61462": {
     "lat": 50.1809,
@@ -464,6 +569,11 @@
     "lon": 8.9833,
     "place": "Neuberg"
   },
+  "63571": {
+    "lat": 50.2092,
+    "lon": 9.2047,
+    "place": "Gelnhausen"
+  },
   "63579": {
     "lat": 50.1323,
     "lon": 9.1346,
@@ -504,6 +614,11 @@
     "lon": 9.1647,
     "place": "Aschaffenburg"
   },
+  "63762": {
+    "lat": 49.9303,
+    "lon": 9.0859,
+    "place": "Großostheim"
+  },
   "63768": {
     "lat": 50.0079,
     "lon": 9.2218,
@@ -538,6 +653,11 @@
     "lat": 49.9014,
     "lon": 9.2217,
     "place": "Leidersbach"
+  },
+  "63857": {
+    "lat": 49.9819,
+    "lon": 9.2768,
+    "place": "Waldaschaff"
   },
   "63868": {
     "lat": 49.8833,
@@ -584,6 +704,11 @@
     "lon": 49.8611,
     "place": "Darmstadt"
   },
+  "64319": {
+    "lat": 49.8057,
+    "lon": 8.6025,
+    "place": "Pfungstadt"
+  },
   "64354": {
     "lat": 49.829,
     "lon": 8.834,
@@ -598,6 +723,11 @@
     "lat": 49.8315,
     "lon": 8.7428,
     "place": "Ober-Ramstadt"
+  },
+  "64401": {
+    "lat": 49.8006,
+    "lon": 8.83,
+    "place": "Groß-Bieberau"
   },
   "64404": {
     "lat": 49.7456,
@@ -618,6 +748,16 @@
     "lat": 49.8422,
     "lon": 8.464,
     "place": "Riedstadt"
+  },
+  "64572": {
+    "lat": 49.9033,
+    "lon": 8.5216,
+    "place": "Büttelborn"
+  },
+  "64747": {
+    "lat": 49.8,
+    "lon": 9.0667,
+    "place": "Breuberg"
   },
   "64807": {
     "lat": 49.9073,
@@ -643,6 +783,11 @@
     "lat": 49.9506,
     "lon": 8.8539,
     "place": "Eppertshausen"
+  },
+  "65183": {
+    "lat": 6414,
+    "lon": 50.0817,
+    "place": "Wiesbaden"
   },
   "65187": {
     "lat": 6414,
@@ -739,6 +884,11 @@
     "lon": 8.0401,
     "place": "Elz"
   },
+  "65620": {
+    "lat": 50.5167,
+    "lon": 8.1167,
+    "place": "Waldbrunn (Westerwald)"
+  },
   "65760": {
     "lat": 50.1412,
     "lon": 8.5651,
@@ -753,6 +903,11 @@
     "lat": 50.1507,
     "lon": 8.5368,
     "place": "Schwalbach am Taunus"
+  },
+  "65929": {
+    "lat": 6412,
+    "lon": 50.1032,
+    "place": "Frankfurt am Main"
   },
   "65931": {
     "lat": 6412,
@@ -829,10 +984,20 @@
     "lon": 8.2922,
     "place": "Fußgönheim"
   },
+  "67146": {
+    "lat": 49.4092,
+    "lon": 8.1878,
+    "place": "Deidesheim"
+  },
   "67165": {
     "lat": 49.3953,
     "lon": 8.4403,
     "place": "Waldsee"
+  },
+  "67167": {
+    "lat": 49.4892,
+    "lon": 8.2247,
+    "place": "Erpolzheim"
   },
   "67227": {
     "lat": 7311,
@@ -924,6 +1089,11 @@
     "lon": 7.6833,
     "place": "Hirschhorn"
   },
+  "67749": {
+    "lat": 49.6,
+    "lon": 7.55,
+    "place": "Nerzweiler"
+  },
   "67819": {
     "lat": 49.7167,
     "lon": 7.9167,
@@ -989,6 +1159,11 @@
     "lon": 8.5831,
     "place": "Oftersheim"
   },
+  "68753": {
+    "lat": 49.2458,
+    "lon": 8.5349,
+    "place": "Waghäusel"
+  },
   "68789": {
     "lat": 49.2664,
     "lon": 8.6167,
@@ -1039,10 +1214,20 @@
     "lon": 8.6464,
     "place": "Hemsbach"
   },
+  "69509": {
+    "lat": 49.5956,
+    "lon": 8.7311,
+    "place": "Mörlenbach"
+  },
   "71522": {
     "lat": 48.9432,
     "lon": 9.433,
     "place": "Backnang"
+  },
+  "71543": {
+    "lat": 49.0394,
+    "lon": 9.315,
+    "place": "Beilstein"
   },
   "71546": {
     "lat": 48.9667,
@@ -1094,6 +1279,11 @@
     "lon": 9.2973,
     "place": "Großbottwar"
   },
+  "71737": {
+    "lat": 48.95,
+    "lon": 9.3333,
+    "place": "Kirchberg an der Murr"
+  },
   "74072": {
     "lat": 49.1423,
     "lon": 9.2234,
@@ -1139,6 +1329,11 @@
     "lon": 9.2928,
     "place": "Abstatt"
   },
+  "74238": {
+    "lat": 49.3864,
+    "lon": 9.6339,
+    "place": "Krautheim"
+  },
   "74248": {
     "lat": 49.1495,
     "lon": 9.3093,
@@ -1148,6 +1343,11 @@
     "lat": 48.9667,
     "lon": 9.1333,
     "place": "Bietigheim-Bissingen"
+  },
+  "74336": {
+    "lat": 49.0746,
+    "lon": 9.0682,
+    "place": "Brackenheim"
   },
   "74343": {
     "lat": 48.9584,
@@ -1183,6 +1383,11 @@
     "lat": 49.0144,
     "lon": 9.6672,
     "place": "Oberrot"
+  },
+  "74423": {
+    "lat": 49.0614,
+    "lon": 9.8937,
+    "place": "Obersontheim"
   },
   "74564": {
     "lat": 49.136,
@@ -1239,6 +1444,11 @@
     "lon": 9.2728,
     "place": "Schefflenz"
   },
+  "74869": {
+    "lat": 49.3767,
+    "lon": 8.9889,
+    "place": "Schwarzach"
+  },
   "74889": {
     "lat": 49.2455,
     "lon": 8.8823,
@@ -1253,6 +1463,11 @@
     "lat": 49.1908,
     "lon": 8.9308,
     "place": "Ittlingen"
+  },
+  "74937": {
+    "lat": 49.3464,
+    "lon": 8.8833,
+    "place": "Spechbach"
   },
   "75015": {
     "lat": 49.0342,
@@ -1302,6 +1517,11 @@
   "76133": {
     "lat": 49.0083,
     "lon": 8.3979,
+    "place": "Karlsruhe"
+  },
+  "76149": {
+    "lat": 49.0402,
+    "lon": 8.3936,
     "place": "Karlsruhe"
   },
   "76185": {
@@ -1354,6 +1574,16 @@
     "lon": 8.5406,
     "place": "Hambrücken"
   },
+  "76709": {
+    "lat": 49.2206,
+    "lon": 8.6214,
+    "place": "Kronau"
+  },
+  "76771": {
+    "lat": 49.1658,
+    "lon": 8.3264,
+    "place": "Hördt"
+  },
   "76829": {
     "lat": 49.1958,
     "lon": 8.0286,
@@ -1394,6 +1624,21 @@
     "lon": 9.9382,
     "place": "Würzburg"
   },
+  "97199": {
+    "lat": 49.6712,
+    "lon": 10.0498,
+    "place": "Ochsenfurt"
+  },
+  "97234": {
+    "lat": 49.7317,
+    "lon": 9.9183,
+    "place": "Reichenberg"
+  },
+  "97255": {
+    "lat": 49.6,
+    "lon": 10,
+    "place": "Sonderhofen"
+  },
   "97276": {
     "lat": 49.8375,
     "lon": 9.8639,
@@ -1413,6 +1658,11 @@
     "lat": 49.9167,
     "lon": 10.1333,
     "place": "Schwanfeld"
+  },
+  "97653": {
+    "lat": 50.4,
+    "lon": 10.0167,
+    "place": "Bischofsheim an der Rhön"
   },
   "97688": {
     "lat": 50.1972,
