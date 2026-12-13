@@ -224,6 +224,11 @@
     "lon": 9.8101,
     "place": "Dipperz"
   },
+  "36163": {
+    "lat": 50.4893,
+    "lon": 9.8689,
+    "place": "Poppenhausen"
+  },
   "36167": {
     "lat": 50.6333,
     "lon": 9.85,
@@ -243,6 +248,11 @@
     "lat": 50.3654,
     "lon": 9.5829,
     "place": "Schlüchtern"
+  },
+  "36396": {
+    "lat": 50.3167,
+    "lon": 9.4667,
+    "place": "Steinau an der Straße"
   },
   "36452": {
     "lat": 50.65,
@@ -429,6 +439,11 @@
     "lon": 7.8,
     "place": "Gutenberg"
   },
+  "55597": {
+    "lat": 49.8167,
+    "lon": 7.9833,
+    "place": "Gumbsheim"
+  },
   "55599": {
     "lat": 49.7667,
     "lon": 7.9667,
@@ -453,6 +468,11 @@
     "lat": 7111,
     "lon": 50.35,
     "place": "Koblenz"
+  },
+  "56112": {
+    "lat": 50.304,
+    "lon": 7.6248,
+    "place": "Lahnstein"
   },
   "56130": {
     "lat": 50.3413,
@@ -488,6 +508,11 @@
     "lat": 50.3833,
     "lon": 7.5,
     "place": "Mülheim-Kärlich"
+  },
+  "56220": {
+    "lat": 50.4167,
+    "lon": 7.5667,
+    "place": "Sankt Sebastian"
   },
   "56235": {
     "lat": 50.4667,
@@ -624,6 +649,21 @@
     "lon": 7.4167,
     "place": "Saffig"
   },
+  "57583": {
+    "lat": 50.7,
+    "lon": 7.8833,
+    "place": "Mörlen"
+  },
+  "57610": {
+    "lat": 50.6854,
+    "lon": 7.6575,
+    "place": "Altenkirchen"
+  },
+  "57612": {
+    "lat": 50.7333,
+    "lon": 7.6,
+    "place": "Ölsen"
+  },
   "57629": {
     "lat": 50.7167,
     "lon": 7.7667,
@@ -659,6 +699,11 @@
     "lon": 50.1136,
     "place": "Frankfurt am Main"
   },
+  "60326": {
+    "lat": 6412,
+    "lon": 50.1019,
+    "place": "Frankfurt am Main"
+  },
   "60327": {
     "lat": 6412,
     "lon": 50.1047,
@@ -672,6 +717,11 @@
   "60388": {
     "lat": 6412,
     "lon": 50.1528,
+    "place": "Frankfurt am Main"
+  },
+  "60431": {
+    "lat": 6412,
+    "lon": 50.1441,
     "place": "Frankfurt am Main"
   },
   "60433": {
@@ -692,6 +742,11 @@
   "60486": {
     "lat": 6412,
     "lon": 50.1184,
+    "place": "Frankfurt am Main"
+  },
+  "60487": {
+    "lat": 6412,
+    "lon": 50.1292,
     "place": "Frankfurt am Main"
   },
   "60488": {
@@ -783,6 +838,11 @@
     "lat": 50.2945,
     "lon": 8.5683,
     "place": "Wehrheim"
+  },
+  "61276": {
+    "lat": 50.3333,
+    "lon": 8.4167,
+    "place": "Weilrod"
   },
   "61350": {
     "lat": 50.2376,
@@ -1094,6 +1154,11 @@
     "lon": 9.1667,
     "place": "Großwallstadt"
   },
+  "63877": {
+    "lat": 50.0167,
+    "lon": 9.25,
+    "place": "Sailauf"
+  },
   "63897": {
     "lat": 49.7036,
     "lon": 9.2606,
@@ -1399,6 +1464,11 @@
     "lon": 8.4589,
     "place": "Raunheim"
   },
+  "65510": {
+    "lat": 50.2235,
+    "lon": 8.2537,
+    "place": "Idstein"
+  },
   "65520": {
     "lat": 50.3047,
     "lon": 8.2633,
@@ -1408,6 +1478,11 @@
     "lat": 50.15,
     "lon": 8.3167,
     "place": "Niedernhausen"
+  },
+  "65529": {
+    "lat": 50.25,
+    "lon": 8.3333,
+    "place": "Waldems"
   },
   "65549": {
     "lat": 50.383,
@@ -1459,6 +1534,11 @@
     "lon": 7.9833,
     "place": "Altendiez"
   },
+  "65719": {
+    "lat": 50.0781,
+    "lon": 8.4362,
+    "place": "Hofheim am Taunus"
+  },
   "65760": {
     "lat": 50.1412,
     "lon": 8.5651,
@@ -1478,6 +1558,11 @@
     "lat": 50.1507,
     "lon": 8.5368,
     "place": "Schwalbach am Taunus"
+  },
+  "65835": {
+    "lat": 50.1186,
+    "lon": 8.4885,
+    "place": "Liederbach am Taunus"
   },
   "65843": {
     "lat": 50.134,
@@ -1508,6 +1593,11 @@
     "lat": 6412,
     "lon": 50.1239,
     "place": "Frankfurt am Main"
+  },
+  "66849": {
+    "lat": 49.4112,
+    "lon": 7.5586,
+    "place": "Landstuhl"
   },
   "66871": {
     "lat": 49.5333,
@@ -1594,6 +1684,11 @@
     "lon": 8.0814,
     "place": "Bad Dürkheim"
   },
+  "67125": {
+    "lat": 49.4403,
+    "lon": 8.3086,
+    "place": "Dannstadt-Schauernheim"
+  },
   "67126": {
     "lat": 49.4194,
     "lon": 8.2817,
@@ -1638,6 +1733,11 @@
     "lat": 49.5684,
     "lon": 8.1605,
     "place": "Grünstadt"
+  },
+  "67294": {
+    "lat": 49.6967,
+    "lon": 8.0261,
+    "place": "Morschheim"
   },
   "67308": {
     "lat": 49.6158,
@@ -1694,6 +1794,11 @@
     "lon": 8.1292,
     "place": "Edenkoben"
   },
+  "67489": {
+    "lat": 49.3019,
+    "lon": 8.1656,
+    "place": "Kirrweiler (Pfalz)"
+  },
   "67547": {
     "lat": 7319,
     "lon": 49.6326,
@@ -1728,6 +1833,11 @@
     "lat": 49.7278,
     "lon": 8.2922,
     "place": "Bechtheim"
+  },
+  "67596": {
+    "lat": 49.7439,
+    "lon": 8.2369,
+    "place": "Dittelsheim-Heßloch"
   },
   "67655": {
     "lat": 7312,
@@ -1902,6 +2012,11 @@
   "69121": {
     "lat": 49.4322,
     "lon": 8.6824,
+    "place": "Heidelberg"
+  },
+  "69126": {
+    "lat": 49.3757,
+    "lon": 8.6911,
     "place": "Heidelberg"
   },
   "69168": {
@@ -2654,6 +2769,11 @@
     "lon": 10.1333,
     "place": "Schwanfeld"
   },
+  "97534": {
+    "lat": 49.95,
+    "lon": 10.1333,
+    "place": "Waigolshausen"
+  },
   "97653": {
     "lat": 50.4,
     "lon": 10.0167,
@@ -2703,6 +2823,11 @@
     "lat": 49.745,
     "lon": 9.3292,
     "place": "Freudenberg"
+  },
+  "97900": {
+    "lat": 49.6674,
+    "lon": 9.5137,
+    "place": "Külsheim"
   },
   "97906": {
     "lat": 49.7853,
