@@ -84,6 +84,11 @@
     "lon": 8.5,
     "place": "Wetzlar"
   },
+  "35584": {
+    "lat": 50.55,
+    "lon": 8.5,
+    "place": "Wetzlar"
+  },
   "35586": {
     "lat": 50.55,
     "lon": 8.5,
@@ -414,6 +419,11 @@
     "lon": 7.3667,
     "place": "Münstermaifeld"
   },
+  "56299": {
+    "lat": 50.35,
+    "lon": 7.3833,
+    "place": "Ochtendung"
+  },
   "56377": {
     "lat": 50.2833,
     "lon": 7.75,
@@ -497,6 +507,11 @@
   "60314": {
     "lat": 6412,
     "lon": 50.1172,
+    "place": "Frankfurt am Main"
+  },
+  "60320": {
+    "lat": 6412,
+    "lon": 50.1454,
     "place": "Frankfurt am Main"
   },
   "60325": {
@@ -1189,6 +1204,11 @@
     "lon": 8.1167,
     "place": "Waldbrunn (Westerwald)"
   },
+  "65624": {
+    "lat": 50.3667,
+    "lon": 7.9833,
+    "place": "Altendiez"
+  },
   "65760": {
     "lat": 50.1412,
     "lon": 8.5651,
@@ -1348,6 +1368,11 @@
     "lat": 7318,
     "lon": 49.3228,
     "place": "Speyer"
+  },
+  "67363": {
+    "lat": 49.2508,
+    "lon": 8.2694,
+    "place": "Lustadt"
   },
   "67373": {
     "lat": 49.3158,
@@ -1928,6 +1953,11 @@
     "lat": 49.1564,
     "lon": 8.9819,
     "place": "Gemmingen"
+  },
+  "75053": {
+    "lat": 49.0592,
+    "lon": 8.6583,
+    "place": "Gondelsheim"
   },
   "75177": {
     "lat": 48.8833,
