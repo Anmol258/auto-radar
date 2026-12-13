@@ -249,6 +249,11 @@
     "lon": 8.3368,
     "place": "Nackenheim"
   },
+  "55411": {
+    "lat": 49.9596,
+    "lon": 7.9194,
+    "place": "Bingen am Rhein"
+  },
   "55435": {
     "lat": 49.9656,
     "lon": 8.0294,
@@ -688,6 +693,11 @@
     "lat": 50.2833,
     "lon": 9.3667,
     "place": "Bad Soden-Salmünster"
+  },
+  "63654": {
+    "lat": 50.2805,
+    "lon": 9.0969,
+    "place": "Büdingen"
   },
   "63679": {
     "lat": 50.5,
@@ -1988,6 +1998,11 @@
     "lat": 49.994,
     "lon": 9.572,
     "place": "Lohr am Main"
+  },
+  "97828": {
+    "lat": 49.8427,
+    "lon": 9.604,
+    "place": "Marktheidenfeld"
   },
   "97840": {
     "lat": 49.8694,
