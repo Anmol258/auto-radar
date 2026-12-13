@@ -129,6 +129,11 @@
     "lon": 8.1667,
     "place": "Mengerskirchen"
   },
+  "36037": {
+    "lat": 50.5518,
+    "lon": 9.6833,
+    "place": "Fulda"
+  },
   "36041": {
     "lat": 50.5569,
     "lon": 9.643,
@@ -209,6 +214,11 @@
     "lon": 50.001,
     "place": "Mainz"
   },
+  "55118": {
+    "lat": 7315,
+    "lon": 50,
+    "place": "Mainz"
+  },
   "55120": {
     "lat": 7315,
     "lon": 50.0196,
@@ -244,6 +254,11 @@
     "lon": 8.1156,
     "place": "Ensheim"
   },
+  "55237": {
+    "lat": 49.7831,
+    "lon": 8.0603,
+    "place": "Bornheim"
+  },
   "55239": {
     "lat": 49.7847,
     "lon": 8.1942,
@@ -278,6 +293,11 @@
     "lat": 49.8364,
     "lon": 8.2569,
     "place": "Friesenheim"
+  },
+  "55286": {
+    "lat": 49.8472,
+    "lon": 8.1118,
+    "place": "Wörrstadt"
   },
   "55291": {
     "lat": 49.8774,
@@ -349,6 +369,11 @@
     "lon": 7.6333,
     "place": "Daubach"
   },
+  "55578": {
+    "lat": 49.8675,
+    "lon": 8.0144,
+    "place": "Sankt Johann"
+  },
   "55599": {
     "lat": 49.7667,
     "lon": 7.9667,
@@ -399,6 +424,11 @@
     "lon": 7.6667,
     "place": "Höhr-Grenzhausen"
   },
+  "56218": {
+    "lat": 50.3833,
+    "lon": 7.5,
+    "place": "Mülheim-Kärlich"
+  },
   "56235": {
     "lat": 50.4667,
     "lon": 7.7333,
@@ -434,6 +464,11 @@
     "lon": 7.3833,
     "place": "Ochtendung"
   },
+  "56346": {
+    "lat": 50.1833,
+    "lon": 7.6833,
+    "place": "Prath"
+  },
   "56377": {
     "lat": 50.2833,
     "lon": 7.75,
@@ -463,6 +498,11 @@
     "lat": 50.4717,
     "lon": 7.796,
     "place": "Wirges"
+  },
+  "56424": {
+    "lat": 50.4833,
+    "lon": 7.8333,
+    "place": "Moschheim"
   },
   "56427": {
     "lat": 50.4833,
@@ -628,6 +668,11 @@
     "lat": 50.4,
     "lon": 8.8167,
     "place": "Wölfersheim"
+  },
+  "61231": {
+    "lat": 50.3763,
+    "lon": 8.7276,
+    "place": "Bad Nauheim"
   },
   "61273": {
     "lat": 50.2945,
@@ -814,6 +859,11 @@
     "lon": 9.1333,
     "place": "Schotten"
   },
+  "63688": {
+    "lat": 50.4275,
+    "lon": 9.1985,
+    "place": "Gedern"
+  },
   "63691": {
     "lat": 50.35,
     "lon": 8.9833,
@@ -913,6 +963,11 @@
     "lat": 49.7036,
     "lon": 9.2606,
     "place": "Miltenberg"
+  },
+  "63911": {
+    "lat": 49.7702,
+    "lon": 9.1772,
+    "place": "Klingenberg am Main"
   },
   "63916": {
     "lat": 49.6431,
@@ -1024,6 +1079,11 @@
     "lon": 8.6284,
     "place": "Bensheim"
   },
+  "64646": {
+    "lat": 49.6407,
+    "lon": 8.6367,
+    "place": "Heppenheim (Bergstraße)"
+  },
   "64658": {
     "lat": 49.6508,
     "lon": 8.7847,
@@ -1033,6 +1093,11 @@
     "lat": 49.7386,
     "lon": 8.5958,
     "place": "Alsbach-Hähnlein"
+  },
+  "64678": {
+    "lat": 49.685,
+    "lon": 8.7831,
+    "place": "Lindenfels"
   },
   "64747": {
     "lat": 49.8,
@@ -1269,6 +1334,11 @@
     "lon": 7.2833,
     "place": "Reichweiler"
   },
+  "66879": {
+    "lat": 49.4833,
+    "lon": 7.5333,
+    "place": "Kottweiler-Schwanden"
+  },
   "66882": {
     "lat": 49.4238,
     "lon": 7.4948,
@@ -1369,6 +1439,11 @@
     "lon": 8.3222,
     "place": "Kleinniedesheim"
   },
+  "67269": {
+    "lat": 49.5684,
+    "lon": 8.1605,
+    "place": "Grünstadt"
+  },
   "67308": {
     "lat": 49.6158,
     "lon": 8.0883,
@@ -1398,6 +1473,11 @@
     "lat": 7316,
     "lon": 49.3567,
     "place": "Neustadt an der Weinstraße"
+  },
+  "67468": {
+    "lat": 49.3889,
+    "lon": 8.0464,
+    "place": "Neidenfels"
   },
   "67473": {
     "lat": 49.3803,
@@ -1463,6 +1543,11 @@
     "lat": 7312,
     "lon": 49.436,
     "place": "Kaiserslautern"
+  },
+  "67700": {
+    "lat": 49.5833,
+    "lon": 7.7,
+    "place": "Niederkirchen"
   },
   "67732": {
     "lat": 49.5167,
@@ -1608,6 +1693,11 @@
     "lat": 49.3262,
     "lon": 8.6872,
     "place": "Nußloch"
+  },
+  "69253": {
+    "lat": 49.4833,
+    "lon": 8.795,
+    "place": "Heiligkreuzsteinach"
   },
   "69259": {
     "lat": 49.4706,
@@ -1884,6 +1974,11 @@
     "lon": 9.5946,
     "place": "Weißbach"
   },
+  "74706": {
+    "lat": 49.428,
+    "lon": 9.4265,
+    "place": "Osterburken"
+  },
   "74722": {
     "lat": 49.52,
     "lon": 9.324,
@@ -2089,6 +2184,11 @@
     "lon": 8.6189,
     "place": "Ubstadt-Weiher"
   },
+  "76703": {
+    "lat": 49.1396,
+    "lon": 8.7715,
+    "place": "Kraichtal"
+  },
   "76707": {
     "lat": 49.19,
     "lon": 8.5406,
@@ -2103,6 +2203,11 @@
     "lat": 49.2093,
     "lon": 8.359,
     "place": "Germersheim"
+  },
+  "76764": {
+    "lat": 49.1181,
+    "lon": 8.2781,
+    "place": "Rheinzabern"
   },
   "76771": {
     "lat": 49.1658,
@@ -2184,6 +2289,11 @@
     "lon": 10,
     "place": "Sonderhofen"
   },
+  "97274": {
+    "lat": 49.8619,
+    "lon": 9.8049,
+    "place": "Leinach"
+  },
   "97276": {
     "lat": 49.8375,
     "lon": 9.8639,
@@ -2243,6 +2353,11 @@
     "lat": 49.8427,
     "lon": 9.604,
     "place": "Marktheidenfeld"
+  },
+  "97834": {
+    "lat": 49.8586,
+    "lon": 9.6956,
+    "place": "Birkenfeld"
   },
   "97840": {
     "lat": 49.8694,
