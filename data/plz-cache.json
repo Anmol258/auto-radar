@@ -29,6 +29,11 @@
     "lon": 8.7044,
     "place": "Gießen"
   },
+  "35398": {
+    "lat": 50.5833,
+    "lon": 8.65,
+    "place": "Gießen"
+  },
   "35415": {
     "lat": 50.5167,
     "lon": 8.7,
@@ -414,6 +419,11 @@
     "lon": 7.6333,
     "place": "Liebshausen"
   },
+  "55543": {
+    "lat": 49.8368,
+    "lon": 7.8647,
+    "place": "Bad Kreuznach"
+  },
   "55545": {
     "lat": 49.8484,
     "lon": 7.8378,
@@ -448,6 +458,11 @@
     "lat": 49.7667,
     "lon": 7.9667,
     "place": "Stein-Bockenheim"
+  },
+  "55606": {
+    "lat": 49.8167,
+    "lon": 7.45,
+    "place": "Oberhausen"
   },
   "55758": {
     "lat": 49.7833,
@@ -533,6 +548,11 @@
     "lat": 50.5833,
     "lon": 7.8,
     "place": "Steinen"
+  },
+  "56269": {
+    "lat": 50.5667,
+    "lon": 7.6833,
+    "place": "Marienhausen"
   },
   "56281": {
     "lat": 50.15,
@@ -717,6 +737,11 @@
   "60388": {
     "lat": 6412,
     "lon": 50.1528,
+    "place": "Frankfurt am Main"
+  },
+  "60389": {
+    "lat": 6412,
+    "lon": 50.1492,
     "place": "Frankfurt am Main"
   },
   "60431": {
@@ -1084,6 +1109,11 @@
     "lon": 9.1647,
     "place": "Aschaffenburg"
   },
+  "63755": {
+    "lat": 50.0881,
+    "lon": 9.0497,
+    "place": "Alzenau in Unterfranken"
+  },
   "63762": {
     "lat": 49.9303,
     "lon": 9.0859,
@@ -1309,6 +1339,11 @@
     "lon": 8.7831,
     "place": "Lindenfels"
   },
+  "64686": {
+    "lat": 49.7258,
+    "lon": 8.7033,
+    "place": "Lautertal"
+  },
   "64739": {
     "lat": 49.7997,
     "lon": 8.9994,
@@ -1377,6 +1412,16 @@
   "65189": {
     "lat": 6414,
     "lon": 50.071,
+    "place": "Wiesbaden"
+  },
+  "65195": {
+    "lat": 6414,
+    "lon": 50.1095,
+    "place": "Wiesbaden"
+  },
+  "65197": {
+    "lat": 6414,
+    "lon": 50.0794,
     "place": "Wiesbaden"
   },
   "65199": {
@@ -1504,6 +1549,11 @@
     "lon": 7.9333,
     "place": "Eppenrod"
   },
+  "65582": {
+    "lat": 50.3701,
+    "lon": 8.0223,
+    "place": "Diez"
+  },
   "65597": {
     "lat": 50.3286,
     "lon": 8.1476,
@@ -1553,6 +1603,11 @@
     "lat": 50.146,
     "lon": 8.492,
     "place": "Bad Soden am Taunus"
+  },
+  "65817": {
+    "lat": 50.1333,
+    "lon": 8.4,
+    "place": "Eppstein"
   },
   "65824": {
     "lat": 50.1507,
@@ -1644,6 +1699,16 @@
     "lon": 49.1839,
     "place": "Pirmasens"
   },
+  "66957": {
+    "lat": 49.1667,
+    "lon": 7.5833,
+    "place": "Obersimten"
+  },
+  "66969": {
+    "lat": 49.1667,
+    "lon": 7.6667,
+    "place": "Lemberg"
+  },
   "66987": {
     "lat": 49.2667,
     "lon": 7.5833,
@@ -1683,6 +1748,11 @@
     "lat": 49.4563,
     "lon": 8.0814,
     "place": "Bad Dürkheim"
+  },
+  "67105": {
+    "lat": 49.3784,
+    "lon": 8.3658,
+    "place": "Schifferstadt"
   },
   "67125": {
     "lat": 49.4403,
@@ -1964,6 +2034,11 @@
     "lon": 8.6064,
     "place": "Edingen-Neckarhausen"
   },
+  "68542": {
+    "lat": 49.5092,
+    "lon": 8.5981,
+    "place": "Heddesheim"
+  },
   "68549": {
     "lat": 49.4808,
     "lon": 8.5619,
@@ -2003,6 +2078,11 @@
     "lat": 49.2981,
     "lon": 8.5183,
     "place": "Neulußheim"
+  },
+  "69115": {
+    "lat": 49.4062,
+    "lon": 8.6868,
+    "place": "Heidelberg"
   },
   "69117": {
     "lat": 49.4095,
@@ -2338,6 +2418,11 @@
     "lat": 49.0667,
     "lon": 10.0833,
     "place": "Stimpfach"
+  },
+  "74613": {
+    "lat": 49.2012,
+    "lon": 9.5022,
+    "place": "Öhringen"
   },
   "74626": {
     "lat": 49.1794,
@@ -2729,6 +2814,11 @@
     "lon": 10,
     "place": "Sonderhofen"
   },
+  "97258": {
+    "lat": 49.5814,
+    "lon": 10.1252,
+    "place": "Gollhofen"
+  },
   "97274": {
     "lat": 49.8619,
     "lon": 9.8049,
@@ -2818,6 +2908,11 @@
     "lat": 49.7539,
     "lon": 9.5154,
     "place": "Wertheim"
+  },
+  "97892": {
+    "lat": 49.7672,
+    "lon": 9.5183,
+    "place": "Kreuzwertheim"
   },
   "97896": {
     "lat": 49.745,
