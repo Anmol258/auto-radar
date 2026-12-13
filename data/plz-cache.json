@@ -44,6 +44,11 @@
     "lon": 8.7,
     "place": "Lollar"
   },
+  "35460": {
+    "lat": 50.6549,
+    "lon": 8.7324,
+    "place": "Staufenberg"
+  },
   "35466": {
     "lat": 50.6833,
     "lon": 8.8667,
@@ -63,6 +68,11 @@
     "lat": 50.55,
     "lon": 8.5,
     "place": "Wetzlar"
+  },
+  "35614": {
+    "lat": 50.5852,
+    "lon": 8.4763,
+    "place": "Aßlar"
   },
   "35625": {
     "lat": 50.521,
@@ -174,6 +184,11 @@
     "lon": 50,
     "place": "Mainz"
   },
+  "55129": {
+    "lat": 7315,
+    "lon": 49.9662,
+    "place": "Mainz"
+  },
   "55218": {
     "lat": 49.974,
     "lon": 8.051,
@@ -188,6 +203,11 @@
     "lat": 49.7847,
     "lon": 8.1942,
     "place": "Gau-Odernheim"
+  },
+  "55252": {
+    "lat": 6414,
+    "lon": 50.0102,
+    "place": "Mainz-Kastel"
   },
   "55270": {
     "lat": 49.9328,
@@ -253,6 +273,11 @@
     "lat": 49.7667,
     "lon": 7.9667,
     "place": "Stein-Bockenheim"
+  },
+  "56068": {
+    "lat": 7111,
+    "lon": 50.3567,
+    "place": "Koblenz"
   },
   "56070": {
     "lat": 7111,
@@ -323,6 +348,16 @@
     "lat": 50.4356,
     "lon": 7.8199,
     "place": "Montabaur"
+  },
+  "56412": {
+    "lat": 50.4,
+    "lon": 7.85,
+    "place": "Daubach"
+  },
+  "56414": {
+    "lat": 50.45,
+    "lon": 7.9667,
+    "place": "Obererbach"
   },
   "56422": {
     "lat": 50.4717,
@@ -494,6 +529,11 @@
     "lon": 8.472,
     "place": "Königstein im Taunus Mammolshain"
   },
+  "63065": {
+    "lat": 6413,
+    "lon": 50.1054,
+    "place": "Offenbach"
+  },
   "63069": {
     "lat": 6413,
     "lon": 50.0894,
@@ -564,6 +604,11 @@
     "lon": 8.96,
     "place": "Seligenstadt"
   },
+  "63512": {
+    "lat": 50.0833,
+    "lon": 8.9333,
+    "place": "Hainburg"
+  },
   "63526": {
     "lat": 50.16,
     "lon": 8.9943,
@@ -588,6 +633,11 @@
     "lat": 50.1323,
     "lon": 9.1346,
     "place": "Freigericht"
+  },
+  "63599": {
+    "lat": 50.1806,
+    "lon": 9.2861,
+    "place": "Biebergemünd"
   },
   "63628": {
     "lat": 50.2833,
@@ -699,6 +749,11 @@
     "lon": 49.8719,
     "place": "Darmstadt"
   },
+  "64287": {
+    "lat": 6411,
+    "lon": 49.8676,
+    "place": "Darmstadt"
+  },
   "64291": {
     "lat": 6411,
     "lon": 49.9111,
@@ -768,6 +823,16 @@
     "lat": 49.7836,
     "lon": 8.4744,
     "place": "Biebesheim am Rhein"
+  },
+  "64625": {
+    "lat": 49.6867,
+    "lon": 8.6284,
+    "place": "Bensheim"
+  },
+  "64665": {
+    "lat": 49.7386,
+    "lon": 8.5958,
+    "place": "Alsbach-Hähnlein"
   },
   "64747": {
     "lat": 49.8,
@@ -859,10 +924,20 @@
     "lon": 8.5321,
     "place": "Kelsterbach"
   },
+  "65468": {
+    "lat": 49.9243,
+    "lon": 8.4092,
+    "place": "Trebur"
+  },
   "65474": {
     "lat": 49.982,
     "lon": 8.3617,
     "place": "Bischofsheim"
+  },
+  "65479": {
+    "lat": 50.0165,
+    "lon": 8.4589,
+    "place": "Raunheim"
   },
   "65520": {
     "lat": 50.3047,
@@ -924,6 +999,11 @@
     "lon": 8.5368,
     "place": "Schwalbach am Taunus"
   },
+  "65843": {
+    "lat": 50.134,
+    "lon": 8.527,
+    "place": "Sulzbach"
+  },
   "65929": {
     "lat": 6412,
     "lon": 50.1032,
@@ -948,6 +1028,11 @@
     "lat": 49.5333,
     "lon": 7.2833,
     "place": "Reichweiler"
+  },
+  "66882": {
+    "lat": 49.4238,
+    "lon": 7.4948,
+    "place": "Hütschenhausen"
   },
   "66892": {
     "lat": 49.3833,
@@ -998,6 +1083,11 @@
     "lat": 7314,
     "lon": 49.489,
     "place": "Ludwigshafen am Rhein"
+  },
+  "67098": {
+    "lat": 49.4563,
+    "lon": 8.0814,
+    "place": "Bad Dürkheim"
   },
   "67136": {
     "lat": 49.4611,
@@ -1053,6 +1143,11 @@
     "lat": 49.3803,
     "lon": 8.0986,
     "place": "Lindenberg"
+  },
+  "67480": {
+    "lat": 49.2804,
+    "lon": 8.1292,
+    "place": "Edenkoben"
   },
   "67547": {
     "lat": 7319,
@@ -1134,6 +1229,11 @@
     "lon": 8.4818,
     "place": "Mannheim"
   },
+  "68167": {
+    "lat": 49.4996,
+    "lon": 8.4938,
+    "place": "Mannheim"
+  },
   "68199": {
     "lat": 49.4598,
     "lon": 8.4881,
@@ -1142,6 +1242,11 @@
   "68219": {
     "lat": 49.4883,
     "lon": 8.4647,
+    "place": "Mannheim"
+  },
+  "68259": {
+    "lat": 49.4902,
+    "lon": 8.5339,
     "place": "Mannheim"
   },
   "68305": {
@@ -1199,9 +1304,19 @@
     "lon": 8.4992,
     "place": "Altlußheim"
   },
+  "68809": {
+    "lat": 49.2981,
+    "lon": 8.5183,
+    "place": "Neulußheim"
+  },
   "69117": {
     "lat": 49.4095,
     "lon": 8.6935,
+    "place": "Heidelberg"
+  },
+  "69121": {
+    "lat": 49.4322,
+    "lon": 8.6824,
     "place": "Heidelberg"
   },
   "69181": {
@@ -1233,6 +1348,11 @@
     "lat": 49.5481,
     "lon": 8.6559,
     "place": "Weinheim"
+  },
+  "69483": {
+    "lat": 49.57,
+    "lon": 8.8317,
+    "place": "Wald-Michelbach"
   },
   "69502": {
     "lat": 49.5917,
@@ -1319,6 +1439,11 @@
     "lon": 9.2234,
     "place": "Heilbronn"
   },
+  "74078": {
+    "lat": 49.1566,
+    "lon": 9.1746,
+    "place": "Heilbronn"
+  },
   "74080": {
     "lat": 49.1386,
     "lon": 9.1954,
@@ -1339,6 +1464,11 @@
     "lon": 9.2145,
     "place": "Bad Friedrichshall"
   },
+  "74182": {
+    "lat": 49.1361,
+    "lon": 9.3774,
+    "place": "Obersulm"
+  },
   "74196": {
     "lat": 49.2377,
     "lon": 9.3424,
@@ -1353,6 +1483,11 @@
     "lat": 49.1474,
     "lon": 9.1089,
     "place": "Leingarten"
+  },
+  "74229": {
+    "lat": 49.2403,
+    "lon": 9.2533,
+    "place": "Oedheim"
   },
   "74232": {
     "lat": 49.0711,
@@ -1419,6 +1554,11 @@
     "lon": 9.8937,
     "place": "Obersontheim"
   },
+  "74541": {
+    "lat": 49.0861,
+    "lon": 9.8806,
+    "place": "Vellberg"
+  },
   "74564": {
     "lat": 49.136,
     "lon": 10.0613,
@@ -1453,6 +1593,11 @@
     "lat": 49.52,
     "lon": 9.324,
     "place": "Buchen (Odenwald)"
+  },
+  "74821": {
+    "lat": 49.3537,
+    "lon": 9.1343,
+    "place": "Mosbach"
   },
   "74831": {
     "lat": 49.283,
@@ -1584,6 +1729,11 @@
     "lon": 8.2944,
     "place": "Rheinstetten"
   },
+  "76297": {
+    "lat": 49.0967,
+    "lon": 8.4896,
+    "place": "Stutensee"
+  },
   "76337": {
     "lat": 48.9183,
     "lon": 8.4923,
@@ -1598,6 +1748,11 @@
     "lat": 49.1203,
     "lon": 8.599,
     "place": "Bruchsal"
+  },
+  "76684": {
+    "lat": 49.2144,
+    "lon": 8.692,
+    "place": "Östringen"
   },
   "76694": {
     "lat": 49.1539,
@@ -1664,6 +1819,11 @@
     "lon": 10.0498,
     "place": "Ochsenfurt"
   },
+  "97228": {
+    "lat": 49.7904,
+    "lon": 10.0247,
+    "place": "Rottendorf"
+  },
   "97234": {
     "lat": 49.7317,
     "lon": 9.9183,
@@ -1678,6 +1838,11 @@
     "lat": 49.8375,
     "lon": 9.8639,
     "place": "Margetshöchheim"
+  },
+  "97297": {
+    "lat": 49.7883,
+    "lon": 9.8467,
+    "place": "Waldbüttelbrunn"
   },
   "97340": {
     "lat": 49.6667,
