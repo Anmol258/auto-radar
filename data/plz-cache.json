@@ -1189,6 +1189,11 @@
     "lon": 9.2167,
     "place": "Linsengericht"
   },
+  "63594": {
+    "lat": 50.1667,
+    "lon": 9.1,
+    "place": "Hasselroth"
+  },
   "63599": {
     "lat": 50.1806,
     "lon": 9.2861,
@@ -1408,6 +1413,11 @@
     "lat": 49.6653,
     "lon": 9.2186,
     "place": "Weilbach"
+  },
+  "63939": {
+    "lat": 49.7947,
+    "lon": 9.1539,
+    "place": "Wörth am Main"
   },
   "64283": {
     "lat": 6411,
@@ -2048,6 +2058,11 @@
     "lat": 49.4194,
     "lon": 8.2817,
     "place": "Hochdorf-Assenheim"
+  },
+  "67133": {
+    "lat": 49.4881,
+    "lon": 8.2917,
+    "place": "Maxdorf"
   },
   "67136": {
     "lat": 49.4611,
@@ -3063,6 +3078,11 @@
     "lat": 48.9961,
     "lon": 8.798,
     "place": "Maulbronn"
+  },
+  "75438": {
+    "lat": 49.0275,
+    "lon": 8.7539,
+    "place": "Knittlingen"
   },
   "75447": {
     "lat": 49.0514,
