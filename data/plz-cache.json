@@ -584,6 +584,11 @@
     "lon": 7.4333,
     "place": "Hennweiler"
   },
+  "55743": {
+    "lat": 49.7333,
+    "lon": 7.4,
+    "place": "Fischbach"
+  },
   "55758": {
     "lat": 49.7833,
     "lon": 7.3167,
@@ -643,6 +648,11 @@
     "lat": 50.4333,
     "lon": 7.6667,
     "place": "Höhr-Grenzhausen"
+  },
+  "56204": {
+    "lat": 50.4,
+    "lon": 7.7,
+    "place": "Hillscheid"
   },
   "56218": {
     "lat": 50.3833,
@@ -729,10 +739,20 @@
     "lon": 7.6667,
     "place": "Braubach"
   },
+  "56340": {
+    "lat": 50.25,
+    "lon": 7.6167,
+    "place": "Osterspai"
+  },
   "56346": {
     "lat": 50.1833,
     "lon": 7.6833,
     "place": "Prath"
+  },
+  "56355": {
+    "lat": 50.25,
+    "lon": 7.75,
+    "place": "Oberbachheim"
   },
   "56357": {
     "lat": 50.1833,
@@ -808,6 +828,11 @@
     "lat": 50.4088,
     "lon": 7.4751,
     "place": "Weißenthurm"
+  },
+  "56587": {
+    "lat": 50.55,
+    "lon": 7.5333,
+    "place": "Oberraden"
   },
   "56588": {
     "lat": 50.55,
@@ -1143,6 +1168,11 @@
     "lat": 6413,
     "lon": 50.123,
     "place": "Offenbach"
+  },
+  "63110": {
+    "lat": 50.0144,
+    "lon": 8.8822,
+    "place": "Rodgau"
   },
   "63128": {
     "lat": 50.0212,
@@ -1508,6 +1538,11 @@
     "lat": 49.7914,
     "lon": 9.2658,
     "place": "Mönchberg"
+  },
+  "63936": {
+    "lat": 49.6397,
+    "lon": 9.2472,
+    "place": "Schneeberg"
   },
   "63937": {
     "lat": 49.6653,
@@ -2174,6 +2209,11 @@
     "lon": 49.4811,
     "place": "Ludwigshafen am Rhein"
   },
+  "67069": {
+    "lat": 7314,
+    "lon": 49.5235,
+    "place": "Ludwigshafen am Rhein"
+  },
   "67071": {
     "lat": 7314,
     "lon": 49.489,
@@ -2719,6 +2759,11 @@
     "lon": 8.795,
     "place": "Heiligkreuzsteinach"
   },
+  "69256": {
+    "lat": 49.3408,
+    "lon": 8.8003,
+    "place": "Mauer"
+  },
   "69259": {
     "lat": 49.4706,
     "lon": 8.7536,
@@ -3049,6 +3094,11 @@
     "lon": 9.8937,
     "place": "Obersontheim"
   },
+  "74535": {
+    "lat": 49.0761,
+    "lon": 9.5564,
+    "place": "Mainhardt"
+  },
   "74538": {
     "lat": 49.0833,
     "lon": 9.7,
@@ -3243,6 +3293,11 @@
     "lat": 49.3194,
     "lon": 8.8653,
     "place": "Eschelbronn"
+  },
+  "74928": {
+    "lat": 49.2919,
+    "lon": 9.0817,
+    "place": "Hüffenhardt"
   },
   "74930": {
     "lat": 49.1908,
