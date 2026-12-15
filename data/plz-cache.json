@@ -164,6 +164,11 @@
     "lon": 8.4896,
     "place": "Hohenahr"
   },
+  "35647": {
+    "lat": 50.4167,
+    "lon": 8.5167,
+    "place": "Waldsolms"
+  },
   "35745": {
     "lat": 50.6762,
     "lon": 8.2855,
@@ -374,6 +379,11 @@
     "lon": 49.9873,
     "place": "Mainz"
   },
+  "55131": {
+    "lat": 7315,
+    "lon": 49.9823,
+    "place": "Mainz"
+  },
   "55218": {
     "lat": 49.974,
     "lon": 8.051,
@@ -468,6 +478,11 @@
     "lat": 50.0667,
     "lon": 7.7667,
     "place": "Bacharach"
+  },
+  "55430": {
+    "lat": 50.1,
+    "lon": 7.7333,
+    "place": "Oberwesel"
   },
   "55435": {
     "lat": 49.9656,
@@ -774,6 +789,11 @@
     "lon": 7.4751,
     "place": "Weißenthurm"
   },
+  "56588": {
+    "lat": 50.55,
+    "lon": 7.4167,
+    "place": "Waldbreitbach"
+  },
   "56593": {
     "lat": 50.5833,
     "lon": 7.4833,
@@ -788,6 +808,11 @@
     "lat": 50.436,
     "lon": 7.373,
     "place": "Andernach"
+  },
+  "56637": {
+    "lat": 50.4,
+    "lon": 7.4,
+    "place": "Plaidt"
   },
   "56648": {
     "lat": 50.3833,
@@ -998,6 +1023,11 @@
     "lat": 50.3763,
     "lon": 8.7276,
     "place": "Bad Nauheim"
+  },
+  "61239": {
+    "lat": 50.3646,
+    "lon": 8.6644,
+    "place": "Ober-Mörlen"
   },
   "61250": {
     "lat": 50.349,
@@ -1574,6 +1604,11 @@
     "lon": 8.4744,
     "place": "Biebesheim am Rhein"
   },
+  "64589": {
+    "lat": 49.8094,
+    "lon": 8.4728,
+    "place": "Stockstadt am Rhein"
+  },
   "64625": {
     "lat": 49.6867,
     "lon": 8.6284,
@@ -2049,6 +2084,11 @@
     "lon": 7.6667,
     "place": "Lemberg"
   },
+  "66978": {
+    "lat": 49.2667,
+    "lon": 7.6417,
+    "place": "Donsieders"
+  },
   "66987": {
     "lat": 49.2667,
     "lon": 7.5833,
@@ -2204,6 +2244,11 @@
     "lon": 8.0261,
     "place": "Morschheim"
   },
+  "67304": {
+    "lat": 49.5625,
+    "lon": 8.0263,
+    "place": "Eisenberg"
+  },
   "67308": {
     "lat": 49.6158,
     "lon": 8.0883,
@@ -2244,10 +2289,20 @@
     "lon": 8.345,
     "place": "Harthausen"
   },
+  "67434": {
+    "lat": 7316,
+    "lon": 49.3505,
+    "place": "Neustadt an der Weinstraße"
+  },
   "67435": {
     "lat": 7316,
     "lon": 49.3567,
     "place": "Neustadt an der Weinstraße"
+  },
+  "67454": {
+    "lat": 49.3597,
+    "lon": 8.257,
+    "place": "Haßloch"
   },
   "67468": {
     "lat": 49.3889,
@@ -2343,6 +2398,11 @@
     "lat": 49.5,
     "lon": 7.85,
     "place": "Mehlingen"
+  },
+  "67691": {
+    "lat": 49.45,
+    "lon": 7.9,
+    "place": "Hochspeyer"
   },
   "67697": {
     "lat": 49.5,
@@ -3109,6 +3169,11 @@
     "lon": 8.9308,
     "place": "Ittlingen"
   },
+  "74934": {
+    "lat": 49.355,
+    "lon": 8.9453,
+    "place": "Reichartshausen"
+  },
   "74937": {
     "lat": 49.3464,
     "lon": 8.8833,
@@ -3364,6 +3429,11 @@
     "lon": 8.0933,
     "place": "Böchingen"
   },
+  "76857": {
+    "lat": 49.15,
+    "lon": 7.9667,
+    "place": "Münchweiler am Klingbach"
+  },
   "76863": {
     "lat": 49.1414,
     "lon": 8.2215,
@@ -3483,6 +3553,11 @@
     "lat": 49.7361,
     "lon": 10.1598,
     "place": "Kitzingen"
+  },
+  "97337": {
+    "lat": 49.8017,
+    "lon": 10.1618,
+    "place": "Dettelbach"
   },
   "97340": {
     "lat": 49.6667,
