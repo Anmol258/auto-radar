@@ -374,6 +374,11 @@
     "lon": 50.0196,
     "place": "Mainz"
   },
+  "55130": {
+    "lat": 7315,
+    "lon": 49.9873,
+    "place": "Mainz"
+  },
   "55131": {
     "lat": 7315,
     "lon": 49.9823,
@@ -408,6 +413,21 @@
     "lat": 50.0051,
     "lon": 8.3134,
     "place": "Mainz-Kostheim"
+  },
+  "55252": {
+    "lat": 6414,
+    "lon": 50.0102,
+    "place": "Mainz-Kastel"
+  },
+  "55262": {
+    "lat": 50,
+    "lon": 8.1261,
+    "place": "Heidesheim am Rhein"
+  },
+  "55268": {
+    "lat": 49.9142,
+    "lon": 8.2133,
+    "place": "Nieder-Olm"
   },
   "55270": {
     "lat": 49.9328,
@@ -458,6 +478,11 @@
     "lat": 49.9656,
     "lon": 8.0294,
     "place": "Gau-Algesheim"
+  },
+  "55450": {
+    "lat": 49.9,
+    "lon": 7.9,
+    "place": "Langenlonsheim"
   },
   "55452": {
     "lat": 49.9333,
@@ -859,6 +884,11 @@
     "lon": 7.6667,
     "place": "Oberdreis"
   },
+  "60306": {
+    "lat": 50.1160665,
+    "lon": 8.6701769,
+    "place": "60306"
+  },
   "60311": {
     "lat": 6412,
     "lon": 50.1104,
@@ -892,6 +922,16 @@
   "60386": {
     "lat": 6412,
     "lon": 50.1327,
+    "place": "Frankfurt am Main"
+  },
+  "60388": {
+    "lat": 6412,
+    "lon": 50.1528,
+    "place": "Frankfurt am Main"
+  },
+  "60431": {
+    "lat": 6412,
+    "lon": 50.1441,
     "place": "Frankfurt am Main"
   },
   "60437": {
@@ -932,6 +972,11 @@
   "60598": {
     "lat": 6412,
     "lon": 50.0811,
+    "place": "Frankfurt am Main"
+  },
+  "60599": {
+    "lat": 6412,
+    "lon": 50.0994,
     "place": "Frankfurt am Main"
   },
   "61118": {
@@ -1054,6 +1099,11 @@
     "lon": 50.1054,
     "place": "Offenbach"
   },
+  "63067": {
+    "lat": 6413,
+    "lon": 50.1068,
+    "place": "Offenbach"
+  },
   "63069": {
     "lat": 6413,
     "lon": 50.0894,
@@ -1159,6 +1209,11 @@
     "lon": 8.9333,
     "place": "Hainburg"
   },
+  "63517": {
+    "lat": 50.1472,
+    "lon": 9.0045,
+    "place": "Rodenbach"
+  },
   "63526": {
     "lat": 50.16,
     "lon": 8.9943,
@@ -1178,6 +1233,21 @@
     "lat": 50.2064,
     "lon": 9.1388,
     "place": "Gründau"
+  },
+  "63599": {
+    "lat": 50.1806,
+    "lon": 9.2861,
+    "place": "Biebergemünd"
+  },
+  "63607": {
+    "lat": 50.2537,
+    "lon": 9.2938,
+    "place": "Wächtersbach"
+  },
+  "63619": {
+    "lat": 50.2298,
+    "lon": 9.3447,
+    "place": "Bad Orb"
   },
   "63628": {
     "lat": 50.2833,
@@ -1329,6 +1399,11 @@
     "lon": 9.2667,
     "place": "Sommerkahl"
   },
+  "63831": {
+    "lat": 50.1167,
+    "lon": 9.3667,
+    "place": "Wiesen"
+  },
   "63834": {
     "lat": 49.9107,
     "lon": 9.1512,
@@ -1343,6 +1418,11 @@
     "lat": 49.9653,
     "lon": 9.3939,
     "place": "Rothenbuch"
+  },
+  "63867": {
+    "lat": 50.0333,
+    "lon": 9.1333,
+    "place": "Johannesberg"
   },
   "63868": {
     "lat": 49.8833,
@@ -1434,10 +1514,25 @@
     "lon": 49.8611,
     "place": "Darmstadt"
   },
+  "64297": {
+    "lat": 6411,
+    "lon": 49.8192,
+    "place": "Darmstadt"
+  },
+  "64319": {
+    "lat": 49.8057,
+    "lon": 8.6025,
+    "place": "Pfungstadt"
+  },
   "64331": {
     "lat": 49.9022,
     "lon": 8.5997,
     "place": "Weiterstadt"
+  },
+  "64347": {
+    "lat": 49.8666,
+    "lon": 8.555,
+    "place": "Griesheim"
   },
   "64354": {
     "lat": 49.829,
@@ -1494,10 +1589,30 @@
     "lon": 8.4728,
     "place": "Stockstadt am Rhein"
   },
+  "64625": {
+    "lat": 49.6867,
+    "lon": 8.6284,
+    "place": "Bensheim"
+  },
+  "64646": {
+    "lat": 49.6407,
+    "lon": 8.6367,
+    "place": "Heppenheim (Bergstraße)"
+  },
   "64658": {
     "lat": 49.6508,
     "lon": 8.7847,
     "place": "Fürth"
+  },
+  "64665": {
+    "lat": 49.7386,
+    "lon": 8.5958,
+    "place": "Alsbach-Hähnlein"
+  },
+  "64668": {
+    "lat": 49.625,
+    "lon": 8.7631,
+    "place": "Rimbach"
   },
   "64673": {
     "lat": 49.7264,
@@ -1509,15 +1624,35 @@
     "lon": 8.7831,
     "place": "Lindenfels"
   },
+  "64686": {
+    "lat": 49.7258,
+    "lon": 8.7033,
+    "place": "Lautertal"
+  },
+  "64720": {
+    "lat": 49.6826,
+    "lon": 9.0021,
+    "place": "Michelstadt"
+  },
   "64732": {
     "lat": 49.7422,
     "lon": 9.0048,
     "place": "Bad König"
   },
+  "64807": {
+    "lat": 49.9073,
+    "lon": 8.8433,
+    "place": "Dieburg"
+  },
   "64823": {
     "lat": 49.8678,
     "lon": 8.9339,
     "place": "Groß-Umstadt"
+  },
+  "64839": {
+    "lat": 49.919,
+    "lon": 8.8777,
+    "place": "Münster"
   },
   "64846": {
     "lat": 49.8758,
@@ -1542,6 +1677,11 @@
   "65183": {
     "lat": 6414,
     "lon": 50.0817,
+    "place": "Wiesbaden"
+  },
+  "65185": {
+    "lat": 6414,
+    "lon": 50.0773,
     "place": "Wiesbaden"
   },
   "65187": {
@@ -1573,6 +1713,21 @@
     "lat": 6414,
     "lon": 50.0613,
     "place": "Wiesbaden"
+  },
+  "65207": {
+    "lat": 6414,
+    "lon": 50.123,
+    "place": "Wiesbaden"
+  },
+  "65232": {
+    "lat": 50.1377,
+    "lon": 8.1338,
+    "place": "Taunusstein"
+  },
+  "65366": {
+    "lat": 50.0056,
+    "lon": 7.9793,
+    "place": "Geisenheim"
   },
   "65399": {
     "lat": 50.0333,
@@ -1914,6 +2069,21 @@
     "lon": 8.3658,
     "place": "Schifferstadt"
   },
+  "67125": {
+    "lat": 49.4403,
+    "lon": 8.3086,
+    "place": "Dannstadt-Schauernheim"
+  },
+  "67126": {
+    "lat": 49.4194,
+    "lon": 8.2817,
+    "place": "Hochdorf-Assenheim"
+  },
+  "67133": {
+    "lat": 49.4881,
+    "lon": 8.2917,
+    "place": "Maxdorf"
+  },
   "67136": {
     "lat": 49.4611,
     "lon": 8.2922,
@@ -2033,6 +2203,11 @@
     "lat": 49.2942,
     "lon": 8.345,
     "place": "Harthausen"
+  },
+  "67433": {
+    "lat": 7316,
+    "lon": 49.3465,
+    "place": "Neustadt an der Weinstraße"
   },
   "67434": {
     "lat": 7316,
@@ -2229,6 +2404,11 @@
     "lon": 8.4647,
     "place": "Mannheim"
   },
+  "68239": {
+    "lat": 49.4883,
+    "lon": 8.4647,
+    "place": "Mannheim"
+  },
   "68259": {
     "lat": 49.4902,
     "lon": 8.5339,
@@ -2327,6 +2507,16 @@
   "69118": {
     "lat": 49.4194,
     "lon": 8.7345,
+    "place": "Heidelberg"
+  },
+  "69123": {
+    "lat": 49.4167,
+    "lon": 8.7,
+    "place": "Heidelberg"
+  },
+  "69126": {
+    "lat": 49.3757,
+    "lon": 8.6911,
     "place": "Heidelberg"
   },
   "69181": {
