@@ -63,7 +63,8 @@ async function resolveLocationId(plz: string): Promise<string | null> {
   }
 }
 
-const WANTED_TITLE_RE = /^(suche\b|kaufe\b|ankauf\b|wir kaufen\b)/i;
+const SPAM_TITLE_RE =
+  /(^|\W)(suche\s+auto|suche\s+pkw|suche\s+kfz|auto\s*ankauf|kfz\s*ankauf|sofort\s*ankauf|export\s*ankauf|wir\s+kaufen|kaufe\s+ihr|leasingübernahme|parkplatz|garage\s+zu\s+vermieten|stellplatz)(\W|$)|^(suche|kaufe|ankauf)\b/i;
 
 export async function buildKleinanzeigenUrl(
   profile: SearchProfile,
@@ -129,7 +130,7 @@ export async function buildKleinanzeigenUrl(
 }
 
 export async function scrapeKleinanzeigen(profile: SearchProfile): Promise<AdapterResult> {
-  const maxPages = Math.min(Math.max(profile.maxPages ?? 3, 1), 5);
+  const maxPages = Math.min(Math.max(profile.maxPages ?? 3, 1), 6);
   const firstPageUrl = await buildKleinanzeigenUrl(profile, 1);
   const allListings: Listing[] = [];
   const seenIds = new Set<string>();
@@ -230,7 +231,7 @@ export async function scrapeKleinanzeigen(profile: SearchProfile): Promise<Adapt
           cleanText(
             $el.find('h3 a, h2 a').first().text() || $el.find('.ellipsis').first().text()
           ) || ldTitle;
-        if (!title || WANTED_TITLE_RE.test(title)) return;
+        if (!title || SPAM_TITLE_RE.test(title)) return;
 
         const priceText = cleanText(
           $el.find('p.text-title3').first().text() ||
@@ -240,6 +241,8 @@ export async function scrapeKleinanzeigen(profile: SearchProfile): Promise<Adapt
           priceText.toLowerCase().includes('vb') && !/\d/.test(priceText)
             ? null
             : parseGermanInt(priceText);
+        // Skip 1 EUR / 0 EUR dealer placeholder spam while preserving genuine VB (null)
+        if (priceEur !== null && priceEur <= 50) return;
 
         let mileageKm: number | null = null;
         let year: number | null = null;

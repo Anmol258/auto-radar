@@ -265,7 +265,7 @@ function parseFromDom(
 }
 
 export async function scrapeAutoScout24(profile: SearchProfile): Promise<AdapterResult> {
-  const maxPages = Math.min(Math.max(profile.maxPages ?? 3, 1), 5);
+  const maxPages = Math.min(Math.max(profile.maxPages ?? 3, 1), 6);
   const firstPageUrl = buildAutoScout24Url(profile, 1);
   const allListings: Listing[] = [];
   const seenIds = new Set<string>();

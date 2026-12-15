@@ -114,6 +114,21 @@
     "lon": 50.001,
     "place": "Mainz"
   },
+  "55118": {
+    "lat": 7315,
+    "lon": 50,
+    "place": "Mainz"
+  },
+  "55120": {
+    "lat": 7315,
+    "lon": 50.0196,
+    "place": "Mainz"
+  },
+  "55131": {
+    "lat": 7315,
+    "lon": 49.9823,
+    "place": "Mainz"
+  },
   "55218": {
     "lat": 49.974,
     "lon": 8.051,
@@ -129,10 +144,20 @@
     "lon": 8.1942,
     "place": "Gau-Odernheim"
   },
+  "55246": {
+    "lat": 50.0051,
+    "lon": 8.3134,
+    "place": "Mainz-Kostheim"
+  },
   "55270": {
     "lat": 49.9328,
     "lon": 8.0942,
     "place": "Schwabenheim an der Selz"
+  },
+  "55276": {
+    "lat": 49.8372,
+    "lon": 8.3497,
+    "place": "Dienheim"
   },
   "55291": {
     "lat": 49.8774,
@@ -249,6 +274,11 @@
     "lon": 7.6667,
     "place": "Oberdreis"
   },
+  "60311": {
+    "lat": 6412,
+    "lon": 50.1104,
+    "place": "Frankfurt am Main"
+  },
   "60314": {
     "lat": 6412,
     "lon": 50.1172,
@@ -259,6 +289,11 @@
     "lon": 50.1047,
     "place": "Frankfurt am Main"
   },
+  "60386": {
+    "lat": 6412,
+    "lon": 50.1327,
+    "place": "Frankfurt am Main"
+  },
   "60437": {
     "lat": 6412,
     "lon": 50.1878,
@@ -267,6 +302,11 @@
   "60439": {
     "lat": 6412,
     "lon": 50.1574,
+    "place": "Frankfurt am Main"
+  },
+  "60486": {
+    "lat": 6412,
+    "lon": 50.1184,
     "place": "Frankfurt am Main"
   },
   "60488": {
@@ -288,6 +328,11 @@
     "lat": 6412,
     "lon": 50.0811,
     "place": "Frankfurt am Main"
+  },
+  "61118": {
+    "lat": 50.1764,
+    "lon": 8.7358,
+    "place": "Bad Vilbel"
   },
   "61130": {
     "lat": 50.25,
@@ -314,6 +359,11 @@
     "lon": 8.6167,
     "place": "Bad Homburg vor der Höhe"
   },
+  "61381": {
+    "lat": 50.2785,
+    "lon": 8.6549,
+    "place": "Friedrichsdorf"
+  },
   "61389": {
     "lat": 50.2868,
     "lon": 8.4608,
@@ -324,6 +374,16 @@
     "lon": 8.472,
     "place": "Königstein im Taunus Mammolshain"
   },
+  "61476": {
+    "lat": 50.1789,
+    "lon": 8.5134,
+    "place": "Kronberg im Taunus"
+  },
+  "63065": {
+    "lat": 6413,
+    "lon": 50.1054,
+    "place": "Offenbach"
+  },
   "63069": {
     "lat": 6413,
     "lon": 50.0894,
@@ -333,6 +393,21 @@
     "lat": 6413,
     "lon": 50.123,
     "place": "Offenbach"
+  },
+  "63110": {
+    "lat": 50.0144,
+    "lon": 8.8822,
+    "place": "Rodgau"
+  },
+  "63128": {
+    "lat": 50.0212,
+    "lon": 8.7866,
+    "place": "Dietzenbach"
+  },
+  "63165": {
+    "lat": 50.1078,
+    "lon": 8.8318,
+    "place": "Mühlheim"
   },
   "63179": {
     "lat": 50.0697,
@@ -364,6 +439,11 @@
     "lon": 8.9169,
     "place": "Hanau"
   },
+  "63454": {
+    "lat": 50.1391,
+    "lon": 8.8864,
+    "place": "Hanau"
+  },
   "63456": {
     "lat": 50.1139,
     "lon": 8.9107,
@@ -389,10 +469,20 @@
     "lon": 8.9943,
     "place": "Erlensee"
   },
+  "63571": {
+    "lat": 50.2092,
+    "lon": 9.2047,
+    "place": "Gelnhausen"
+  },
   "63579": {
     "lat": 50.1323,
     "lon": 9.1346,
     "place": "Freigericht"
+  },
+  "63584": {
+    "lat": 50.2064,
+    "lon": 9.1388,
+    "place": "Gründau"
   },
   "63628": {
     "lat": 50.2833,
@@ -444,15 +534,30 @@
     "lon": 9.09,
     "place": "Mainaschaff"
   },
+  "63820": {
+    "lat": 49.8468,
+    "lon": 9.1622,
+    "place": "Elsenfeld"
+  },
   "63825": {
     "lat": 50.0667,
     "lon": 9.2667,
     "place": "Sommerkahl"
   },
+  "63834": {
+    "lat": 49.9107,
+    "lon": 9.1512,
+    "place": "Sulzbach am Main"
+  },
   "63849": {
     "lat": 49.9014,
     "lon": 9.2217,
     "place": "Leidersbach"
+  },
+  "63860": {
+    "lat": 49.9653,
+    "lon": 9.3939,
+    "place": "Rothenbuch"
   },
   "63868": {
     "lat": 49.8833,
@@ -463,6 +568,11 @@
     "lat": 49.7036,
     "lon": 9.2606,
     "place": "Miltenberg"
+  },
+  "63906": {
+    "lat": 49.8023,
+    "lon": 9.1605,
+    "place": "Erlenbach am Main"
   },
   "63916": {
     "lat": 49.6431,
@@ -499,6 +609,11 @@
     "lon": 49.8611,
     "place": "Darmstadt"
   },
+  "64331": {
+    "lat": 49.9022,
+    "lon": 8.5997,
+    "place": "Weiterstadt"
+  },
   "64354": {
     "lat": 49.829,
     "lon": 8.834,
@@ -514,15 +629,50 @@
     "lon": 8.6099,
     "place": "Bickenbach"
   },
+  "64521": {
+    "lat": 49.9239,
+    "lon": 8.4936,
+    "place": "Groß-Gerau"
+  },
   "64546": {
     "lat": 49.9947,
     "lon": 8.5836,
     "place": "Mörfelden-Walldorf"
   },
+  "64589": {
+    "lat": 49.8094,
+    "lon": 8.4728,
+    "place": "Stockstadt am Rhein"
+  },
+  "64658": {
+    "lat": 49.6508,
+    "lon": 8.7847,
+    "place": "Fürth"
+  },
+  "64673": {
+    "lat": 49.7264,
+    "lon": 8.6186,
+    "place": "Zwingenberg"
+  },
+  "64678": {
+    "lat": 49.685,
+    "lon": 8.7831,
+    "place": "Lindenfels"
+  },
+  "64732": {
+    "lat": 49.7422,
+    "lon": 9.0048,
+    "place": "Bad König"
+  },
   "64823": {
     "lat": 49.8678,
     "lon": 8.9339,
     "place": "Groß-Umstadt"
+  },
+  "64846": {
+    "lat": 49.8758,
+    "lon": 8.8344,
+    "place": "Groß-Zimmern"
   },
   "64850": {
     "lat": 49.9242,
@@ -539,9 +689,19 @@
     "lon": 8.8539,
     "place": "Eppertshausen"
   },
+  "65183": {
+    "lat": 6414,
+    "lon": 50.0817,
+    "place": "Wiesbaden"
+  },
   "65187": {
     "lat": 6414,
     "lon": 50.0691,
+    "place": "Wiesbaden"
+  },
+  "65195": {
+    "lat": 6414,
+    "lon": 50.1095,
     "place": "Wiesbaden"
   },
   "65199": {
@@ -563,6 +723,11 @@
     "lat": 6414,
     "lon": 50.0613,
     "place": "Wiesbaden"
+  },
+  "65399": {
+    "lat": 50.0333,
+    "lon": 8.0833,
+    "place": "Kiedrich"
   },
   "65428": {
     "lat": 49.9807,
@@ -609,10 +774,25 @@
     "lon": 8.492,
     "place": "Bad Soden am Taunus"
   },
+  "65817": {
+    "lat": 50.1333,
+    "lon": 8.4,
+    "place": "Eppstein"
+  },
   "65824": {
     "lat": 50.1507,
     "lon": 8.5368,
     "place": "Schwalbach am Taunus"
+  },
+  "65929": {
+    "lat": 6412,
+    "lon": 50.1032,
+    "place": "Frankfurt am Main"
+  },
+  "65931": {
+    "lat": 6412,
+    "lon": 50.1167,
+    "place": "Frankfurt am Main"
   },
   "65933": {
     "lat": 6412,
@@ -669,10 +849,30 @@
     "lon": 49.499,
     "place": "Ludwigshafen am Rhein"
   },
+  "67065": {
+    "lat": 7314,
+    "lon": 49.4603,
+    "place": "Ludwigshafen am Rhein"
+  },
+  "67069": {
+    "lat": 7314,
+    "lon": 49.5235,
+    "place": "Ludwigshafen am Rhein"
+  },
   "67071": {
     "lat": 7314,
     "lon": 49.489,
     "place": "Ludwigshafen am Rhein"
+  },
+  "67098": {
+    "lat": 49.4563,
+    "lon": 8.0814,
+    "place": "Bad Dürkheim"
+  },
+  "67105": {
+    "lat": 49.3784,
+    "lon": 8.3658,
+    "place": "Schifferstadt"
   },
   "67136": {
     "lat": 49.4611,
@@ -683,6 +883,11 @@
     "lat": 49.3953,
     "lon": 8.4403,
     "place": "Waldsee"
+  },
+  "67227": {
+    "lat": 7311,
+    "lon": 49.5386,
+    "place": "Frankenthal (Pfalz)"
   },
   "67240": {
     "lat": 49.5875,
@@ -769,6 +974,16 @@
     "lon": 8.4818,
     "place": "Mannheim"
   },
+  "68167": {
+    "lat": 49.4996,
+    "lon": 8.4938,
+    "place": "Mannheim"
+  },
+  "68169": {
+    "lat": 49.503,
+    "lon": 8.4693,
+    "place": "Mannheim"
+  },
   "68199": {
     "lat": 49.4598,
     "lon": 8.4881,
@@ -777,6 +992,11 @@
   "68219": {
     "lat": 49.4883,
     "lon": 8.4647,
+    "place": "Mannheim"
+  },
+  "68259": {
+    "lat": 49.4902,
+    "lon": 8.5339,
     "place": "Mannheim"
   },
   "68305": {
@@ -809,6 +1029,11 @@
     "lon": 8.4718,
     "place": "Lampertheim"
   },
+  "68642": {
+    "lat": 49.6406,
+    "lon": 8.4509,
+    "place": "Bürstadt"
+  },
   "68723": {
     "lat": 49.3653,
     "lon": 8.5831,
@@ -824,9 +1049,19 @@
     "lon": 8.4992,
     "place": "Altlußheim"
   },
+  "69115": {
+    "lat": 49.4062,
+    "lon": 8.6868,
+    "place": "Heidelberg"
+  },
   "69117": {
     "lat": 49.4095,
     "lon": 8.6935,
+    "place": "Heidelberg"
+  },
+  "69118": {
+    "lat": 49.4194,
+    "lon": 8.7345,
     "place": "Heidelberg"
   },
   "69181": {
@@ -1014,6 +1249,16 @@
     "lon": 9.324,
     "place": "Buchen (Odenwald)"
   },
+  "74731": {
+    "lat": 49.578,
+    "lon": 9.3699,
+    "place": "Walldürn"
+  },
+  "74821": {
+    "lat": 49.3537,
+    "lon": 9.1343,
+    "place": "Mosbach"
+  },
   "74831": {
     "lat": 49.283,
     "lon": 9.1763,
@@ -1168,6 +1413,11 @@
     "lat": 49.7539,
     "lon": 9.5154,
     "place": "Wertheim"
+  },
+  "97896": {
+    "lat": 49.745,
+    "lon": 9.3292,
+    "place": "Freudenberg"
   },
   "97906": {
     "lat": 49.7853,

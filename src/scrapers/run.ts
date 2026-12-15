@@ -178,7 +178,7 @@ async function main(): Promise<void> {
   // Prune listings older than maxAgeDays
   const maxAgeDays = config.maxAgeDays > 0 ? config.maxAgeDays : 14;
   const cutoffMs = Date.now() - maxAgeDays * 24 * 60 * 60 * 1000;
-  const maxListings = config.maxListings && config.maxListings > 0 ? config.maxListings : 500;
+  const maxListings = config.maxListings && config.maxListings > 0 ? config.maxListings : 1500;
 
   const sortedListings = Array.from(listingMap.values())
     .filter((item) => {
@@ -189,7 +189,7 @@ async function main(): Promise<void> {
     .slice(0, maxListings);
 
   const geocodedListings = await enrichListingsWithCoords(sortedListings);
-  const finalListings = await enrichListingsWithDescriptions(geocodedListings, 25);
+  const finalListings = await enrichListingsWithDescriptions(geocodedListings, 20);
 
   // Send push notifications for newly discovered listings
   await notifyNewListings(brandNewListings, existingListings.length);
