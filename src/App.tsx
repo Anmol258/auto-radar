@@ -1,4 +1,4 @@
-import { CarFront, CheckCheck, Loader2, Settings2 } from 'lucide-react';
+import { CarFront, CheckCheck, ExternalLink, Loader2, Settings2 } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { FilterBar } from './components/FilterBar';
 import { Header } from './components/Header';
@@ -19,6 +19,7 @@ import type {
   ViewTab,
 } from './types';
 import { haversineKm } from './utils/geo';
+import { buildMobileDeSearchUrl } from './utils/mobiledeUrl';
 
 interface ListingWithDistance {
   listing: Listing;
@@ -426,6 +427,17 @@ export default function App() {
                 <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
                   Passe Standort, Umkreis, Preis oder Kilometerstand im Filter an.
                 </p>
+                {platformFilter === 'mobilede' && (
+                  <a
+                    href={buildMobileDeSearchUrl(filters, searchQuery)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-4 inline-flex h-10 items-center gap-1.5 rounded-xl bg-orange-500 px-4 text-xs font-semibold text-white shadow-sm active:scale-95"
+                  >
+                    <span>Suche auf mobile.de öffnen</span>
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                )}
               </>
             )}
           </div>

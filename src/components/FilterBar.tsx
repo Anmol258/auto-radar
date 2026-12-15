@@ -3,6 +3,7 @@ import {
   ChevronDown,
   ChevronUp,
   Copy,
+  ExternalLink,
   MapPin,
   RotateCcw,
   Search,
@@ -18,6 +19,7 @@ import type {
   ViewTab,
 } from '../types';
 import { resolveGermanLocation } from '../utils/geo';
+import { buildMobileDeSearchUrl } from '../utils/mobiledeUrl';
 
 interface ProfileOption {
   id: string;
@@ -625,6 +627,16 @@ export function FilterBar({
             </button>
           );
         })}
+
+        <a
+          href={buildMobileDeSearchUrl(filters, searchQuery)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex h-8 shrink-0 items-center gap-1 rounded-full border border-orange-300 bg-orange-50 px-3 text-xs font-semibold text-orange-700 transition active:scale-95 dark:border-orange-500/40 dark:bg-orange-950/50 dark:text-orange-300"
+        >
+          <span>mobile.de öffnen</span>
+          <ExternalLink className="h-3 w-3" />
+        </a>
 
         {profiles.length > 1 && (
           <select
