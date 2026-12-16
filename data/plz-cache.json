@@ -189,6 +189,11 @@
     "lon": 8.2855,
     "place": "Herborn"
   },
+  "35764": {
+    "lat": 50.6448,
+    "lon": 8.3323,
+    "place": "Sinn"
+  },
   "35781": {
     "lat": 50.4851,
     "lon": 8.2777,
@@ -334,6 +339,11 @@
     "lon": 9.5,
     "place": "Bad Salzschlirf"
   },
+  "36369": {
+    "lat": 50.5833,
+    "lon": 9.2833,
+    "place": "Lautertal"
+  },
   "36381": {
     "lat": 50.3654,
     "lon": 9.5829,
@@ -372,6 +382,11 @@
   "55120": {
     "lat": 7315,
     "lon": 50.0196,
+    "place": "Mainz"
+  },
+  "55122": {
+    "lat": 7315,
+    "lon": 49.995,
     "place": "Mainz"
   },
   "55130": {
@@ -559,6 +574,11 @@
     "lon": 7.45,
     "place": "Oberhausen"
   },
+  "55618": {
+    "lat": 49.8167,
+    "lon": 7.5167,
+    "place": "Simmertal"
+  },
   "55619": {
     "lat": 49.8167,
     "lon": 7.4333,
@@ -698,6 +718,11 @@
     "lat": 50.35,
     "lon": 7.3833,
     "place": "Ochtendung"
+  },
+  "56316": {
+    "lat": 50.5667,
+    "lon": 7.6,
+    "place": "Niederhofen"
   },
   "56322": {
     "lat": 50.25,
@@ -1639,6 +1664,11 @@
     "lon": 9.0048,
     "place": "Bad König"
   },
+  "64739": {
+    "lat": 49.7997,
+    "lon": 8.9994,
+    "place": "Höchst im Odenwald"
+  },
   "64807": {
     "lat": 49.9073,
     "lon": 8.8433,
@@ -1753,6 +1783,11 @@
     "lat": 50.0646,
     "lon": 8.5321,
     "place": "Kelsterbach"
+  },
+  "65462": {
+    "lat": 49.9858,
+    "lon": 8.3425,
+    "place": "Ginsheim-Gustavsburg"
   },
   "65468": {
     "lat": 49.9243,
@@ -1903,6 +1938,11 @@
     "lat": 50.1507,
     "lon": 8.5368,
     "place": "Schwalbach am Taunus"
+  },
+  "65835": {
+    "lat": 50.1186,
+    "lon": 8.4885,
+    "place": "Liederbach am Taunus"
   },
   "65929": {
     "lat": 6412,
@@ -2614,6 +2654,11 @@
     "lon": 8.8317,
     "place": "Wald-Michelbach"
   },
+  "69488": {
+    "lat": 49.5602,
+    "lon": 8.7054,
+    "place": "Birkenau"
+  },
   "69493": {
     "lat": 49.5062,
     "lon": 8.6657,
@@ -3039,6 +3084,11 @@
     "lon": 9.3699,
     "place": "Walldürn"
   },
+  "74749": {
+    "lat": 49.4558,
+    "lon": 9.4731,
+    "place": "Rosenberg"
+  },
   "74821": {
     "lat": 49.3537,
     "lon": 9.1343,
@@ -3324,6 +3374,11 @@
     "lon": 8.4057,
     "place": "Linkenheim-Hochstetten"
   },
+  "76356": {
+    "lat": 49.0376,
+    "lon": 8.5212,
+    "place": "Weingarten"
+  },
   "76448": {
     "lat": 48.9386,
     "lon": 8.274,
@@ -3338,6 +3393,11 @@
     "lat": 49.1203,
     "lon": 8.599,
     "place": "Bruchsal"
+  },
+  "76676": {
+    "lat": 49.1703,
+    "lon": 8.4878,
+    "place": "Graben-Neudorf"
   },
   "76684": {
     "lat": 49.2144,
