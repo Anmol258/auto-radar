@@ -779,6 +779,11 @@
     "lon": 7.3833,
     "place": "Ochtendung"
   },
+  "56307": {
+    "lat": 50.5889,
+    "lon": 7.5722,
+    "place": "Dürrholz"
+  },
   "56316": {
     "lat": 50.5667,
     "lon": 7.6,
@@ -1049,6 +1054,11 @@
     "lon": 50.1878,
     "place": "Frankfurt am Main"
   },
+  "60438": {
+    "lat": 6412,
+    "lon": 50.1167,
+    "place": "Frankfurt am Main"
+  },
   "60439": {
     "lat": 6412,
     "lon": 50.1574,
@@ -1077,6 +1087,11 @@
   "60529": {
     "lat": 6412,
     "lon": 50.1167,
+    "place": "Frankfurt am Main"
+  },
+  "60594": {
+    "lat": 6412,
+    "lon": 50.1026,
     "place": "Frankfurt am Main"
   },
   "60596": {
@@ -2534,6 +2549,11 @@
     "lon": 8.3007,
     "place": "Osthofen"
   },
+  "67577": {
+    "lat": 49.7681,
+    "lon": 8.3403,
+    "place": "Alsheim"
+  },
   "67578": {
     "lat": 49.7778,
     "lon": 8.375,
@@ -3859,6 +3879,11 @@
     "lon": 10.1667,
     "place": "Eisenheim"
   },
+  "97253": {
+    "lat": 49.6333,
+    "lon": 10,
+    "place": "Gaukönigshofen"
+  },
   "97255": {
     "lat": 49.6,
     "lon": 10,
@@ -3918,6 +3943,11 @@
     "lat": 49.9906,
     "lon": 10.0942,
     "place": "Werneck"
+  },
+  "97450": {
+    "lat": 49.978,
+    "lon": 9.9638,
+    "place": "Arnstein"
   },
   "97493": {
     "lat": 50.0082,
