@@ -574,6 +574,11 @@
     "lon": 7.95,
     "place": "Pfaffen-Schwabenheim"
   },
+  "55559": {
+    "lat": 49.8667,
+    "lon": 7.9,
+    "place": "Bretzenheim"
+  },
   "55566": {
     "lat": 49.85,
     "lon": 7.6333,
@@ -3423,6 +3428,11 @@
     "lat": 49.355,
     "lon": 8.9453,
     "place": "Reichartshausen"
+  },
+  "74936": {
+    "lat": 49.2697,
+    "lon": 9.0897,
+    "place": "Siegelsbach"
   },
   "74937": {
     "lat": 49.3464,
