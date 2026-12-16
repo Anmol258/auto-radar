@@ -126,46 +126,50 @@ export function ScanModal({ open, onClose, onScanStarted }: ScanModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/50 p-4 backdrop-blur-sm sm:items-center"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-black/45 backdrop-blur-[2px] sm:items-center sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-label="Live-Scan starten"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
     >
-      <div className="w-full max-w-md rounded-3xl bg-white p-5 shadow-xl dark:border dark:border-slate-800 dark:bg-slate-900">
+      <div className="w-full max-w-md rounded-t-2xl border-t border-zinc-200/80 bg-white p-5 pb-safe shadow-2xl sm:rounded-2xl sm:border dark:border-zinc-800 dark:bg-[#141417]">
+        <div className="mx-auto mb-3 h-1 w-9 rounded-full bg-zinc-300 sm:hidden dark:bg-zinc-700" />
         <div className="flex items-center justify-between">
-          <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">
-            Live-Scan auf GitHub starten
+          <h2 className="text-[15px] font-semibold text-zinc-900 dark:text-zinc-100">
+            Live-Scan auf GitHub
           </h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Schließen"
-            className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-100 text-slate-600 active:scale-95 dark:bg-slate-800 dark:text-slate-300"
+            className="flex h-8 w-8 items-center justify-center rounded-lg text-zinc-500 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-zinc-800"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+        <p className="mt-1.5 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
           Startet den Scraper direkt auf GitHub Actions. Nach ca. 45–60 Sekunden lädt die
           App die neuen Autos automatisch nach.
         </p>
 
         {error && (
-          <div className="mt-3 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-700 dark:border-rose-900/60 dark:bg-rose-950/50 dark:text-rose-300">
+          <div className="mt-3 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-700 dark:border-rose-900/60 dark:bg-rose-950/50 dark:text-rose-300">
             {error}
           </div>
         )}
 
-        <div className="mt-4 space-y-2.5">
+        <div className="mt-4 space-y-2">
           {savedToken && (
             <button
               type="button"
               disabled={busy}
               onClick={() => void handleStartScan()}
-              className="flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-blue-600 px-4 text-sm font-bold text-white shadow-sm active:scale-[0.99] disabled:opacity-60"
+              className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-zinc-900 px-4 text-xs font-semibold text-white active:scale-[0.99] disabled:opacity-60 dark:bg-zinc-100 dark:text-zinc-950"
             >
-              <Play className="h-4 w-4 fill-current" />
+              <Play className="h-3.5 w-3.5 fill-current" />
               <span>{busy ? 'Wird gestartet…' : 'Live-Scan jetzt starten'}</span>
             </button>
           )}
@@ -174,7 +178,7 @@ export function ScanModal({ open, onClose, onScanStarted }: ScanModalProps) {
             href={actionsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex h-11 w-full items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-slate-50 px-4 text-xs font-semibold text-slate-700 active:scale-[0.99] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+            className="flex h-10 w-full items-center justify-center gap-1.5 rounded-xl border border-zinc-200 bg-zinc-50 px-4 text-xs font-medium text-zinc-700 active:scale-[0.99] dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200"
           >
             <span>GitHub Actions öffnen</span>
             <ExternalLink className="h-3.5 w-3.5" />
@@ -182,27 +186,27 @@ export function ScanModal({ open, onClose, onScanStarted }: ScanModalProps) {
         </div>
 
         {/* Collapsible Fine-Grained Token Setup */}
-        <div className="mt-4 border-t border-slate-100 pt-3 dark:border-slate-800">
+        <div className="mt-4 border-t border-zinc-200/70 pt-3 dark:border-zinc-800">
           <button
             type="button"
             onClick={() => setSetupOpen((v) => !v)}
-            className="flex w-full items-center justify-between text-left text-xs font-semibold text-slate-700 dark:text-slate-200"
+            className="flex w-full items-center justify-between text-left text-xs font-medium text-zinc-700 dark:text-zinc-300"
           >
             <span className="inline-flex items-center gap-1.5">
-              <KeyRound className="h-3.5 w-3.5 text-slate-500 dark:text-slate-400" />
+              <KeyRound className="h-3.5 w-3.5 text-zinc-400" />
               <span>
                 1-Tap Scan per Token {savedToken ? '(gespeichert)' : '(optional)'}
               </span>
             </span>
             {setupOpen ? (
-              <ChevronUp className="h-4 w-4 text-slate-400" />
+              <ChevronUp className="h-4 w-4 text-zinc-400" />
             ) : (
-              <ChevronDown className="h-4 w-4 text-slate-400" />
+              <ChevronDown className="h-4 w-4 text-zinc-400" />
             )}
           </button>
 
           {setupOpen && (
-            <div className="mt-3 space-y-3 text-xs text-slate-600 dark:text-slate-400">
+            <div className="mt-3 space-y-3 text-xs text-zinc-500 dark:text-zinc-400">
               <ol className="list-decimal space-y-1 pl-4 text-[11px] leading-relaxed">
                 <li>
                   Auf GitHub: <strong>Settings → Developer settings → Personal access tokens → Fine-grained tokens</strong>.
@@ -219,15 +223,15 @@ export function ScanModal({ open, onClose, onScanStarted }: ScanModalProps) {
                   value={tokenInput}
                   onChange={(e) => setTokenInput(e.target.value)}
                   placeholder={savedToken ? 'Neuen Token eingeben…' : 'github_pat_…'}
-                  className="h-10 flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs text-slate-900 focus:border-blue-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-400 dark:focus:bg-slate-800"
+                  className="h-9 flex-1 rounded-lg border border-zinc-200 bg-zinc-50 px-3 text-xs text-zinc-900 focus:border-zinc-400 focus:bg-white focus:outline-none dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:placeholder:text-zinc-500"
                 />
                 <button
                   type="submit"
-                  className="inline-flex h-10 shrink-0 items-center gap-1 rounded-xl bg-slate-900 px-3.5 text-xs font-semibold text-white active:scale-95 dark:bg-blue-600"
+                  className="inline-flex h-9 shrink-0 items-center gap-1 rounded-lg bg-zinc-900 px-3 text-xs font-medium text-white active:scale-95 dark:bg-zinc-100 dark:text-zinc-950"
                 >
                   {savedFeedback ? (
                     <>
-                      <Check className="h-3.5 w-3.5 text-emerald-400" />
+                      <Check className="h-3.5 w-3.5 text-emerald-500" />
                       <span>Gespeichert</span>
                     </>
                   ) : (
@@ -240,7 +244,7 @@ export function ScanModal({ open, onClose, onScanStarted }: ScanModalProps) {
                 <button
                   type="button"
                   onClick={handleRemoveToken}
-                  className="inline-flex items-center gap-1 text-[11px] font-semibold text-rose-600 dark:text-rose-400"
+                  className="inline-flex items-center gap-1 text-[11px] font-medium text-rose-600 dark:text-rose-400"
                 >
                   <Trash2 className="h-3 w-3" />
                   <span>Gespeicherten Token entfernen</span>

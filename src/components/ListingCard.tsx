@@ -1,20 +1,10 @@
 import {
-  Calendar,
   Car,
   Check,
-  ChevronDown,
-  ChevronUp,
-  Clock,
-  Cog,
   ExternalLink,
   Eye,
   EyeOff,
-  Fuel,
-  Gauge,
   Heart,
-  MapPin,
-  User,
-  Zap,
 } from 'lucide-react';
 import { useState } from 'react';
 import type { Listing, Platform } from '../types';
@@ -31,22 +21,10 @@ interface ListingCardProps {
   onToggleSeen?: (id: string) => void;
 }
 
-const PLATFORM_STYLES: Record<
-  Platform,
-  { label: string; className: string }
-> = {
-  kleinanzeigen: {
-    label: 'Kleinanzeigen',
-    className: 'bg-lime-500/95 text-slate-950',
-  },
-  autoscout24: {
-    label: 'AutoScout24',
-    className: 'bg-amber-400/95 text-slate-950',
-  },
-  mobilede: {
-    label: 'mobile.de',
-    className: 'bg-orange-500/95 text-white',
-  },
+const PLATFORM_LABELS: Record<Platform, string> = {
+  kleinanzeigen: 'Kleinanzeigen',
+  autoscout24: 'AutoScout24',
+  mobilede: 'mobile.de',
 };
 
 export function ListingCard({
@@ -63,21 +41,36 @@ export function ListingCard({
   const [descExpanded, setDescExpanded] = useState(false);
 
   const isNew = !isSeen;
-  const badge = PLATFORM_STYLES[listing.platform];
+  const platformLabel = PLATFORM_LABELS[listing.platform];
 
   const priceDisplay =
     listing.priceEur != null
       ? `${listing.priceEur.toLocaleString('de-DE')} €`
-      : 'VB / Preis a.A.';
+      : 'VB';
+
+  const specParts = [
+    listing.mileageKm != null
+      ? `${listing.mileageKm.toLocaleString('de-DE')} km`
+      : null,
+    listing.year != null ? `EZ ${listing.year}` : null,
+    listing.fuel || null,
+    listing.transmission || null,
+    listing.power || null,
+  ].filter(Boolean);
 
   const descriptionText = listing.description?.trim() ?? '';
   const hasLongDescription =
-    descriptionText.length > 140 || descriptionText.includes('\n');
+    descriptionText.length > 130 || descriptionText.includes('\n');
 
   return (
-    <article className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
-      {/* Thumbnail */}
-      <div className="relative aspect-[16/10] w-full bg-slate-100 dark:bg-slate-800">
+    <article className="overflow-hidden rounded-xl border border-zinc-200/80 bg-white dark:border-zinc-800/80 dark:bg-[#141417]">
+      {/* Photo */}
+      <a
+        href={listing.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="relative block aspect-[16/10] w-full bg-zinc-100 dark:bg-zinc-900"
+      >
         {listing.imageUrl && !imgError ? (
           <img
             src={listing.imageUrl}
@@ -87,98 +80,66 @@ export function ListingCard({
             className="h-full w-full object-cover"
           />
         ) : (
-          <div className="flex h-full w-full flex-col items-center justify-center gap-1.5 text-slate-300 dark:text-slate-600">
-            <Car className="h-10 w-10" />
-            <span className="text-[11px] font-medium text-slate-400 dark:text-slate-500">
-              Kein Vorschaubild
+          <div className="flex h-full w-full flex-col items-center justify-center gap-1 text-zinc-300 dark:text-zinc-700">
+            <Car className="h-9 w-9" />
+            <span className="text-[11px] font-medium text-zinc-400 dark:text-zinc-600">
+              Kein Foto
             </span>
           </div>
         )}
 
-        <div className="absolute left-3 top-3 flex items-center gap-1.5">
-          <span
-            className={`rounded-full px-2.5 py-1 text-[11px] font-bold shadow-sm ${badge.className}`}
-          >
-            {badge.label}
+        <div className="absolute left-2.5 top-2.5 flex items-center gap-1.5">
+          <span className="rounded-md bg-black/65 px-2 py-0.5 text-[11px] font-medium text-white/95 backdrop-blur-md">
+            {platformLabel}
           </span>
           {isNew && (
-            <span className="rounded-full bg-blue-600 px-2.5 py-1 text-[11px] font-bold text-white shadow-sm">
-              NEU
+            <span className="inline-flex items-center gap-1 rounded-md bg-white/90 px-2 py-0.5 text-[11px] font-semibold text-zinc-900 backdrop-blur-md">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+              Neu
             </span>
           )}
         </div>
-      </div>
+      </a>
 
-      {/* Content */}
-      <div className="p-4">
+      {/* Body */}
+      <div className="p-3.5">
         <div className="flex items-baseline justify-between gap-2">
-          <div className="text-xl font-extrabold tracking-tight text-slate-900 tabular-nums dark:text-white">
+          <div className="text-[19px] font-semibold tracking-tight tabular-nums text-zinc-900 dark:text-zinc-50">
             {priceDisplay}
           </div>
-          <div className="flex items-center gap-1 text-[11px] text-slate-400 dark:text-slate-400">
-            <Clock className="h-3 w-3" />
-            <span>
-              {formatRelativeTime(listing.firstSeenAt)}
-              {listing.postedAtText ? ` · ${listing.postedAtText}` : ''}
-            </span>
+          <div className="text-[11px] text-zinc-400 dark:text-zinc-500">
+            {formatRelativeTime(listing.firstSeenAt)}
+            {listing.postedAtText ? ` · ${listing.postedAtText}` : ''}
           </div>
         </div>
 
-        <h2 className="mt-1 line-clamp-2 text-base font-semibold leading-snug text-slate-800 dark:text-slate-100">
+        <h2 className="mt-1 line-clamp-2 text-[15px] font-medium leading-snug text-zinc-900 dark:text-zinc-100">
           {listing.title}
         </h2>
 
-        {/* Specs */}
-        <div className="mt-2.5 flex flex-wrap gap-1.5 text-xs text-slate-600 dark:text-slate-300">
-          {listing.mileageKm != null && (
-            <span className="inline-flex items-center gap-1 rounded-lg bg-slate-100 px-2 py-1 font-medium tabular-nums dark:bg-slate-800">
-              <Gauge className="h-3.5 w-3.5 text-slate-400" />
-              {listing.mileageKm.toLocaleString('de-DE')} km
-            </span>
-          )}
-          {listing.year != null && (
-            <span className="inline-flex items-center gap-1 rounded-lg bg-slate-100 px-2 py-1 font-medium tabular-nums dark:bg-slate-800">
-              <Calendar className="h-3.5 w-3.5 text-slate-400" />
-              EZ {listing.year}
-            </span>
-          )}
-          {listing.fuel && (
-            <span className="inline-flex items-center gap-1 rounded-lg bg-slate-100 px-2 py-1 font-medium capitalize dark:bg-slate-800">
-              <Fuel className="h-3.5 w-3.5 text-slate-400" />
-              {listing.fuel}
-            </span>
-          )}
-          {listing.transmission && (
-            <span className="inline-flex items-center gap-1 rounded-lg bg-slate-100 px-2 py-1 font-medium dark:bg-slate-800">
-              <Cog className="h-3.5 w-3.5 text-slate-400" />
-              {listing.transmission}
-            </span>
-          )}
-          {listing.power && (
-            <span className="inline-flex items-center gap-1 rounded-lg bg-slate-100 px-2 py-1 font-medium dark:bg-slate-800">
-              <Zap className="h-3.5 w-3.5 text-slate-400" />
-              {listing.power}
-            </span>
-          )}
-          {listing.sellerType && (
-            <span className="inline-flex items-center gap-1 rounded-lg bg-slate-100 px-2 py-1 font-medium dark:bg-slate-800">
-              <User className="h-3.5 w-3.5 text-slate-400" />
-              {listing.sellerType}
-            </span>
-          )}
-          <span className="inline-flex items-center gap-1 rounded-lg bg-slate-100 px-2 py-1 font-medium dark:bg-slate-800">
-            <MapPin className="h-3.5 w-3.5 text-slate-400" />
+        {specParts.length > 0 && (
+          <p className="mt-1.5 text-[13px] tabular-nums text-zinc-500 dark:text-zinc-400">
+            {specParts.join(' · ')}
+          </p>
+        )}
+
+        <div className="mt-1 flex items-center justify-between gap-2 text-xs text-zinc-500 dark:text-zinc-400">
+          <span className="truncate">
             {listing.location}
             {distanceKm != null ? ` · ${distanceKm} km` : ''}
           </span>
+          {listing.sellerType && (
+            <span className="shrink-0 text-zinc-400 dark:text-zinc-500">
+              {listing.sellerType}
+            </span>
+          )}
         </div>
 
-        {/* Description Box */}
         {descriptionText && (
-          <div className="mt-3 rounded-xl bg-slate-50 px-3 py-2.5 text-xs leading-relaxed text-slate-600 dark:bg-slate-800/70 dark:text-slate-300">
+          <div className="mt-2.5 border-t border-zinc-100 pt-2.5 dark:border-zinc-800/70">
             <p
-              className={`whitespace-pre-line ${
-                descExpanded ? '' : 'line-clamp-3'
+              className={`whitespace-pre-line text-[13px] leading-relaxed text-zinc-600 dark:text-zinc-400 ${
+                descExpanded ? '' : 'line-clamp-2'
               }`}
             >
               {descriptionText}
@@ -187,67 +148,64 @@ export function ListingCard({
               <button
                 type="button"
                 onClick={() => setDescExpanded((v) => !v)}
-                className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-semibold text-blue-600 dark:text-blue-400"
+                className="mt-1 text-xs font-medium text-zinc-900 hover:underline dark:text-zinc-200"
               >
-                <span>{descExpanded ? 'Weniger anzeigen' : 'Mehr anzeigen'}</span>
-                {descExpanded ? (
-                  <ChevronUp className="h-3.5 w-3.5" />
-                ) : (
-                  <ChevronDown className="h-3.5 w-3.5" />
-                )}
+                {descExpanded ? 'Weniger' : 'Mehr lesen'}
               </button>
             )}
           </div>
         )}
 
-        {/* Touch Actions */}
-        <div className="mt-4 flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => onToggleFavorite(listing.id)}
-            aria-label={isFavorite ? 'Aus Favoriten entfernen' : 'Als Favorit speichern'}
-            className={`flex h-11 min-w-[44px] items-center justify-center rounded-xl border px-3 transition active:scale-95 ${
-              isFavorite
-                ? 'border-rose-200 bg-rose-50 text-rose-600 dark:border-rose-500/40 dark:bg-rose-950/60 dark:text-rose-400'
-                : 'border-slate-200 bg-white text-slate-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300'
-            }`}
-          >
-            <Heart className={`h-4 w-4 ${isFavorite ? 'fill-current' : ''}`} />
-          </button>
-
-          {onToggleSeen && (
+        {/* Action Footer */}
+        <div className="mt-3 flex items-center justify-between border-t border-zinc-100 pt-2.5 dark:border-zinc-800/70">
+          <div className="flex items-center gap-1">
             <button
               type="button"
-              onClick={() => onToggleSeen(listing.id)}
-              aria-label={isSeen ? 'Als neu markieren' : 'Als gesehen markieren'}
-              title={isSeen ? 'Als neu markieren' : 'Als gesehen markieren'}
-              className={`flex h-11 min-w-[44px] items-center justify-center rounded-xl border px-3 transition active:scale-95 ${
-                isSeen
-                  ? 'border-emerald-200 bg-emerald-50 text-emerald-600 dark:border-emerald-500/40 dark:bg-emerald-950/60 dark:text-emerald-400'
-                  : 'border-slate-200 bg-white text-slate-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300'
+              onClick={() => onToggleFavorite(listing.id)}
+              aria-label={isFavorite ? 'Aus Favoriten entfernen' : 'Als Favorit speichern'}
+              className={`flex h-9 w-9 items-center justify-center rounded-lg transition active:scale-95 ${
+                isFavorite
+                  ? 'text-rose-500'
+                  : 'text-zinc-400 hover:bg-zinc-100 hover:text-zinc-700 dark:text-zinc-500 dark:hover:bg-zinc-800 dark:hover:text-zinc-200'
               }`}
             >
-              <Check className="h-4 w-4" />
+              <Heart className={`h-4 w-4 ${isFavorite ? 'fill-current' : ''}`} />
             </button>
-          )}
 
-          <button
-            type="button"
-            onClick={() => onToggleHidden(listing.id)}
-            aria-label={isHidden ? 'Inserat wieder einblenden' : 'Inserat ausblenden'}
-            className="flex h-11 min-w-[44px] items-center justify-center rounded-xl border border-slate-200 bg-white px-3 text-slate-500 transition active:scale-95 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
-          >
-            {isHidden ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
-          </button>
+            {onToggleSeen && (
+              <button
+                type="button"
+                onClick={() => onToggleSeen(listing.id)}
+                aria-label={isSeen ? 'Als neu markieren' : 'Als gesehen markieren'}
+                title={isSeen ? 'Als neu markieren' : 'Als gesehen markieren'}
+                className={`flex h-9 w-9 items-center justify-center rounded-lg transition active:scale-95 ${
+                  isSeen
+                    ? 'text-emerald-600 dark:text-emerald-400'
+                    : 'text-zinc-400 hover:bg-zinc-100 hover:text-zinc-700 dark:text-zinc-500 dark:hover:bg-zinc-800 dark:hover:text-zinc-200'
+                }`}
+              >
+                <Check className="h-4 w-4" />
+              </button>
+            )}
+
+            <button
+              type="button"
+              onClick={() => onToggleHidden(listing.id)}
+              aria-label={isHidden ? 'Inserat wieder einblenden' : 'Inserat ausblenden'}
+              className="flex h-9 w-9 items-center justify-center rounded-lg text-zinc-400 transition hover:bg-zinc-100 hover:text-zinc-700 active:scale-95 dark:text-zinc-500 dark:hover:bg-zinc-800 dark:hover:text-zinc-200"
+            >
+              {isHidden ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
+            </button>
+          </div>
 
           <a
             href={listing.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex h-11 flex-1 items-center justify-center gap-1.5 rounded-xl bg-blue-600 px-4 text-sm font-semibold text-white shadow-sm transition active:scale-[0.98]"
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-zinc-900 px-3.5 text-xs font-medium text-white transition active:scale-[0.98] dark:bg-zinc-100 dark:text-zinc-950"
           >
             <span>Inserat öffnen</span>
-            <ExternalLink className="h-4 w-4" />
+            <ExternalLink className="h-3.5 w-3.5" />
           </a>
         </div>
       </div>

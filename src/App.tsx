@@ -304,7 +304,7 @@ export default function App() {
   ]);
 
   return (
-    <div className="min-h-screen bg-slate-50 pb-12 pb-safe dark:bg-slate-950">
+    <div className="min-h-screen bg-[#F7F7F5] pb-12 pb-safe dark:bg-[#0B0B0D]">
       <Header
         visibleCount={filteredListings.length}
         totalCount={counts.all}
@@ -317,14 +317,14 @@ export default function App() {
       />
 
       {scanBanner && (
-        <div className="mx-auto max-w-2xl px-4 pt-3">
+        <div className="mx-auto max-w-2xl px-4 pt-2.5">
           <div
-            className={`flex items-center justify-between gap-2 rounded-2xl border px-3.5 py-2.5 text-xs font-medium ${
+            className={`flex items-center justify-between gap-2 rounded-lg border px-3 py-2 text-xs font-medium ${
               scanBanner.kind === 'error'
                 ? 'border-rose-200 bg-rose-50 text-rose-700 dark:border-rose-900/60 dark:bg-rose-950/50 dark:text-rose-300'
                 : scanBanner.kind === 'done'
                   ? 'border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-900/60 dark:bg-emerald-950/50 dark:text-emerald-300'
-                  : 'border-blue-200 bg-blue-50 text-blue-800 dark:border-blue-900/60 dark:bg-blue-950/50 dark:text-blue-200'
+                  : 'border-zinc-200 bg-white text-zinc-700 dark:border-zinc-800 dark:bg-[#141417] dark:text-zinc-200'
             }`}
           >
             <div className="flex items-center gap-2">
@@ -337,7 +337,7 @@ export default function App() {
               type="button"
               onClick={() => setScanModalOpen(true)}
               aria-label="Scan-Einstellungen"
-              className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-white/80 px-2 py-1 text-[11px] font-semibold text-slate-700 dark:bg-slate-900/80 dark:text-slate-200"
+              className="inline-flex shrink-0 items-center gap-1 rounded-md px-2 py-1 text-[11px] font-medium text-zinc-500 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-zinc-800"
             >
               <Settings2 className="h-3 w-3" />
               <span>Token</span>
@@ -364,13 +364,14 @@ export default function App() {
         onFiltersChange={setFilters}
         onResetFilters={resetFilters}
         scraperProfile={status?.activeProfiles?.[0] ?? null}
+        visibleCount={filteredListings.length}
         counts={counts}
       />
 
-      <main className="mx-auto max-w-2xl px-4 pt-4">
+      <main className="mx-auto max-w-2xl px-4 pt-3">
         {viewTab === 'new' && filteredListings.length > 0 && (
-          <div className="mb-3 flex items-center justify-between gap-2 rounded-2xl border border-slate-200 bg-white px-3.5 py-2.5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-            <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">
+          <div className="mb-3 flex items-center justify-between px-0.5 text-xs">
+            <span className="font-medium tabular-nums text-zinc-500 dark:text-zinc-400">
               {filteredListings.length} neue{filteredListings.length === 1 ? 's' : ''} Inserat
               {filteredListings.length === 1 ? '' : 'e'}
             </span>
@@ -379,52 +380,52 @@ export default function App() {
               onClick={() =>
                 markAllSeen(filteredListings.map((item) => item.listing.id))
               }
-              className="inline-flex h-8 items-center gap-1.5 rounded-xl bg-slate-900 px-3 text-xs font-semibold text-white active:scale-95 dark:bg-blue-600"
+              className="inline-flex items-center gap-1 font-medium text-zinc-700 hover:text-zinc-900 active:opacity-70 dark:text-zinc-300 dark:hover:text-white"
             >
               <CheckCheck className="h-3.5 w-3.5" />
-              <span>Alle als gesehen markieren</span>
+              <span>Alle gesehen</span>
             </button>
           </div>
         )}
 
         {isLoading ? (
-          <div className="space-y-4">
+          <div className="space-y-3">
             {[1, 2, 3].map((n) => (
               <div
                 key={n}
-                className="h-72 animate-pulse rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900"
+                className="h-72 animate-pulse rounded-xl border border-zinc-200/80 bg-white dark:border-zinc-800 dark:bg-[#141417]"
               />
             ))}
           </div>
         ) : loadError ? (
-          <div className="rounded-2xl border border-rose-200 bg-rose-50 p-6 text-center text-sm text-rose-700 dark:border-rose-900/60 dark:bg-rose-950/50 dark:text-rose-300">
+          <div className="rounded-xl border border-rose-200 bg-rose-50 p-6 text-center text-sm text-rose-700 dark:border-rose-900/60 dark:bg-rose-950/50 dark:text-rose-300">
             Fehler beim Laden der Inserate: {loadError}
           </div>
         ) : filteredListings.length === 0 ? (
-          <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-14 text-center dark:border-slate-700 dark:bg-slate-900">
-            <CarFront className="h-10 w-10 text-slate-300 dark:text-slate-600" />
+          <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-zinc-300 bg-white/60 px-6 py-14 text-center dark:border-zinc-800 dark:bg-[#141417]/60">
+            <CarFront className="h-9 w-9 text-zinc-300 dark:text-zinc-700" />
             {viewTab === 'new' && counts.all > 0 ? (
               <>
-                <p className="mt-3 text-sm font-semibold text-slate-700 dark:text-slate-200">
-                  Alles gesehen!
+                <p className="mt-3 text-sm font-medium text-zinc-800 dark:text-zinc-200">
+                  Alles gesehen
                 </p>
-                <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                  Neue Autos erscheinen hier automatisch nach dem nächsten Scan.
+                <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
+                  Neue Treffer erscheinen automatisch nach dem nächsten Scan.
                 </p>
                 <button
                   type="button"
                   onClick={() => setViewTab('all')}
-                  className="mt-4 inline-flex h-10 items-center rounded-xl bg-blue-600 px-4 text-xs font-semibold text-white active:scale-95"
+                  className="mt-4 inline-flex h-9 items-center rounded-lg bg-zinc-900 px-4 text-xs font-medium text-white active:scale-95 dark:bg-zinc-100 dark:text-zinc-950"
                 >
                   Alle Inserate anzeigen ({counts.all})
                 </button>
               </>
             ) : (
               <>
-                <p className="mt-3 text-sm font-semibold text-slate-700 dark:text-slate-200">
-                  Keine passenden Inserate gefunden
+                <p className="mt-3 text-sm font-medium text-zinc-800 dark:text-zinc-200">
+                  Keine passenden Inserate
                 </p>
-                <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
                   Passe Standort, Umkreis, Preis oder Kilometerstand im Filter an.
                 </p>
                 {platformFilter === 'mobilede' && (
@@ -432,7 +433,7 @@ export default function App() {
                     href={buildMobileDeSearchUrl(filters, searchQuery)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-4 inline-flex h-10 items-center gap-1.5 rounded-xl bg-orange-500 px-4 text-xs font-semibold text-white shadow-sm active:scale-95"
+                    className="mt-4 inline-flex h-9 items-center gap-1.5 rounded-lg bg-orange-500 px-4 text-xs font-medium text-white active:scale-95"
                   >
                     <span>Suche auf mobile.de öffnen</span>
                     <ExternalLink className="h-3.5 w-3.5" />
@@ -442,7 +443,7 @@ export default function App() {
             )}
           </div>
         ) : (
-          <div className="space-y-4">
+          <div className="space-y-3">
             {filteredListings.map(({ listing, distanceKm }) => (
               <ListingCard
                 key={listing.id}

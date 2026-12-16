@@ -1,4 +1,4 @@
-import { AlertTriangle, CheckCircle2, ChevronDown, ChevronUp, ShieldAlert } from 'lucide-react';
+import { ChevronDown, ChevronUp } from 'lucide-react';
 import { useState } from 'react';
 import type { Platform, PlatformStatus, StatusReport } from '../types';
 
@@ -21,30 +21,14 @@ export function formatRelativeTime(isoDate: string | undefined): string {
   return `vor ${days} Tag${days === 1 ? '' : 'en'}`;
 }
 
-function StatusBadge({ item }: { item: PlatformStatus }) {
-  if (item.status === 'ok') {
-    return (
-      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-medium text-emerald-700 ring-1 ring-inset ring-emerald-600/20 dark:bg-emerald-950/70 dark:text-emerald-300 dark:ring-emerald-500/30">
-        <CheckCircle2 className="h-3 w-3 shrink-0" />
-        <span>{item.label}</span>
-        <span className="font-semibold tabular-nums">({item.listingsFound})</span>
-      </span>
-    );
-  }
-  if (item.status === 'blocked') {
-    return (
-      <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-1 text-[11px] font-medium text-amber-800 ring-1 ring-inset ring-amber-600/20 dark:bg-amber-950/70 dark:text-amber-300 dark:ring-amber-500/30">
-        <ShieldAlert className="h-3 w-3 shrink-0" />
-        <span>{item.label}: Blockiert</span>
-      </span>
-    );
-  }
-  return (
-    <span className="inline-flex items-center gap-1 rounded-full bg-rose-50 px-2.5 py-1 text-[11px] font-medium text-rose-700 ring-1 ring-inset ring-rose-600/20 dark:bg-rose-950/70 dark:text-rose-300 dark:ring-rose-500/30">
-      <AlertTriangle className="h-3 w-3 shrink-0" />
-      <span>{item.label}: Fehler</span>
-    </span>
-  );
+function StatusDot({ status }: { status: PlatformStatus['status'] }) {
+  const color =
+    status === 'ok'
+      ? 'bg-emerald-500'
+      : status === 'blocked'
+        ? 'bg-amber-500'
+        : 'bg-rose-500';
+  return <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${color}`} />;
 }
 
 export function StatusBanner({ status }: StatusBannerProps) {
@@ -52,8 +36,8 @@ export function StatusBanner({ status }: StatusBannerProps) {
 
   if (!status) {
     return (
-      <div className="mx-auto max-w-2xl px-4 pt-3">
-        <div className="rounded-2xl border border-slate-200 bg-white px-3.5 py-2.5 text-xs text-slate-500 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">
+      <div className="border-b border-zinc-200/60 dark:border-zinc-800/60">
+        <div className="mx-auto max-w-2xl px-4 py-2 text-[11px] text-zinc-400 dark:text-zinc-500">
           Noch kein Scraper-Status verfügbar.
         </div>
       </div>
@@ -61,36 +45,52 @@ export function StatusBanner({ status }: StatusBannerProps) {
   }
 
   return (
-    <div className="mx-auto max-w-2xl px-4 pt-3">
-      <div className="rounded-2xl border border-slate-200/90 bg-white p-3 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+    <div className="border-b border-zinc-200/60 dark:border-zinc-800/60">
+      <div className="mx-auto max-w-2xl px-4 py-2">
         <button
           type="button"
           onClick={() => setExpanded((v) => !v)}
-          className="flex w-full items-center justify-between gap-2 text-left"
+          className="flex w-full items-center justify-between gap-2 text-left text-[11px] text-zinc-500 dark:text-zinc-400"
         >
-          <div className="flex flex-wrap items-center gap-1.5">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             {PLATFORM_ORDER.map((key) => {
               const p = status.platforms?.[key];
-              return p ? <StatusBadge key={key} item={p} /> : null;
+              if (!p) return null;
+              return (
+                <span key={key} className="inline-flex items-center gap-1.5">
+                  <StatusDot status={p.status} />
+                  <span className="font-medium text-zinc-700 dark:text-zinc-300">
+                    {p.label}
+                  </span>
+                  {p.status === 'ok' && (
+                    <span className="tabular-nums text-zinc-400 dark:text-zinc-500">
+                      {p.listingsFound}
+                    </span>
+                  )}
+                </span>
+              );
             })}
           </div>
-          <div className="flex shrink-0 items-center gap-1 text-[11px] text-slate-500 dark:text-slate-400">
+
+          <div className="flex shrink-0 items-center gap-1 text-zinc-400 dark:text-zinc-500">
             <span>{formatRelativeTime(status.lastRunAt)}</span>
             {expanded ? (
-              <ChevronUp className="h-3.5 w-3.5" />
+              <ChevronUp className="h-3 w-3" />
             ) : (
-              <ChevronDown className="h-3.5 w-3.5" />
+              <ChevronDown className="h-3 w-3" />
             )}
           </div>
         </button>
 
         {expanded && (
-          <div className="mt-3 space-y-2 border-t border-slate-100 pt-2.5 text-xs text-slate-600 dark:border-slate-800 dark:text-slate-300">
-            <div className="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+          <div className="mt-2 divide-y divide-zinc-200/60 border-t border-zinc-200/60 pt-1 text-[11px] dark:divide-zinc-800/60 dark:border-zinc-800/60">
+            <div className="flex items-center justify-between py-1.5 text-zinc-400 dark:text-zinc-500">
               <span>
                 Letzter Scan: {new Date(status.lastRunAt).toLocaleString('de-DE')}
               </span>
-              <span>Neu im letzten Lauf: {status.newListingsLastRun}</span>
+              <span className="tabular-nums">
+                {status.newListingsLastRun} neu
+              </span>
             </div>
             {PLATFORM_ORDER.map((key) => {
               const p = status.platforms?.[key];
@@ -98,26 +98,27 @@ export function StatusBanner({ status }: StatusBannerProps) {
               return (
                 <div
                   key={key}
-                  className="flex items-start justify-between gap-2 rounded-xl bg-slate-50 px-2.5 py-2 dark:bg-slate-800/70"
+                  className="flex items-start justify-between gap-3 py-1.5"
                 >
                   <div>
-                    <div className="font-semibold text-slate-800 dark:text-slate-200">
+                    <div className="font-medium text-zinc-800 dark:text-zinc-200">
                       {p.label}
                     </div>
                     {p.error ? (
-                      <div className="mt-0.5 text-[11px] text-amber-700 dark:text-amber-400">
+                      <div className="text-amber-600 dark:text-amber-400">
                         {p.error}
                       </div>
                     ) : (
-                      <div className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
-                        {p.listingsFound} Treffer · {p.newListings} neu · {p.durationMs}ms
+                      <div className="text-zinc-500 dark:text-zinc-400">
+                        {p.listingsFound} Treffer · {p.newListings} neu ·{' '}
+                        {p.durationMs}ms
                       </div>
                     )}
                   </div>
-                  <div className="shrink-0 text-right text-[11px] text-slate-400">
+                  <div className="shrink-0 text-right tabular-nums text-zinc-400 dark:text-zinc-500">
                     {p.httpStatus ? `HTTP ${p.httpStatus}` : ''}
                     {p.lastSuccessAt && (
-                      <div>OK: {formatRelativeTime(p.lastSuccessAt)}</div>
+                      <div>OK {formatRelativeTime(p.lastSuccessAt)}</div>
                     )}
                   </div>
                 </div>
