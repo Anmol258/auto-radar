@@ -26,7 +26,7 @@ export function Header({
       <div className="mx-auto flex max-w-2xl items-center justify-between gap-3 px-4 py-2.5">
         <div className="flex min-w-0 items-center gap-2.5">
           <img
-            src="./icons/icon-192.png?v=2"
+            src="./icons/icon-192.png?v=3"
             alt=""
             className="h-7 w-7 shrink-0 rounded-md object-cover shadow-sm"
           />
