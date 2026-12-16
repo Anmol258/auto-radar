@@ -174,6 +174,11 @@
     "lon": 8.5758,
     "place": "Hüttenberg"
   },
+  "35630": {
+    "lat": 50.6022,
+    "lon": 8.3814,
+    "place": "Ehringshausen"
+  },
   "35641": {
     "lat": 50.4889,
     "lon": 8.4806,
@@ -353,6 +358,11 @@
     "lat": 50.3654,
     "lon": 9.5829,
     "place": "Schlüchtern"
+  },
+  "36391": {
+    "lat": 50.3127,
+    "lon": 9.6234,
+    "place": "Sinntal"
   },
   "36396": {
     "lat": 50.3167,
@@ -1119,6 +1129,11 @@
     "lon": 8.4167,
     "place": "Weilrod"
   },
+  "61348": {
+    "lat": 50.2265,
+    "lon": 8.612,
+    "place": "Bad Homburg vor der Höhe"
+  },
   "61350": {
     "lat": 50.2376,
     "lon": 8.6024,
@@ -1669,6 +1684,11 @@
     "lon": 8.5836,
     "place": "Mörfelden-Walldorf"
   },
+  "64569": {
+    "lat": 49.9508,
+    "lon": 8.4633,
+    "place": "Nauheim"
+  },
   "64572": {
     "lat": 49.9033,
     "lon": 8.5216,
@@ -1719,6 +1739,11 @@
     "lon": 8.7033,
     "place": "Lautertal"
   },
+  "64711": {
+    "lat": 49.6489,
+    "lon": 8.997,
+    "place": "Erbach"
+  },
   "64720": {
     "lat": 49.6826,
     "lon": 9.0021,
@@ -1733,6 +1758,11 @@
     "lat": 49.7997,
     "lon": 8.9994,
     "place": "Höchst im Odenwald"
+  },
+  "64750": {
+    "lat": 49.7883,
+    "lon": 9.0753,
+    "place": "Lützelbach"
   },
   "64756": {
     "lat": 49.6533,
@@ -1843,6 +1873,11 @@
     "lat": 50.0056,
     "lon": 7.9793,
     "place": "Geisenheim"
+  },
+  "65388": {
+    "lat": 50.1,
+    "lon": 8.1,
+    "place": "Schlangenbad"
   },
   "65399": {
     "lat": 50.0333,
@@ -1968,6 +2003,11 @@
     "lat": 50.3833,
     "lon": 8.2,
     "place": "Villmar"
+  },
+  "65611": {
+    "lat": 50.3556,
+    "lon": 8.1778,
+    "place": "Brechen"
   },
   "65620": {
     "lat": 50.5167,
@@ -2184,6 +2224,11 @@
     "lon": 49.4603,
     "place": "Ludwigshafen am Rhein"
   },
+  "67067": {
+    "lat": 7314,
+    "lon": 49.4811,
+    "place": "Ludwigshafen am Rhein"
+  },
   "67069": {
     "lat": 7314,
     "lon": 49.5235,
@@ -2264,6 +2309,11 @@
     "lon": 8.2478,
     "place": "Weisenheim am Sand"
   },
+  "67258": {
+    "lat": 49.5458,
+    "lon": 8.3078,
+    "place": "Heßheim"
+  },
   "67259": {
     "lat": 49.5869,
     "lon": 8.3222,
@@ -2283,6 +2333,11 @@
     "lat": 49.5211,
     "lon": 8.1872,
     "place": "Dackenheim"
+  },
+  "67278": {
+    "lat": 49.6064,
+    "lon": 8.1819,
+    "place": "Bockenheim"
   },
   "67292": {
     "lat": 49.6616,
@@ -2783,6 +2838,11 @@
     "lat": 49.5956,
     "lon": 8.7311,
     "place": "Mörlenbach"
+  },
+  "69514": {
+    "lat": 49.6133,
+    "lon": 8.6539,
+    "place": "Laudenbach"
   },
   "69517": {
     "lat": 49.5325,
@@ -3439,6 +3499,11 @@
     "lon": 8.4287,
     "place": "Karlsruhe"
   },
+  "76139": {
+    "lat": 49.0047,
+    "lon": 8.3858,
+    "place": "Karlsruhe"
+  },
   "76149": {
     "lat": 49.0402,
     "lon": 8.3936,
@@ -3613,6 +3678,11 @@
     "lat": 49.1367,
     "lon": 8.1286,
     "place": "Rohrbach"
+  },
+  "76877": {
+    "lat": 49.2022,
+    "lon": 8.1811,
+    "place": "Offenbach an der Queich"
   },
   "76879": {
     "lat": 49.2358,
@@ -3803,6 +3873,11 @@
     "lat": 49.955,
     "lon": 9.7728,
     "place": "Karlstadt"
+  },
+  "97769": {
+    "lat": 50.3091,
+    "lon": 9.7871,
+    "place": "Bad Brückenau"
   },
   "97772": {
     "lat": 50.3667,
