@@ -389,6 +389,11 @@
     "lon": 49.995,
     "place": "Mainz"
   },
+  "55129": {
+    "lat": 7315,
+    "lon": 49.9662,
+    "place": "Mainz"
+  },
   "55130": {
     "lat": 7315,
     "lon": 49.9873,
@@ -558,6 +563,11 @@
     "lat": 49.8675,
     "lon": 8.0144,
     "place": "Sankt Johann"
+  },
+  "55583": {
+    "lat": 49.8096,
+    "lon": 7.8426,
+    "place": "Bad Münster am Stein-Ebernburg"
   },
   "55595": {
     "lat": 49.8833,
@@ -964,6 +974,11 @@
     "lon": 50.1441,
     "place": "Frankfurt am Main"
   },
+  "60435": {
+    "lat": 6412,
+    "lon": 50.1426,
+    "place": "Frankfurt am Main"
+  },
   "60437": {
     "lat": 6412,
     "lon": 50.1878,
@@ -1234,6 +1249,11 @@
     "lon": 8.96,
     "place": "Seligenstadt"
   },
+  "63505": {
+    "lat": 50.1738,
+    "lon": 9.038,
+    "place": "Langenselbold"
+  },
   "63512": {
     "lat": 50.0833,
     "lon": 8.9333,
@@ -1248,6 +1268,11 @@
     "lat": 50.16,
     "lon": 8.9943,
     "place": "Erlensee"
+  },
+  "63543": {
+    "lat": 50.2,
+    "lon": 8.9833,
+    "place": "Neuberg"
   },
   "63571": {
     "lat": 50.2092,
@@ -1288,6 +1313,11 @@
     "lat": 50.3508,
     "lon": 9.311,
     "place": "Birstein"
+  },
+  "63639": {
+    "lat": 50.1208,
+    "lon": 9.4375,
+    "place": "Flörsbachtal"
   },
   "63654": {
     "lat": 50.2805,
@@ -1678,6 +1708,11 @@
     "lat": 49.7997,
     "lon": 8.9994,
     "place": "Höchst im Odenwald"
+  },
+  "64756": {
+    "lat": 49.6533,
+    "lon": 8.9289,
+    "place": "Mossautal"
   },
   "64807": {
     "lat": 49.9073,
@@ -2339,6 +2374,11 @@
     "lon": 8.342,
     "place": "Guntersblum"
   },
+  "67591": {
+    "lat": 49.6192,
+    "lon": 8.2256,
+    "place": "Hohen-Sülzen"
+  },
   "67595": {
     "lat": 49.7278,
     "lon": 8.2922,
@@ -2859,6 +2899,11 @@
     "lon": 9.3774,
     "place": "Obersulm"
   },
+  "74189": {
+    "lat": 49.1495,
+    "lon": 9.2983,
+    "place": "Weinsberg"
+  },
   "74193": {
     "lat": 49.1419,
     "lon": 9.042,
@@ -2974,6 +3019,11 @@
     "lon": 9.0123,
     "place": "Sersheim"
   },
+  "74388": {
+    "lat": 49.0833,
+    "lon": 9.1931,
+    "place": "Talheim"
+  },
   "74389": {
     "lat": 49.045,
     "lon": 9.0369,
@@ -2998,6 +3048,11 @@
     "lat": 49.0614,
     "lon": 9.8937,
     "place": "Obersontheim"
+  },
+  "74523": {
+    "lat": 49.1067,
+    "lon": 9.7741,
+    "place": "Schwäbisch Hall"
   },
   "74535": {
     "lat": 49.0761,
@@ -3758,6 +3813,11 @@
     "lat": 49.745,
     "lon": 9.3292,
     "place": "Freudenberg"
+  },
+  "97903": {
+    "lat": 49.7434,
+    "lon": 9.3203,
+    "place": "Collenberg"
   },
   "97906": {
     "lat": 49.7853,
