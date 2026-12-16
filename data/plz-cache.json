@@ -84,6 +84,11 @@
     "lon": 8.6497,
     "place": "Linden"
   },
+  "35444": {
+    "lat": 50.6182,
+    "lon": 8.6017,
+    "place": "Biebertal"
+  },
   "35447": {
     "lat": 50.5914,
     "lon": 8.8396,
@@ -559,6 +564,11 @@
     "lon": 7.6333,
     "place": "Daubach"
   },
+  "55568": {
+    "lat": 49.7833,
+    "lon": 7.6833,
+    "place": "Staudernheim"
+  },
   "55578": {
     "lat": 49.8675,
     "lon": 8.0144,
@@ -833,6 +843,11 @@
     "lat": 50.6471,
     "lon": 7.9472,
     "place": "Bad Marienberg"
+  },
+  "56479": {
+    "lat": 50.5879,
+    "lon": 8.0843,
+    "place": "Niederroßbach"
   },
   "56564": {
     "lat": 50.4326,
@@ -1469,6 +1484,11 @@
     "lon": 9.1512,
     "place": "Sulzbach am Main"
   },
+  "63839": {
+    "lat": 49.8719,
+    "lon": 9.1678,
+    "place": "Kleinwallstadt"
+  },
   "63849": {
     "lat": 49.9014,
     "lon": 9.2217,
@@ -1523,6 +1543,11 @@
     "lat": 49.7914,
     "lon": 9.2658,
     "place": "Mönchberg"
+  },
+  "63934": {
+    "lat": 49.7731,
+    "lon": 9.2461,
+    "place": "Röllbach"
   },
   "63936": {
     "lat": 49.6397,
@@ -1809,6 +1834,11 @@
     "lon": 8.1338,
     "place": "Taunusstein"
   },
+  "65326": {
+    "lat": 50.25,
+    "lon": 8.0667,
+    "place": "Aarbergen"
+  },
   "65366": {
     "lat": 50.0056,
     "lon": 7.9793,
@@ -2019,6 +2049,11 @@
     "lon": 50.1239,
     "place": "Frankfurt am Main"
   },
+  "66484": {
+    "lat": 49.1833,
+    "lon": 7.45,
+    "place": "Riedelberg"
+  },
   "66497": {
     "lat": 49.25,
     "lon": 7.4333,
@@ -2118,6 +2153,11 @@
     "lat": 49.2667,
     "lon": 7.5833,
     "place": "Thaleischweiler-Fröschen"
+  },
+  "66989": {
+    "lat": 49.2833,
+    "lon": 7.6,
+    "place": "Höheinöd"
   },
   "66996": {
     "lat": 49.1333,
@@ -2673,6 +2713,11 @@
     "lat": 49.2842,
     "lon": 8.7381,
     "place": "Dielheim"
+  },
+  "69239": {
+    "lat": 49.4086,
+    "lon": 8.8386,
+    "place": "Neckarsteinach"
   },
   "69242": {
     "lat": 49.2486,
@@ -3753,6 +3798,11 @@
     "lat": 50.042,
     "lon": 9.7131,
     "place": "Gemünden am Main"
+  },
+  "97753": {
+    "lat": 49.955,
+    "lon": 9.7728,
+    "place": "Karlstadt"
   },
   "97772": {
     "lat": 50.3667,
