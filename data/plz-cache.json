@@ -54,6 +54,11 @@
     "lon": 8.65,
     "place": "Gießen"
   },
+  "35410": {
+    "lat": 50.4667,
+    "lon": 8.9,
+    "place": "Hungen"
+  },
   "35415": {
     "lat": 50.5167,
     "lon": 8.7,
@@ -178,6 +183,11 @@
     "lat": 50.6022,
     "lon": 8.3814,
     "place": "Ehringshausen"
+  },
+  "35638": {
+    "lat": 50.55,
+    "lon": 8.3667,
+    "place": "Leun"
   },
   "35641": {
     "lat": 50.4889,
@@ -333,6 +343,11 @@
     "lat": 50.6833,
     "lon": 9.3,
     "place": "Schwalmtal"
+  },
+  "36325": {
+    "lat": 50.65,
+    "lon": 9.1667,
+    "place": "Feldatal"
   },
   "36341": {
     "lat": 50.6412,
@@ -1057,6 +1072,11 @@
   "60528": {
     "lat": 6412,
     "lon": 50.0773,
+    "place": "Frankfurt am Main"
+  },
+  "60529": {
+    "lat": 6412,
+    "lon": 50.1167,
     "place": "Frankfurt am Main"
   },
   "60596": {
@@ -2514,6 +2534,11 @@
     "lon": 8.3007,
     "place": "Osthofen"
   },
+  "67578": {
+    "lat": 49.7778,
+    "lon": 8.375,
+    "place": "Gimbsheim"
+  },
   "67583": {
     "lat": 49.8047,
     "lon": 8.342,
@@ -2774,10 +2799,20 @@
     "lon": 8.7,
     "place": "Heidelberg"
   },
+  "69124": {
+    "lat": 49.3829,
+    "lon": 8.6656,
+    "place": "Heidelberg"
+  },
   "69126": {
     "lat": 49.3757,
     "lon": 8.6911,
     "place": "Heidelberg"
+  },
+  "69151": {
+    "lat": 49.3936,
+    "lon": 8.7856,
+    "place": "Neckargemünd"
   },
   "69168": {
     "lat": 49.2946,
@@ -3228,6 +3263,11 @@
     "lat": 49.1992,
     "lon": 9.7906,
     "place": "Braunsbach"
+  },
+  "74545": {
+    "lat": 49.118,
+    "lon": 9.6433,
+    "place": "Michelfeld"
   },
   "74549": {
     "lat": 49.1675,
@@ -3883,6 +3923,11 @@
     "lat": 50.0082,
     "lon": 10.1818,
     "place": "Bergrheinfeld"
+  },
+  "97502": {
+    "lat": 50.0667,
+    "lon": 10.1333,
+    "place": "Euerbach"
   },
   "97523": {
     "lat": 49.9167,
