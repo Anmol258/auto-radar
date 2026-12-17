@@ -489,6 +489,11 @@
     "lon": 8.1261,
     "place": "Heidesheim am Rhein"
   },
+  "55263": {
+    "lat": 49.9744,
+    "lon": 8.1167,
+    "place": "Wackernheim"
+  },
   "55268": {
     "lat": 49.9142,
     "lon": 8.2133,
@@ -503,6 +508,11 @@
     "lat": 49.8372,
     "lon": 8.3497,
     "place": "Dienheim"
+  },
+  "55278": {
+    "lat": 49.8364,
+    "lon": 8.2569,
+    "place": "Friesenheim"
   },
   "55286": {
     "lat": 49.8472,
@@ -919,6 +929,11 @@
     "lon": 7.9472,
     "place": "Bad Marienberg"
   },
+  "56477": {
+    "lat": 50.6167,
+    "lon": 8.0667,
+    "place": "Rennerod"
+  },
   "56479": {
     "lat": 50.5879,
     "lon": 8.0843,
@@ -1274,6 +1289,11 @@
     "lon": 8.5134,
     "place": "Kronberg im Taunus"
   },
+  "61479": {
+    "lat": 50.214,
+    "lon": 8.4036,
+    "place": "Glashütten"
+  },
   "63065": {
     "lat": 6413,
     "lon": 50.1054,
@@ -1313,6 +1333,11 @@
     "lat": 50.0212,
     "lon": 8.7866,
     "place": "Dietzenbach"
+  },
+  "63150": {
+    "lat": 50.0578,
+    "lon": 8.8127,
+    "place": "Heusenstamm"
   },
   "63165": {
     "lat": 50.1078,
@@ -1624,6 +1649,11 @@
     "lon": 9.1678,
     "place": "Kleinwallstadt"
   },
+  "63846": {
+    "lat": 50.0082,
+    "lon": 9.2715,
+    "place": "Laufach"
+  },
   "63849": {
     "lat": 49.9014,
     "lon": 9.2217,
@@ -1788,6 +1818,11 @@
     "lat": 49.715,
     "lon": 8.8431,
     "place": "Reichelsheim"
+  },
+  "64390": {
+    "lat": 49.9521,
+    "lon": 8.6385,
+    "place": "Erzhausen"
   },
   "64395": {
     "lat": 49.7667,
@@ -3369,6 +3404,11 @@
     "lon": 9.0123,
     "place": "Sersheim"
   },
+  "74374": {
+    "lat": 49.0561,
+    "lon": 8.9269,
+    "place": "Zaberfeld"
+  },
   "74388": {
     "lat": 49.0833,
     "lon": 9.1931,
@@ -3498,6 +3538,16 @@
     "lat": 49.2808,
     "lon": 9.6838,
     "place": "Künzelsau"
+  },
+  "74670": {
+    "lat": 49.2883,
+    "lon": 9.5628,
+    "place": "Forchtenberg"
+  },
+  "74676": {
+    "lat": 49.2914,
+    "lon": 9.6217,
+    "place": "Niedernhall"
   },
   "74677": {
     "lat": 49.3866,
