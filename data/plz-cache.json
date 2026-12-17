@@ -1064,6 +1064,11 @@
     "lon": 50.1528,
     "place": "Frankfurt am Main"
   },
+  "60389": {
+    "lat": 6412,
+    "lon": 50.1492,
+    "place": "Frankfurt am Main"
+  },
   "60431": {
     "lat": 6412,
     "lon": 50.1441,
@@ -1398,6 +1403,11 @@
     "lat": 50.2,
     "lon": 8.9833,
     "place": "Neuberg"
+  },
+  "63546": {
+    "lat": 50.2247,
+    "lon": 8.9905,
+    "place": "Hammersbach"
   },
   "63571": {
     "lat": 50.2092,
@@ -1793,6 +1803,11 @@
     "lat": 49.9947,
     "lon": 8.5836,
     "place": "Mörfelden-Walldorf"
+  },
+  "64560": {
+    "lat": 49.8422,
+    "lon": 8.464,
+    "place": "Riedstadt"
   },
   "64569": {
     "lat": 49.9508,
@@ -2884,6 +2899,11 @@
     "lon": 8.6167,
     "place": "Sankt Leon-Rot"
   },
+  "68794": {
+    "lat": 49.2739,
+    "lon": 8.4717,
+    "place": "Oberhausen-Rheinhausen"
+  },
   "68804": {
     "lat": 49.3017,
     "lon": 8.4992,
@@ -3333,6 +3353,11 @@
     "lat": 49.045,
     "lon": 9.0369,
     "place": "Cleebronn"
+  },
+  "74392": {
+    "lat": 49.0065,
+    "lon": 9.0564,
+    "place": "Freudental"
   },
   "74397": {
     "lat": 49.0636,
