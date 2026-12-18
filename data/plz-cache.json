@@ -4059,6 +4059,11 @@
     "lon": 8.0672,
     "place": "Dierbach"
   },
+  "91541": {
+    "lat": 49.376,
+    "lon": 10.1795,
+    "place": "Rothenburg ob der Tauber"
+  },
   "97070": {
     "lat": 49.7971,
     "lon": 9.9336,
@@ -4168,6 +4173,11 @@
     "lat": 49.4944,
     "lon": 9.9367,
     "place": "Tauberrettersheim"
+  },
+  "97294": {
+    "lat": 49.8667,
+    "lon": 10.05,
+    "place": "Unterpleichfeld"
   },
   "97297": {
     "lat": 49.7883,
