@@ -534,6 +534,11 @@
     "lon": 8.0942,
     "place": "Schwabenheim an der Selz"
   },
+  "55271": {
+    "lat": 49.9122,
+    "lon": 8.1253,
+    "place": "Stadecken-Elsheim"
+  },
   "55276": {
     "lat": 49.8372,
     "lon": 8.3497,
@@ -1583,6 +1588,11 @@
     "lat": 50.3508,
     "lon": 9.311,
     "place": "Birstein"
+  },
+  "63636": {
+    "lat": 50.3167,
+    "lon": 9.2833,
+    "place": "Brachttal"
   },
   "63639": {
     "lat": 50.1208,
@@ -3399,6 +3409,11 @@
     "lon": 9.3667,
     "place": "Burgstetten"
   },
+  "71577": {
+    "lat": 49.05,
+    "lon": 9.5167,
+    "place": "Großerlach"
+  },
   "71579": {
     "lat": 49.0408,
     "lon": 9.4444,
@@ -3823,6 +3838,16 @@
     "lat": 49.578,
     "lon": 9.3699,
     "place": "Walldürn"
+  },
+  "74740": {
+    "lat": 49.4044,
+    "lon": 9.3902,
+    "place": "Adelsheim"
+  },
+  "74744": {
+    "lat": 49.5083,
+    "lon": 9.5269,
+    "place": "Ahorn"
   },
   "74746": {
     "lat": 49.6025,
@@ -4538,6 +4563,11 @@
     "lat": 49.955,
     "lon": 9.7728,
     "place": "Karlstadt"
+  },
+  "97762": {
+    "lat": 50.1067,
+    "lon": 9.8913,
+    "place": "Hammelburg"
   },
   "97769": {
     "lat": 50.3091,
