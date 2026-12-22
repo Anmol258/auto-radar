@@ -694,6 +694,11 @@
     "lon": 7.8426,
     "place": "Bad Münster am Stein-Ebernburg"
   },
+  "55593": {
+    "lat": 49.85,
+    "lon": 7.8167,
+    "place": "Rüdesheim"
+  },
   "55595": {
     "lat": 49.8833,
     "lon": 7.8,
@@ -2714,6 +2719,11 @@
     "lon": 8.4403,
     "place": "Waldsee"
   },
+  "67166": {
+    "lat": 49.3722,
+    "lon": 8.4478,
+    "place": "Otterstadt"
+  },
   "67227": {
     "lat": 7311,
     "lon": 49.5386,
@@ -3774,6 +3784,11 @@
     "lon": 9.9886,
     "place": "Schrozberg"
   },
+  "74582": {
+    "lat": 49.2511,
+    "lon": 9.9214,
+    "place": "Gerabronn"
+  },
   "74589": {
     "lat": 49.1815,
     "lon": 10.0688,
@@ -3863,6 +3878,11 @@
     "lat": 49.578,
     "lon": 9.3699,
     "place": "Walldürn"
+  },
+  "74736": {
+    "lat": 49.609,
+    "lon": 9.4766,
+    "place": "Hardheim"
   },
   "74740": {
     "lat": 49.4044,
@@ -4683,6 +4703,11 @@
     "lat": 49.8006,
     "lon": 9.6067,
     "place": "Triefenstein"
+  },
+  "97857": {
+    "lat": 49.9003,
+    "lon": 9.6742,
+    "place": "Urspringen"
   },
   "97877": {
     "lat": 49.7539,
