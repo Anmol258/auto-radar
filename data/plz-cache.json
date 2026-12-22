@@ -999,6 +999,11 @@
     "lon": 7.8,
     "place": "Siershahn"
   },
+  "56457": {
+    "lat": 50.5833,
+    "lon": 7.9667,
+    "place": "Hergenroth"
+  },
   "56462": {
     "lat": 50.6167,
     "lon": 7.9833,
@@ -3088,6 +3093,11 @@
     "lat": 49.75,
     "lon": 7.9,
     "place": "Niederhausen an der Appel"
+  },
+  "67824": {
+    "lat": 49.7667,
+    "lon": 7.8,
+    "place": "Feilbingert"
   },
   "67826": {
     "lat": 49.7667,
