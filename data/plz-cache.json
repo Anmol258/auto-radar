@@ -654,6 +654,11 @@
     "lon": 7.6333,
     "place": "Liebshausen"
   },
+  "55496": {
+    "lat": 49.9667,
+    "lon": 7.6,
+    "place": "Argenthal"
+  },
   "55497": {
     "lat": 49.9833,
     "lon": 7.6167,
@@ -2038,6 +2043,11 @@
     "lat": 49.7584,
     "lon": 8.4861,
     "place": "Gernsheim"
+  },
+  "64584": {
+    "lat": 49.7836,
+    "lon": 8.4744,
+    "place": "Biebesheim am Rhein"
   },
   "64589": {
     "lat": 49.8094,
