@@ -3134,6 +3134,11 @@
     "lon": 7.55,
     "place": "Nerzweiler"
   },
+  "67752": {
+    "lat": 49.5833,
+    "lon": 7.6,
+    "place": "Wolfstein"
+  },
   "67806": {
     "lat": 49.6333,
     "lon": 7.8833,
@@ -3844,6 +3849,11 @@
     "lon": 9.7741,
     "place": "Schwäbisch Hall"
   },
+  "74532": {
+    "lat": 49.17,
+    "lon": 9.9189,
+    "place": "Ilshofen"
+  },
   "74535": {
     "lat": 49.0761,
     "lon": 9.5564,
@@ -3948,6 +3958,11 @@
     "lat": 49.2883,
     "lon": 9.5628,
     "place": "Forchtenberg"
+  },
+  "74673": {
+    "lat": 49.3403,
+    "lon": 9.8008,
+    "place": "Mulfingen"
   },
   "74676": {
     "lat": 49.2914,
@@ -4833,6 +4848,11 @@
     "lat": 49.8694,
     "lon": 9.6022,
     "place": "Hafenlohr"
+  },
+  "97845": {
+    "lat": 49.9308,
+    "lon": 9.5675,
+    "place": "Neustadt am Main"
   },
   "97855": {
     "lat": 49.8006,
