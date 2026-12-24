@@ -3064,6 +3064,11 @@
     "lon": 8.2369,
     "place": "Dittelsheim-Heßloch"
   },
+  "67599": {
+    "lat": 49.6758,
+    "lon": 8.2378,
+    "place": "Gundheim"
+  },
   "67655": {
     "lat": 7312,
     "lon": 49.4425,
@@ -4788,6 +4793,11 @@
     "lat": 50.4,
     "lon": 10.0167,
     "place": "Bischofsheim an der Rhön"
+  },
+  "97659": {
+    "lat": 50.3833,
+    "lon": 10.1,
+    "place": "Schönau an der Brend"
   },
   "97688": {
     "lat": 50.1972,
