@@ -739,6 +739,11 @@
     "lon": 7.4333,
     "place": "Hennweiler"
   },
+  "55627": {
+    "lat": 49.8,
+    "lon": 7.5667,
+    "place": "Weiler bei Monzingen"
+  },
   "55743": {
     "lat": 49.7333,
     "lon": 7.4,
@@ -2519,6 +2524,11 @@
     "lon": 8.4885,
     "place": "Liederbach am Taunus"
   },
+  "65843": {
+    "lat": 50.134,
+    "lon": 8.527,
+    "place": "Sulzbach"
+  },
   "65929": {
     "lat": 6412,
     "lon": 50.1032,
@@ -2889,6 +2899,11 @@
     "lon": 8.1039,
     "place": "Tiefenthal"
   },
+  "67317": {
+    "lat": 49.5075,
+    "lon": 8.0733,
+    "place": "Altleiningen"
+  },
   "67346": {
     "lat": 7318,
     "lon": 49.3228,
@@ -3013,6 +3028,11 @@
     "lat": 49.7778,
     "lon": 8.375,
     "place": "Gimbsheim"
+  },
+  "67580": {
+    "lat": 49.7294,
+    "lon": 8.4306,
+    "place": "Hamm"
   },
   "67583": {
     "lat": 49.8047,
@@ -3523,6 +3543,11 @@
     "lat": 49.0025,
     "lon": 9.5009,
     "place": "Sulzbach an der Murr"
+  },
+  "71563": {
+    "lat": 48.9167,
+    "lon": 9.3167,
+    "place": "Affalterbach"
   },
   "71566": {
     "lat": 48.9167,
@@ -4038,6 +4063,11 @@
     "lat": 49.283,
     "lon": 9.1763,
     "place": "Gundelsheim"
+  },
+  "74834": {
+    "lat": 49.3897,
+    "lon": 9.2106,
+    "place": "Elztal"
   },
   "74838": {
     "lat": 49.4619,
@@ -4888,6 +4918,11 @@
     "lat": 49.7919,
     "lon": 9.4936,
     "place": "Hasloch"
+  },
+  "97909": {
+    "lat": 49.7881,
+    "lon": 9.4136,
+    "place": "Stadtprozelten"
   },
   "97922": {
     "lat": 49.5653,
