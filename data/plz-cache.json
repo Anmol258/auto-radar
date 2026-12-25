@@ -134,6 +134,11 @@
     "lon": 8.6639,
     "place": "Butzbach"
   },
+  "35516": {
+    "lat": 50.4563,
+    "lon": 8.7293,
+    "place": "Münzenberg"
+  },
   "35576": {
     "lat": 50.5665,
     "lon": 8.5247,
@@ -609,10 +614,20 @@
     "lon": 7.7333,
     "place": "Oberwesel"
   },
+  "55432": {
+    "lat": 50.1,
+    "lon": 7.6833,
+    "place": "Damscheid"
+  },
   "55435": {
     "lat": 49.9656,
     "lon": 8.0294,
     "place": "Gau-Algesheim"
+  },
+  "55442": {
+    "lat": 49.95,
+    "lon": 7.7833,
+    "place": "Warmsroth"
   },
   "55444": {
     "lat": 49.9167,
@@ -879,6 +894,11 @@
     "lon": 7.4833,
     "place": "Nörtershausen"
   },
+  "56288": {
+    "lat": 50.0667,
+    "lon": 7.55,
+    "place": "Bubach"
+  },
   "56290": {
     "lat": 50.0833,
     "lon": 7.3833,
@@ -908,6 +928,11 @@
     "lat": 50.5667,
     "lon": 7.6,
     "place": "Niederhofen"
+  },
+  "56321": {
+    "lat": 50.2733,
+    "lon": 7.6283,
+    "place": "Brey"
   },
   "56322": {
     "lat": 50.25,
@@ -1793,6 +1818,11 @@
     "lat": 50.0667,
     "lon": 9.2667,
     "place": "Sommerkahl"
+  },
+  "63826": {
+    "lat": 50.1167,
+    "lon": 9.2,
+    "place": "Geiselbach"
   },
   "63828": {
     "lat": 50.1167,
@@ -3134,6 +3164,11 @@
     "lon": 7.6833,
     "place": "Schopp"
   },
+  "67722": {
+    "lat": 49.5333,
+    "lon": 7.8167,
+    "place": "Potzbach"
+  },
   "67724": {
     "lat": 49.55,
     "lon": 7.9,
@@ -3708,6 +3743,11 @@
     "lat": 49.2377,
     "lon": 9.3424,
     "place": "Neuenstadt am Kocher"
+  },
+  "74199": {
+    "lat": 49.0914,
+    "lon": 9.2739,
+    "place": "Untergruppenbach"
   },
   "74206": {
     "lat": 49.2293,
@@ -4908,6 +4948,11 @@
     "lat": 49.9308,
     "lon": 9.5675,
     "place": "Neustadt am Main"
+  },
+  "97849": {
+    "lat": 49.8956,
+    "lon": 9.6264,
+    "place": "Roden"
   },
   "97855": {
     "lat": 49.8006,
