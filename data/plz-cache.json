@@ -1184,6 +1184,11 @@
     "lon": 7.6667,
     "place": "Oberdreis"
   },
+  "57642": {
+    "lat": 50.6333,
+    "lon": 7.8667,
+    "place": "Alpenrod"
+  },
   "60306": {
     "lat": 50.1160665,
     "lon": 8.6701769,
@@ -2698,6 +2703,11 @@
     "lat": 49.4833,
     "lon": 7.4333,
     "place": "Rehweiler"
+  },
+  "66919": {
+    "lat": 49.35,
+    "lon": 7.5833,
+    "place": "Obernheim-Kirchenarnbach"
   },
   "66953": {
     "lat": 7317,
@@ -5023,6 +5033,11 @@
     "lat": 49.8586,
     "lon": 9.6956,
     "place": "Birkenfeld"
+  },
+  "97837": {
+    "lat": 49.8194,
+    "lon": 9.6289,
+    "place": "Erlenbach bei Marktheidenfeld"
   },
   "97840": {
     "lat": 49.8694,
