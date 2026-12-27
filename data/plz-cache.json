@@ -3454,6 +3454,11 @@
     "lon": 8.4717,
     "place": "Oberhausen-Rheinhausen"
   },
+  "68799": {
+    "lat": 49.2922,
+    "lon": 8.5649,
+    "place": "Reilingen"
+  },
   "68804": {
     "lat": 49.3017,
     "lon": 8.4992,
@@ -4843,6 +4848,11 @@
     "lat": 49.7595,
     "lon": 9.831,
     "place": "Eisingen"
+  },
+  "97252": {
+    "lat": 49.6667,
+    "lon": 10.0833,
+    "place": "Frickenhausen am Main"
   },
   "97253": {
     "lat": 49.6333,
