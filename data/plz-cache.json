@@ -2389,6 +2389,11 @@
     "lon": 8.0667,
     "place": "Hohenstein"
   },
+  "65345": {
+    "lat": 50.0333,
+    "lon": 8.1167,
+    "place": "Eltville am Rhein"
+  },
   "65346": {
     "lat": 50.0333,
     "lon": 8.1167,
@@ -3314,6 +3319,11 @@
     "lon": 7.9,
     "place": "Niederhausen an der Appel"
   },
+  "67823": {
+    "lat": 49.7167,
+    "lon": 7.7833,
+    "place": "Sitters"
+  },
   "67824": {
     "lat": 49.7667,
     "lon": 7.8,
@@ -3360,6 +3370,11 @@
     "place": "Mannheim"
   },
   "68219": {
+    "lat": 49.4883,
+    "lon": 8.4647,
+    "place": "Mannheim"
+  },
+  "68229": {
     "lat": 49.4883,
     "lon": 8.4647,
     "place": "Mannheim"
@@ -3914,6 +3929,11 @@
     "lon": 9.0433,
     "place": "Massenbachhausen"
   },
+  "74254": {
+    "lat": 49.2458,
+    "lon": 9.1606,
+    "place": "Offenau"
+  },
   "74255": {
     "lat": 49.3647,
     "lon": 9.34,
@@ -4333,6 +4353,11 @@
     "lat": 49.1908,
     "lon": 8.9308,
     "place": "Ittlingen"
+  },
+  "74931": {
+    "lat": 49.3664,
+    "lon": 8.8917,
+    "place": "Lobbach"
   },
   "74934": {
     "lat": 49.355,
