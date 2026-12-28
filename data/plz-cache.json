@@ -154,6 +154,11 @@
     "lon": 8.5,
     "place": "Wetzlar"
   },
+  "35581": {
+    "lat": 50.55,
+    "lon": 8.5,
+    "place": "Wetzlar"
+  },
   "35583": {
     "lat": 50.55,
     "lon": 8.5,
@@ -428,6 +433,11 @@
     "lat": 50.65,
     "lon": 10.2,
     "place": "Kaltenlengsfeld"
+  },
+  "53547": {
+    "lat": 50.55,
+    "lon": 7.3,
+    "place": "Dattenberg"
   },
   "53567": {
     "lat": 50.6667,
@@ -4299,6 +4309,11 @@
     "lon": 8.9139,
     "place": "Waibstadt"
   },
+  "74918": {
+    "lat": 49.2331,
+    "lon": 8.7705,
+    "place": "Angelbachtal"
+  },
   "74921": {
     "lat": 49.31,
     "lon": 9,
@@ -5083,6 +5098,11 @@
     "lat": 49.8194,
     "lon": 9.6289,
     "place": "Erlenbach bei Marktheidenfeld"
+  },
+  "97839": {
+    "lat": 49.8507,
+    "lon": 9.5313,
+    "place": "Esselbach"
   },
   "97840": {
     "lat": 49.8694,
