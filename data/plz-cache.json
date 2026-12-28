@@ -2754,6 +2754,11 @@
     "lon": 7.6417,
     "place": "Donsieders"
   },
+  "66981": {
+    "lat": 49.2167,
+    "lon": 7.7,
+    "place": "Münchweiler an der Rodalb"
+  },
   "66987": {
     "lat": 49.2667,
     "lon": 7.5833,
@@ -4628,6 +4633,11 @@
     "lat": 49.065,
     "lon": 8.0772,
     "place": "Vollmersweiler"
+  },
+  "76751": {
+    "lat": 49.0989,
+    "lon": 8.2678,
+    "place": "Jockgrim"
   },
   "76756": {
     "lat": 49.1983,
