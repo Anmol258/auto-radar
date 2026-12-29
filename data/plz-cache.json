@@ -1214,6 +1214,11 @@
     "lon": 7.6667,
     "place": "Oberdreis"
   },
+  "57641": {
+    "lat": 50.6167,
+    "lon": 7.5333,
+    "place": "Oberlahr"
+  },
   "57642": {
     "lat": 50.6333,
     "lon": 7.8667,
@@ -1898,6 +1903,11 @@
     "lat": 49.8719,
     "lon": 9.1678,
     "place": "Kleinwallstadt"
+  },
+  "63843": {
+    "lat": 49.9122,
+    "lon": 9.1369,
+    "place": "Niedernberg"
   },
   "63846": {
     "lat": 50.0082,
@@ -2894,6 +2904,11 @@
     "lon": 8.2917,
     "place": "Maxdorf"
   },
+  "67134": {
+    "lat": 49.4814,
+    "lon": 8.2619,
+    "place": "Birkenheide"
+  },
   "67136": {
     "lat": 49.4611,
     "lon": 8.2922,
@@ -2938,6 +2953,11 @@
     "lat": 7311,
     "lon": 49.5386,
     "place": "Frankenthal (Pfalz)"
+  },
+  "67229": {
+    "lat": 49.5383,
+    "lon": 8.2247,
+    "place": "Großkarlbach"
   },
   "67240": {
     "lat": 49.5875,
@@ -3813,6 +3833,11 @@
     "lat": 48.95,
     "lon": 9.3333,
     "place": "Kirchberg an der Murr"
+  },
+  "71739": {
+    "lat": 48.9333,
+    "lon": 9.0333,
+    "place": "Oberriexingen"
   },
   "73486": {
     "lat": 48.95,
@@ -5198,6 +5223,11 @@
     "lat": 49.7434,
     "lon": 9.3203,
     "place": "Collenberg"
+  },
+  "97904": {
+    "lat": 49.7806,
+    "lon": 9.3803,
+    "place": "Dorfprozelten"
   },
   "97906": {
     "lat": 49.7853,
