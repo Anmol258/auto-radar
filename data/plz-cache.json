@@ -1079,6 +1079,11 @@
     "lon": 7.8,
     "place": "Siershahn"
   },
+  "56428": {
+    "lat": 50.4667,
+    "lon": 7.7833,
+    "place": "Dernbach (Westerwald)"
+  },
   "56457": {
     "lat": 50.5833,
     "lon": 7.9667,
@@ -2524,6 +2529,11 @@
     "lon": 8.0611,
     "place": "Limburg an der Lahn"
   },
+  "65550": {
+    "lat": 50.3833,
+    "lon": 8.05,
+    "place": "Limburg an der Lahn"
+  },
   "65551": {
     "lat": 50.3833,
     "lon": 8.05,
@@ -3204,6 +3214,11 @@
     "lon": 8.3007,
     "place": "Osthofen"
   },
+  "67575": {
+    "lat": 49.75,
+    "lon": 8.3989,
+    "place": "Eich"
+  },
   "67577": {
     "lat": 49.7681,
     "lon": 8.3403,
@@ -3308,6 +3323,11 @@
     "lat": 49.5833,
     "lon": 7.7,
     "place": "Niederkirchen"
+  },
+  "67706": {
+    "lat": 49.3667,
+    "lon": 7.6667,
+    "place": "Krickenbach"
   },
   "67707": {
     "lat": 49.35,
@@ -5028,6 +5048,11 @@
     "lat": 49.75,
     "lon": 10.0333,
     "place": "Theilheim"
+  },
+  "97292": {
+    "lat": 49.7814,
+    "lon": 9.6803,
+    "place": "Holzkirchen"
   },
   "97294": {
     "lat": 49.8667,
