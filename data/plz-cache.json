@@ -1474,6 +1474,11 @@
     "lon": 8.4167,
     "place": "Weilrod"
   },
+  "61279": {
+    "lat": 50.4,
+    "lon": 8.45,
+    "place": "Grävenwiesbach"
+  },
   "61348": {
     "lat": 50.2265,
     "lon": 8.612,
@@ -4003,6 +4008,11 @@
     "lat": 49.2169,
     "lon": 9.4049,
     "place": "Langenbrettach"
+  },
+  "74245": {
+    "lat": 49.0994,
+    "lon": 9.3814,
+    "place": "Löwenstein"
   },
   "74248": {
     "lat": 49.1495,
