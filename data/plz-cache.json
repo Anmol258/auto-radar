@@ -169,6 +169,11 @@
     "lon": 8.5,
     "place": "Wetzlar"
   },
+  "35585": {
+    "lat": 50.55,
+    "lon": 8.5,
+    "place": "Wetzlar"
+  },
   "35586": {
     "lat": 50.55,
     "lon": 8.5,
@@ -1364,6 +1369,11 @@
     "lon": 50.1167,
     "place": "Frankfurt am Main"
   },
+  "60549": {
+    "lat": 6412,
+    "lon": 50.1167,
+    "place": "Frankfurt am Main"
+  },
   "60594": {
     "lat": 6412,
     "lon": 50.1026,
@@ -1913,6 +1923,11 @@
     "lat": 49.8719,
     "lon": 9.1678,
     "place": "Kleinwallstadt"
+  },
+  "63840": {
+    "lat": 49.8697,
+    "lon": 9.2103,
+    "place": "Hausen"
   },
   "63843": {
     "lat": 49.9122,
@@ -4998,6 +5013,11 @@
     "lat": 49.7594,
     "lon": 9.9825,
     "place": "Randersacker"
+  },
+  "97239": {
+    "lat": 49.55,
+    "lon": 10.0667,
+    "place": "Aub"
   },
   "97241": {
     "lat": 49.9,
