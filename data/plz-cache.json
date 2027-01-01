@@ -749,6 +749,11 @@
     "lon": 7.5833,
     "place": "Monzingen"
   },
+  "55576": {
+    "lat": 49.8667,
+    "lon": 7.9667,
+    "place": "Zotzenheim"
+  },
   "55578": {
     "lat": 49.8675,
     "lon": 8.0144,
@@ -1274,6 +1279,11 @@
     "lon": 50.1454,
     "place": "Frankfurt am Main"
   },
+  "60322": {
+    "lat": 6412,
+    "lon": 50.1319,
+    "place": "Frankfurt am Main"
+  },
   "60325": {
     "lat": 6412,
     "lon": 50.1136,
@@ -1287,6 +1297,11 @@
   "60327": {
     "lat": 6412,
     "lon": 50.1047,
+    "place": "Frankfurt am Main"
+  },
+  "60329": {
+    "lat": 6412,
+    "lon": 50.106,
     "place": "Frankfurt am Main"
   },
   "60385": {
@@ -1943,6 +1958,11 @@
     "lat": 49.9014,
     "lon": 9.2217,
     "place": "Leidersbach"
+  },
+  "63853": {
+    "lat": 49.8462,
+    "lon": 9.0912,
+    "place": "Mömlingen"
   },
   "63856": {
     "lat": 49.9694,
@@ -3334,6 +3354,11 @@
     "lon": 7.9,
     "place": "Hochspeyer"
   },
+  "67693": {
+    "lat": 49.4,
+    "lon": 7.8833,
+    "place": "Waldleiningen"
+  },
   "67697": {
     "lat": 49.5,
     "lon": 7.7667,
@@ -4473,6 +4498,11 @@
     "lat": 49.31,
     "lon": 9,
     "place": "Helmstadt-Bargen"
+  },
+  "74924": {
+    "lat": 49.2953,
+    "lon": 8.9633,
+    "place": "Neckarbischofsheim"
   },
   "74927": {
     "lat": 49.3194,
