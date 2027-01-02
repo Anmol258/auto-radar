@@ -1724,6 +1724,11 @@
     "lon": 8.9905,
     "place": "Hammersbach"
   },
+  "63549": {
+    "lat": 50.2278,
+    "lon": 9.0556,
+    "place": "Ronneburg"
+  },
   "63571": {
     "lat": 50.2092,
     "lon": 9.2047,
@@ -2463,6 +2468,11 @@
     "lat": 50.145,
     "lon": 8.0772,
     "place": "Bad Schwalbach"
+  },
+  "65321": {
+    "lat": 50.1649,
+    "lon": 7.9535,
+    "place": "Heidenrod"
   },
   "65326": {
     "lat": 50.25,
@@ -3429,6 +3439,11 @@
     "lon": 7.6,
     "place": "Wolfstein"
   },
+  "67759": {
+    "lat": 49.6,
+    "lon": 7.7333,
+    "place": "Reichsthal"
+  },
   "67806": {
     "lat": 49.6333,
     "lon": 7.8833,
@@ -3924,6 +3939,11 @@
     "lon": 9.2382,
     "place": "Benningen am Neckar"
   },
+  "71729": {
+    "lat": 48.9333,
+    "lon": 9.3,
+    "place": "Erdmannhausen"
+  },
   "71732": {
     "lat": 48.9204,
     "lon": 9.1287,
@@ -4033,6 +4053,11 @@
     "lat": 49.1474,
     "lon": 9.1089,
     "place": "Leingarten"
+  },
+  "74214": {
+    "lat": 49.3524,
+    "lon": 9.5088,
+    "place": "Schöntal"
   },
   "74219": {
     "lat": 49.325,
